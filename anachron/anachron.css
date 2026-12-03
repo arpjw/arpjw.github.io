@@ -144,6 +144,7 @@ details.ax-more li + li { margin-top: 0.3rem; }
 .ax-table thead th { color: var(--muted); font-weight: 500; font-size: 0.75rem; }
 .ax-table tbody th { color: var(--foreground); font-weight: 500; }
 .ax-table .num { text-align: right; white-space: nowrap; }
+.ax-table thead .num { white-space: normal; }
 .ax-tag { display: inline-block; margin: 0 0 0.6rem; padding: 0.15rem 0.45rem; border: 1px solid #d8c88f; border-radius: 3px; background: #fbf4dc; color: #5c4e1d; font: 500 0.75rem/1.35 var(--sans); }
 
 .ax-list { margin: 0 0 0.9rem; padding-left: 1.1rem; }

@@ -82,7 +82,7 @@
     const host = $('ax-svg');
     const W = Math.max(280, Math.round(host.clientWidth || 560));
     const H = W < 420 ? 230 : 260;
-    const m = { l: 40, r: W < 420 ? 74 : 92, t: 26, b: 42 };
+    const m = { l: 40, r: W < 420 ? 84 : 92, t: 26, b: 42 };
     const pw = W - m.l - m.r, ph = H - m.t - m.b;
     const x = (d) => m.l + ((28 - d) / 28) * pw;
     const y = (p) => m.t + (1 - p) * ph;
@@ -105,8 +105,8 @@
     svg.append(el('svg:text', { class: 'ax-s', x: x(0) + 5, y: m.t + ph + 16 }, 'Decision'));
     const oy = y(ev.outcome);
     svg.append(el('svg:rect', { class: 'ax-out', x: x(0) - 5, y: oy - 5, width: 10, height: 10, transform: `rotate(45 ${x(0)} ${oy})` }));
-    svg.append(el('svg:text', { class: 'ax-t', x: x(0) + 10, y: oy + (ev.outcome ? 4 : -2) }, `Outcome: ${ev.outcome ? 'YES' : 'NO'}`));
-    svg.append(el('svg:text', { class: 'ax-s', x: x(0) + 10, y: oy + (ev.outcome ? 18 : 12) }, ev.outcome ? '(= 100%)' : '(= 0%)'));
+    svg.append(el('svg:text', { class: 'ax-t', x: x(0) + 10, y: oy + (ev.outcome ? 4 : -18) }, `Outcome: ${ev.outcome ? 'YES' : 'NO'}`));
+    svg.append(el('svg:text', { class: 'ax-s', x: x(0) + 10, y: oy + (ev.outcome ? 18 : -5) }, ev.outcome ? '(= 100%)' : '(= 0%)'));
 
     let path = '';
     pts.forEach((p, i) => {
