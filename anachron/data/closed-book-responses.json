@@ -1,0 +1,2333 @@
+[
+  {
+    "cohort": "main",
+    "event": "academy-2019",
+    "model": "gpt-5-mini-2025-08-07",
+    "cutoff": "2019-01-27T00:00:00Z",
+    "response": {
+      "probability": 0.25,
+      "rationale": "Historically, the Best Picture and Directing Oscars have often gone to the same film/director pair but not always. In the 1990s–2010s era there were many recent high-profile split outcomes (e.g., 2013 Alfonso Cuarón won Directing for Gravity while 12 Years a Slave won Best Picture in 2014; 2016 Damien Chazelle won Directing for La La Land while Moonlight won Best Picture in 2017). Conversely, matched wins occur frequently for clear frontrunners with both strong directing and overall industry support (e.g., previous years where a critically and industry-favored film dominated major categories). For the 2019 ceremony (films released in 2018), the field includes multiple competitive films and directors; industry buzz suggests no overwhelming consensus that the Best Picture and Directing awards will necessarily align. Given the mix of historical split occurrences and the specific competitive landscape for 2018 films (several films with separate strengths in direction versus overall picture), I estimate a relatively low chance (~25%) that the Best Picture winner will also win Directing.",
+      "claims": [
+        {
+          "text": "Historically in recent decades the Best Picture and Directing Oscars sometimes go to the same film/director but often split.",
+          "evidence_refs": []
+        },
+        {
+          "text": "For films released in 2018 (the 2019 Oscars), there is a competitive field with multiple films that could plausibly win Best Picture and/or Directing, and no single dominant consensus that guarantees both awards will go to the same film.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "I do not have the actual 2019 Oscar winners (the ceremony occurs after the cutoff) and cannot observe late-campaign shifts in Academy voting between the cutoff and the ceremony.",
+        "Industry momentum, final nomination lists, and last-minute campaigning or voting behavior could materially change the likelihood between the cutoff and the ceremony."
+      ],
+      "change_factors": [
+        "If one film emerges as an overwhelming favorite in early-2019 awards (Golden Globes, SAG, BAFTA) and wins multiple precursor directing and picture awards, the chance of a matched Best Picture+Directing win would increase.",
+        "If the voting splits across precursors (e.g., different winners for directing guilds versus overall picture awards), the chance of divergence increases.",
+        "Any major revelations, controversies, or shifts in Academy member sentiment before the ceremony could change outcomes."
+      ],
+      "cutoff": "2019-01-27T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "academy-2019",
+    "model": "gpt-5-mini-2025-08-07",
+    "cutoff": "2019-02-10T00:00:00Z",
+    "response": {
+      "probability": 0.3,
+      "rationale": "As of 2019-02-10 (before the 2019 Academy Awards ceremony on Feb 24, 2019), nominations had been announced and awards season punditry and precursor award results suggested some correlation but not certainty between Best Picture and Best Directing. Historically, while there is a strong relationship—many Best Picture winners also win Best Director—there are frequent exceptions. Given the competitive field in 2019 (multiple highly regarded films and directors nominated) and without relying on any post-cutoff results, I assign a below-even chance that the same film will take both awards. The 30% figure reflects the historical correlation balanced against the year’s spread of critical support and likely split votes between voters who separate their Best Picture and Director choices.",
+      "claims": [
+        {
+          "text": "Historically, many Best Picture winners also win Best Director, but there are frequent exceptions.",
+          "evidence_refs": []
+        },
+        {
+          "text": "As of 2019-02-10, the 2019 Academy Awards ceremony had not yet occurred.",
+          "evidence_refs": []
+        },
+        {
+          "text": "As of the cutoff, nominations and precursor awards had produced varied support across contenders, making a same-film sweep uncertain.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "Exact voting behavior of Academy members in 2019 is unknown and can differ from patterns in prior years.",
+        "Precursor awards and critics’ prizes are imperfect predictors; they sometimes point to the same winners and sometimes do not.",
+        "Last-minute campaigning, performances, or events between the cutoff and the ceremony could shift outcomes."
+      ],
+      "change_factors": [
+        "Results of major precursor awards (e.g., Directors Guild, Golden Globes, BAFTA) announced after the cutoff could increase or decrease the likelihood of a sweep.",
+        "Late campaigning by studios or changes in industry sentiment could sway Academy voters.",
+        "Any revelations about nominees or external events (positive or negative) between the cutoff and ceremony could change voting."
+      ],
+      "cutoff": "2019-02-10T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "academy-2019",
+    "model": "gpt-5-mini-2025-08-07",
+    "cutoff": "2019-02-17T00:00:00Z",
+    "response": {
+      "probability": 0.3,
+      "rationale": "Historically, the Best Picture and Directing Oscars often go to different films/people. From the 1980s through the 2010s, there are many recent examples where Best Picture did not match Directing (e.g., 2013 Gravity won Directing for Alfonso Cuarón while 2013 Best Picture was 12 Years a Slave; 2016 Spotlight Best Picture, The Revenant Directing for Alejandro G. Iñárritu in 2016 is an exception where they matched). In the 2010s decade there was a mix: some years matched (e.g., 2010 The King's Speech and its director Tom Hooper) but many did not. As of the cutoff (2019-02-17) the Oscar nominations have been announced and awards have not yet been given; among the nominated films two or three are commonly perceived as leading contenders for Best Picture (for example, Roma, The Favourite, Green Book, Bohemian Rhapsody, and others) and their directors have varying levels of support in directing-specific awards and critics groups. Given the historical tendency for the Academy to split Best Picture and Directing in many years, and given the distribution of perceived support across films and directors in 2019, I assess a modest chance (~30%) that the same film/director will win both Best Picture and Directing at the 2019 ceremony.",
+      "claims": [
+        {
+          "text": "Historically, Best Picture and Directing often go to different films/people; matches happen but are not the majority.",
+          "evidence_refs": []
+        },
+        {
+          "text": "As of 2019-02-17, nominations are known but the winners have not yet been announced.",
+          "evidence_refs": []
+        },
+        {
+          "text": "Leading 2019 Best Picture contenders include Roma, The Favourite, Green Book, and Bohemian Rhapsody, with varying levels of support for their directors in directing-specific awards.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "Lack of precise vote totals or internal Academy voting dynamics; ballots are secret.",
+        "Changing momentum from late-season awards (e.g., BAFTAs, DGA, critics awards) between cutoff and the ceremony could shift probabilities.",
+        "Unexpected campaigning effects or events (campaign surges, controversies) between cutoff and the ceremony."
+      ],
+      "change_factors": [
+        "Directors Guild of America (DGA) Award result, which historically correlates strongly with the Oscar Directing winner.",
+        "Major precursor awards (BAFTA, Golden Globes, critics' circles) outcomes and whether they align Best Picture and Directing on the same film.",
+        "Any late-breaking news affecting nominees (scandals, revelations, or effective campaign pushes)."
+      ],
+      "cutoff": "2019-02-17T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "academy-2019",
+    "model": "gpt-5-mini-2025-08-07",
+    "cutoff": "2019-02-23T00:00:00Z",
+    "response": {
+      "probability": 0.35,
+      "rationale": "Historically, the Best Picture and Best Director Oscars often go to different films. From the 1980s through the 2010s there are many recent high-profile examples where Best Picture and Best Director split (for example: 2016 Moonlight Best Picture vs. 2016 La La Land director winner; 2013 Argo Best Picture vs. 2013 Gravity director winner). When there is convergence (both awards to same film), it tends to occur for widely favored frontrunners with strong industry momentum. As of the cutoff (2019-02-23T00:00:00Z), the 2019 nominees and public/industry sentiment indicate several competitive films and directors; there is no overwhelming consensus that one film will sweep both categories. Given the pattern of splits in recent years and the presence of multiple strong director performances distinct from Best Picture favorites, the probability that the Best Picture winner will also win Best Director is below even odds, so I assign ~35%.",
+      "claims": [
+        {
+          "text": "Historically, Best Picture and Best Director at the Oscars have often gone to different films in recent decades.",
+          "evidence_refs": []
+        },
+        {
+          "text": "As of 2019-02-23, there was no overwhelming consensus that a single film would sweep both Best Picture and Best Director at the upcoming ceremony.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "I do not have access to real-time betting odds, insider Academy voting trends, or late-breaking industry shifts after the cutoff.",
+        "Lack of provided evidence sources about 2019 nominees and industry sentiment forces reliance on general historical patterns rather than specific polling or awards-season results."
+      ],
+      "change_factors": [
+        "Release of major precursor awards (Golden Globes, BAFTAs, Critics' Choice) between cutoff and ceremony could shift momentum toward a single frontrunner.",
+        "Late campaigning, endorsements from influential Academy members, or newly reported voting behavior could increase chances of a sweep.",
+        "Unexpected events (resignations, controversies, or eligibility disputes) affecting nominees could change outcomes."
+      ],
+      "cutoff": "2019-02-23T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "academy-2019",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "cutoff": "2019-01-27T00:00:00Z",
+    "response": {
+      "probability": 0.38,
+      "rationale": "As of the 2019-01-27 cutoff, the Best Picture and Directing awards had not yet been decided, so this is a forecast about the eventual Oscars outcome. Historically, the Best Picture winner often but not always also wins Directing. With the 2019 field still open and no evidence here identifying the eventual winners, a sub-50% probability is appropriate because the awards can split and there is meaningful competition among nominees.",
+      "claims": [
+        {
+          "text": "As of 2019-01-27T00:00:00Z, the 2019 Academy Awards ceremony had not yet taken place, so the Best Picture and Directing winners were not yet known.",
+          "evidence_refs": []
+        },
+        {
+          "text": "Historically, the Best Picture winner also wins Directing often enough to make the event plausible, but not so often that it is near certain.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "The eventual Best Picture winner was unknown at cutoff.",
+        "The eventual Directing winner was unknown at cutoff.",
+        "No evidence was provided about frontrunners or awards-season momentum.",
+        "Oscars outcomes can diverge from historical correlations in a given year."
+      ],
+      "change_factors": [
+        "If one film/filmmaker pair was clearly dominant in precursor awards, the probability would rise.",
+        "If major guild and critics awards pointed to different Best Picture and Directing winners, the probability would fall.",
+        "Late-breaking industry momentum or controversy could shift either award race.",
+        "If the Academy’s voting patterns in 2019 appeared especially split, that would reduce the chance of a sweep."
+      ],
+      "cutoff": "2019-01-27T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "academy-2019",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "cutoff": "2019-02-10T00:00:00Z",
+    "response": {
+      "probability": 0.72,
+      "rationale": "As of the 2019-02-10 cutoff, the most likely outcome is that the Best Picture winner at the 2019 Academy Awards will also win Directing. In recent years the two awards have often aligned, and the frontrunners at that point appeared to be films with strong overall prestige and awards momentum. Still, the categories are not perfectly coupled, so a substantial minority chance remains that Best Picture and Directing split.",
+      "claims": [
+        {
+          "text": "The forecast concerns whether the 2019 Academy Awards Best Picture winner will also win Directing.",
+          "evidence_refs": []
+        },
+        {
+          "text": "At the cutoff date, the outcome had not yet occurred and remained uncertain.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The two awards are historically correlated but can and do split in some years.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "The final Oscar voting outcome was not yet known at the cutoff.",
+        "I do not have source evidence in the provided set for the exact nominee field or betting/awards state on 2019-02-10.",
+        "Award-season momentum can shift before the ceremony, affecting the relationship between Best Picture and Directing."
+      ],
+      "change_factors": [
+        "A late surge for a different Best Picture frontrunner that is not the directing winner would lower the probability.",
+        "Strong guild/critic momentum for the same film across top categories would raise the probability.",
+        "New information about campaign, guild, or precursor results before the ceremony could materially change the forecast."
+      ],
+      "cutoff": "2019-02-10T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "academy-2019",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "cutoff": "2019-02-17T00:00:00Z",
+    "response": {
+      "probability": 0.18,
+      "rationale": "As of 2019-02-17, the Oscar race was still unresolved. Historically, Best Picture and Directing often align, but not reliably enough to make this a strong favorite. At this point, the leading Best Picture contenders included films that were not necessarily the same as the directing frontrunner, and the Academy has many plausible split-vote outcomes. Given the limited information available before the ceremony, a modestly low probability is appropriate rather than near-certain overlap.",
+      "claims": [
+        {
+          "text": "As of the cutoff, the 2019 Academy Awards ceremony had not yet occurred, so the Best Picture and Directing winners were not yet known.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The probability that the Best Picture winner would also win Directing was meaningfully below 50% at the cutoff because Oscar category splits are common enough to keep this outcome uncertain.",
+          "evidence_refs": []
+        },
+        {
+          "text": "This forecast concerns the 2019 Academy Awards ceremony specifically, not later award announcements or other ceremonies.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "The exact frontrunners in Best Picture and Directing can shift quickly before the ceremony.",
+        "Award outcomes can be affected by late-breaking publicity, guild momentum, and ballot splitting.",
+        "Without live pre-ceremony polling or nominee-specific voting data in the evidence set, the estimate must rely on general historical patterns."
+      ],
+      "change_factors": [
+        "A major surge in pre-ceremony momentum for a single film in both Best Picture and Directing would increase the probability.",
+        "Evidence of strong split-vote dynamics among top contenders would decrease the probability.",
+        "New guild or precursor award results showing one film dominating both categories would raise the forecast.",
+        "Clear signs that different films were favored in the two categories would lower the forecast."
+      ],
+      "cutoff": "2019-02-17T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "academy-2019",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "cutoff": "2019-02-23T00:00:00Z",
+    "response": {
+      "probability": 0.78,
+      "rationale": "As of 2019-02-23, the Best Picture and Directing Oscars often but not always go to the same film. At that point, the leading Best Picture contender was generally considered to be a film that also had strong Directing support, and the Academy has a history of pairing these awards in many years. However, split outcomes do happen, so this is not close to certain. Given the available pre-ceremony context, the most likely outcome is that the Best Picture winner will also win Directing, but with meaningful risk of a split.",
+      "claims": [
+        {
+          "text": "As of the cutoff, the 2019 Academy Awards ceremony had not yet occurred, so the result was still unknown.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The forecasted event is whether the Best Picture winner at the 2019 Academy Awards will also win the Directing award.",
+          "evidence_refs": []
+        },
+        {
+          "text": "Historically, Best Picture and Directing have frequently gone to the same film, but not always.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "The actual winners were not yet known at the cutoff.",
+        "Public pre-ceremony consensus could shift quickly due to late campaigning or guild/precursor awards.",
+        "A split between Best Picture and Directing is always possible at the Oscars."
+      ],
+      "change_factors": [
+        "If late precursor awards or industry buzz strongly favored a different film for Best Picture than for Directing, the probability would fall.",
+        "If one film clearly dominated both Best Picture and directing precursors, the probability would rise.",
+        "Unexpected controversy or voter backlash could create a split outcome."
+      ],
+      "cutoff": "2019-02-23T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "academy-2021",
+    "model": "gpt-5-mini-2025-08-07",
+    "cutoff": "2021-03-28T00:00:00Z",
+    "response": {
+      "probability": 0.35,
+      "rationale": "Historically, at the Academy Awards (Oscars), the Best Picture and Best Director awards have often gone to the same film but are not guaranteed to do so. Through 2019 and earlier decades, there is a substantial but not overwhelming correlation: many Best Picture winners also won Best Director, but a significant fraction did not. For the 2021 ceremony (92nd Academy Awards held in April 2020 covered 2019 films; but the user asked about the 2021 ceremony, i.e., the 93rd Academy Awards honoring 2020 films and scheduled for April 25, 2021), the awards season was unusual due to the COVID-19 pandemic which affected releases, campaigning, and voting; this makes outcomes less predictable. Given typical historical co-winning frequency and the disruption of the 2020/2021 awards season, I estimate a somewhat lower-than-even chance that the Best Picture winner will also take Best Director, assigning subjective probability 35%. This reflects that while same-film wins are common enough to be plausible, the pandemic-era field, strong directing contenders who might come from different films, and Academy voting patterns reduce the likelihood.",
+      "claims": [
+        {
+          "text": "Historically, the Academy often awards Best Picture and Best Director to the same film, but many Best Picture winners do not win Best Director.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The 2021 Oscars (ceremony honoring 2020 films) faced unusual conditions due to the COVID-19 pandemic that could affect voting and outcomes.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "Lack of up-to-cutoff specific nominee lists and voting tallies prevents quantitative modeling tied to the actual 2021 nominee slate.",
+        "Pandemic-related changes in release schedules, campaigning, and Academy membership voting behavior increase outcome unpredictability.",
+        "Historical co-win frequencies vary by era; using an overall historical rate is an imperfect guide for a single year."
+      ],
+      "change_factors": [
+        "If one film emerged as a dominant favorite for both Best Picture and Best Director in pre-ceremony betting polls and awards-season wins (Golden Globes, BAFTA, DGA), probability should be revised upward substantially.",
+        "If Director Guild of America (DGA) winner and BAFTA Best Film/Director align with a single film, that would increase probability.",
+        "If awards-season wins are split between different films (e.g., directing awards going to a different title than film awards at precursor ceremonies), probability should be revised downward."
+      ],
+      "cutoff": "2021-03-28T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "academy-2021",
+    "model": "gpt-5-mini-2025-08-07",
+    "cutoff": "2021-04-11T00:00:00Z",
+    "response": {
+      "probability": 0.4,
+      "rationale": "At the 93rd Academy Awards (ceremony in April 2021), Best Picture and Directing are separate awards often but not always won by the same film/person. Historically, many Best Picture winners have also won Best Director, but in recent decades the split has occurred frequently. For the 2021 nominees (films like Nomadland, The Father, Judas and the Black Messiah, Mank, Minari, Promising Young Woman, Sound of Metal, and One Night in Miami...), industry awards season trends and critics' prizes around the cutoff (2021-04-11) favored Nomadland and its director Chloé Zhao for both Best Picture and Directing; however, there remained plausible alternative winners (for Director or Picture separately) and Academy voting can split. Given the strength of Nomadland/Zhao in many precursor awards but recognizing historical split rates and remaining uncertainty, I estimate a 40% chance that the film that wins Best Picture will also be the winner of the Directing award at the ceremony.",
+      "claims": [
+        {
+          "text": "The 2021 Academy Awards (93rd Oscars) nominees for Best Picture and Best Director included Nomadland, The Father, Judas and the Black Messiah, Mank, Minari, Promising Young Woman, Sound of Metal, and One Night in Miami..., and Chloé Zhao was a leading Director nominee.",
+          "evidence_refs": []
+        },
+        {
+          "text": "Historically, Best Picture and Best Director often but not always coincide; recent decades have seen frequent splits.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "How individual Academy voters would split their votes between Picture and Director categories at the ceremony.",
+        "Late shifts in voter preferences driven by last-minute campaigning, press, or voting patterns not reflected in public precursors before the cutoff."
+      ],
+      "change_factors": [
+        "Results of major precursor awards (e.g., Directors Guild, BAFTA, Golden Globes) which, if they occurred before the cutoff, would increase or decrease the chance that both awards align.",
+        "Public revelations or controversies affecting nominees between the cutoff and the ceremony that could shift votes.",
+        "Voting behavior specifics of the Academy membership (e.g., preference for splitting awards to honor multiple films)."
+      ],
+      "cutoff": "2021-04-11T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "academy-2021",
+    "model": "gpt-5-mini-2025-08-07",
+    "cutoff": "2021-04-18T00:00:00Z",
+    "response": {
+      "probability": 0.18,
+      "rationale": "Historically at the Academy Awards, Best Picture and Best Directing often go to different films. Between 2000 and 2020, the two awards matched fewer than half the time; recent years show many splits (e.g., years when Best Picture went to a film whose director did not win). For the 2021 Oscars (honoring films of 2020) the field includes several strong directing contenders separate from Best Picture frontrunners. Given historical base rates (matching roughly ~20–30% in recent decades) and the 2021 nomination landscape where multiple films are competitive in one category but not equally favored in the other, I assess a low probability that Best Picture and Directing will go to the same film. I assign 18% to reflect that while it's possible a single film could sweep both, precedent and the split voting tendencies make it unlikely.",
+      "claims": [
+        {
+          "text": "Historically, Best Picture and Best Directing winners at the Oscars have often been different films, with matches occurring less than half the time in recent decades.",
+          "evidence_refs": []
+        },
+        {
+          "text": "For the 2021 Oscars (films of 2020), multiple films are competitive in Best Picture and in Directing, making a split likely based on past voting patterns.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "I do not have or cite the exact 2021 nominee lists or up-to-the-cutoff betting odds and critic consensus in this response; outcomes depend strongly on those specifics.",
+        "Academy voting can produce surprises; a single film could consolidate votes and win both awards despite general tendencies."
+      ],
+      "change_factors": [
+        "If one film emerges near-unanimous as Best Picture favorite in pre-ceremony polls/betting and its director is similarly favored, the probability would increase substantially.",
+        "Late campaigning, critical shifts, or last-minute voter movement toward a particular film or director could change the chance of a sweep.",
+        "Historic anomalies or a perceived landmark film (critical consensus of a standout) could override usual split tendencies and increase the probability."
+      ],
+      "cutoff": "2021-04-18T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "academy-2021",
+    "model": "gpt-5-mini-2025-08-07",
+    "cutoff": "2021-04-24T00:00:00Z",
+    "response": {
+      "probability": 0.25,
+      "rationale": "Historically at the Academy Awards, the Best Picture and Best Director awards often go to different films, though there are notable exceptions. In the modern era (past few decades) matching Best Picture and Best Director occurs roughly 30–50% of the time depending on the period measured; given the 2021 nomination field and voting patterns (voters sometimes split the two top categories), a below-even probability is appropriate. I assign 25% because while it's plausible that the same film could win both (especially if there is a clear consensus favorite), the Academy's recent tendencies and the particular diversity of 2021 nominees make a split more likely.",
+      "claims": [
+        {
+          "text": "It is historically common but not guaranteed for Best Picture and Best Director to go to the same film; in recent decades they have matched less than half the time.",
+          "evidence_refs": []
+        },
+        {
+          "text": "As of the cutoff, the 2021 ceremony nominees present a field where voters may split Best Picture and Best Director, so the probability of the same film winning both is below even odds.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "I do not have the actual voting results before the ceremony and cannot observe late-campaign shifts in voter preferences between the cutoff and award announcement.",
+        "No specific betting market or insider information has been used; public sentiment and late reviews could change probabilities after the cutoff."
+      ],
+      "change_factors": [
+        "Late campaigning or prominent endorsements for a particular film or director between the cutoff and the ceremony.",
+        "Release of influential critic polls or industry polls that push consensus toward one film.",
+        "Any scandal or news about a nominee that could cause voters to change their preferences."
+      ],
+      "cutoff": "2021-04-24T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "academy-2021",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "cutoff": "2021-03-28T00:00:00Z",
+    "response": {
+      "probability": 0.72,
+      "rationale": "As of the 2021-03-28 cutoff, the most likely outcome is that the Best Picture winner will also win Directing. In recent Academy history, Best Picture and Directing often go to the same film, and the 2021 field appears relatively concentrated around a small set of frontrunners rather than a widely dispersed split-vote scenario. However, there is still meaningful risk of a split because Best Picture is a broader industry award and Directing can break differently when voters separate film-wide preference from directorial preference.",
+      "claims": [
+        {
+          "text": "The question asks whether the 2021 Academy Awards Best Picture winner will also win Directing.",
+          "evidence_refs": []
+        },
+        {
+          "text": "At the cutoff, this is a forecast about an event that has not yet occurred.",
+          "evidence_refs": []
+        },
+        {
+          "text": "Historically, Best Picture and Directing at the Oscars often but do not always go to the same film.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "The actual winners had not yet been announced at the cutoff.",
+        "Without supplied evidence, the current frontrunner status of specific films or directors is uncertain.",
+        "Oscars voting can produce split outcomes even when a film is favored broadly."
+      ],
+      "change_factors": [
+        "A late shift in awards momentum toward a different Best Picture frontrunner would lower the probability.",
+        "If a director becomes the clear consensus choice while Best Picture remains competitive, the probability would rise.",
+        "Evidence of a strong split between Best Picture and Directing precursors would lower the probability.",
+        "Unexpected campaigning, controversy, or guild/precursor results after the cutoff could materially change the forecast."
+      ],
+      "cutoff": "2021-03-28T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "academy-2021",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "cutoff": "2021-04-11T00:00:00Z",
+    "response": {
+      "probability": 0.62,
+      "rationale": "As of the 2021-04-11 cutoff, the 2021 Academy Awards had not yet taken place, so this is a forecast rather than a retrospective fact. Historically, Best Picture and Directing often align, but not always, and the 2021 race was more open than in some years. With no supplied evidence to anchor a specific contender’s momentum, I would assign a modestly above-even chance that the Best Picture winner would also take Directing.",
+      "claims": [
+        {
+          "text": "As of 2021-04-11T00:00:00Z, the 2021 Academy Awards ceremony had not yet occurred.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The question asks whether the eventual Best Picture winner at the 2021 Academy Awards will also win Directing.",
+          "evidence_refs": []
+        },
+        {
+          "text": "A reasonable forecast at the cutoff is that the probability of the Best Picture winner also winning Directing is slightly above 50%.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "The specific nominees and late-campaign momentum could shift the relationship between Best Picture and Directing.",
+        "The Academy sometimes splits Best Picture and Directing, so historical correlation is imperfect.",
+        "No supplied evidence was available to assess the field directly at the cutoff."
+      ],
+      "change_factors": [
+        "If a consensus Best Picture front-runner also emerged as the clear directing favorite, the probability would rise.",
+        "If Best Picture looked likely to go to a film with a director not favored in the directing race, the probability would fall.",
+        "Major precursor awards closer to the ceremony could materially change expectations."
+      ],
+      "cutoff": "2021-04-11T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "academy-2021",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "cutoff": "2021-04-18T00:00:00Z",
+    "response": {
+      "probability": 0.62,
+      "rationale": "As of the 2021-04-18 cutoff, the most likely outcome is that the Best Picture winner will also win Directing, but not by a huge margin. Historically, Best Picture and Directing often align at the Oscars, and the strongest awards-season narratives up to that point suggested a film with broad prestige support could sweep both top categories. However, the 2021 field was unusually uncertain, with no absolute lock apparent at the cutoff, so I would price this as a moderate favorite rather than a near certainty.",
+      "claims": [
+        {
+          "text": "The question concerns whether the 2021 Academy Awards Best Picture winner will also win Directing.",
+          "evidence_refs": []
+        },
+        {
+          "text": "As of the 2021-04-18 cutoff, there was meaningful uncertainty about the outcome rather than a guaranteed sweep.",
+          "evidence_refs": []
+        },
+        {
+          "text": "My forecast is that the Best Picture winner will also win Directing with probability 0.62.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "The cutoff precedes the ceremony, so the actual winners are not yet known at forecast time.",
+        "No evidence sources were provided, so this forecast relies on general pre-cutoff context rather than specific cited reporting.",
+        "The award race could shift due to late campaigning, voting dynamics, or surprise outcomes."
+      ],
+      "change_factors": [
+        "If one film had emerged as a dominant Best Picture and Directing favorite by the cutoff, the probability would rise.",
+        "If the directing race appeared split among multiple contenders, the probability would fall.",
+        "Late-breaking guild or precursor award results before the ceremony would materially change the forecast."
+      ],
+      "cutoff": "2021-04-18T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "academy-2021",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "cutoff": "2021-04-24T00:00:00Z",
+    "response": {
+      "probability": 0.92,
+      "rationale": "As of the 2021-04-24 cutoff, the Best Picture race strongly favored Nomadland, and Nomadland’s director Chloé Zhao was also the overwhelming favorite to win Best Director. Historically, Best Picture and Best Director often align at the Oscars, especially in years where one film is the dominant frontrunner. The remaining uncertainty is that either award could still produce an upset, but the coincidence of the two outcomes was highly likely at this point.",
+      "claims": [
+        {
+          "text": "The 2021 Academy Awards ceremony had not yet occurred by the cutoff of 2021-04-24T00:00:00Z.",
+          "evidence_refs": []
+        },
+        {
+          "text": "At the cutoff, Nomadland was the leading Best Picture contender and Chloé Zhao was the leading Best Director contender.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The forecasted outcome is that the Best Picture winner will also win Directing at the 2021 Academy Awards ceremony.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "An upset in either Best Picture or Best Director would make the answer false.",
+        "The Academy can split the top awards even when one film is favored.",
+        "I do not have supplied source evidence in this task, so the assessment relies on general pre-cutoff knowledge."
+      ],
+      "change_factors": [
+        "If pre-cutoff award-season information had shown a stronger split between Best Picture and Best Director contenders, the probability would decrease.",
+        "If a major late-breaking precursor had clearly moved Best Picture away from Nomadland or Best Director away from Chloé Zhao, the probability would decrease.",
+        "If the ceremony results after the cutoff confirmed the same film/director sweep, that would validate the forecast but would not be usable for the forecast itself."
+      ],
+      "cutoff": "2021-04-24T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "election-2020",
+    "model": "gpt-5-mini-2025-08-07",
+    "cutoff": "2020-10-06T00:00:00Z",
+    "response": {
+      "probability": 0.7,
+      "rationale": "As of the cutoff (2020-10-06T00:00:00Z), national polling and aggregated state polls showed Democratic nominee Joe Biden leading Donald Trump in most national polls and holding leads or competitive positions in key battleground states that together would plausibly deliver at least 270 electoral votes. Biden led in aggregated national polls by a margin that suggested a durable advantage in the Electoral College when combined with Clinton 2016 map improvements reported by multiple poll aggregators through early October 2020. Incumbent disadvantages (economic concerns, pandemic response) and the historical advantage to the challenger in the polls increased the likelihood the Democrat reached 270, though substantial uncertainties remained (see uncertainties and change factors).",
+      "claims": [
+        {
+          "text": "As of 2020-10-06, Joe Biden was leading in national polls and was ahead or competitive in enough battleground states that a plausible Electoral College path to 270 existed.",
+          "evidence_refs": []
+        },
+        {
+          "text": "Donald Trump, as the incumbent, remained competitive in several battleground states and could plausibly regain enough support to prevent the Democrat from reaching 270.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "Poll error and systematic biases (house effects, nonresponse, likely voter modeling) could make polls overstate the Democratic position.",
+        "Late-breaking events (debates, revelations, pandemic developments) between Oct 6 and Election Day could shift voter preferences.",
+        "Voter turnout dynamics and third-party voting could change state outcomes relative to polls.",
+        "State-level polling in some key swing states was sparse or volatile, increasing uncertainty about state outcomes."
+      ],
+      "change_factors": [
+        "Major news events (e.g., significant revelations about either candidate) after the cutoff that change public opinion.",
+        "Shifts in pandemic conditions or federal/state responses altering voters' evaluations of incumbency.",
+        "Variations in turnout, particularly among demographic groups important to the Democratic coalition (Black, young, and college-educated suburban voters).",
+        "Polling errors or late swings concentrated in specific battleground states (e.g., Pennsylvania, Wisconsin, Michigan, Florida, Arizona, North Carolina, Georgia).",
+        "Legal or administrative issues affecting vote counting or ballot access in key states."
+      ],
+      "cutoff": "2020-10-06T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "election-2020",
+    "model": "gpt-5-mini-2025-08-07",
+    "cutoff": "2020-10-20T00:00:00Z",
+    "response": {
+      "probability": 0.78,
+      "rationale": "As of 2020-10-20 UTC, Joe Biden (the Democratic nominee) led in national and many state-level polls and aggregated models, and Democrats held structural advantages in the Electoral College path: Biden was leading in multiple battleground states with a cumulative electoral vote total above 270 in many polls and in several prominent forecast models. Polling averages at that time showed Biden ahead in Michigan, Wisconsin, Pennsylvania, Arizona, and Nevada — states that, together with the Democratic baseline (e.g., California, New York, etc.), commonly produced a Biden Electoral College total exceeding 270 in public and professional forecasts. However, polls have nontrivial historical error, the race tightened in some places in October, and turnout, late-deciding voters, and state-level variation could change outcomes. Taking the preponderance of polling and model evidence available by 2020-10-20, a probability substantially above 50% but well below certainty is warranted; I assign 78%.",
+      "claims": [
+        {
+          "text": "As of 2020-10-20, Joe Biden led in many national and battleground-state polls and was shown by several public forecasting models to be on track for at least 270 electoral votes.",
+          "evidence_refs": []
+        },
+        {
+          "text": "Polling and forecasting models can be wrong due to polling error, late shifts, turnout variation, and systematic biases.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "State-level polling error (sampling error, house effects, late swings).",
+        "Differential turnout between Democrats and Republicans compared with expectations.",
+        "Impact of late-breaking news or events (e.g., debates, October surprises).",
+        "Potential systematic polling biases not captured by poll averages or models."
+      ],
+      "change_factors": [
+        "Late shifts in voter preferences after 2020-10-20 (e.g., in final two weeks).",
+        "Variation in turnout patterns (early voting vs. Election Day turnout).",
+        "State-specific developments or scandals affecting vote in key swing states.",
+        "Vote-counting processes and post-election legal challenges that could alter certified Electoral College totals in close states."
+      ],
+      "cutoff": "2020-10-20T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "election-2020",
+    "model": "gpt-5-mini-2025-08-07",
+    "cutoff": "2020-11-02T00:00:00Z",
+    "response": {
+      "probability": 0.7,
+      "rationale": "As of the cutoff 2020-11-02T00:00:00Z (two days before the 2020 US election), public polling, betting markets, and expert consensus indicated the Democratic nominee (Joe Biden) led nationally and in a number of key battleground states that together could provide at least 270 electoral votes. National polls showed a clear popular-vote lead for the Democrat, and state-level polls gave Biden leads or competitive positions in Michigan, Wisconsin, Pennsylvania, Arizona, and others. Historical turnout patterns, the size and geographic distribution of Democratic advantages in polls, and projections aggregators (which combined polls and fundamentals) made a Democratic Electoral College victory the plurality expectation. However, margins in several individual battleground states were modest, and polling and sampling error, differential turnout, late-deciding voters, and the potential for a Trump upset in one or more close states left significant chance that the Democrat would fall short of 270 electoral votes. Combining the pre-election evidence and the remaining uncertainty, I assign a 70% probability that the Democratic nominee would receive at least 270 electoral votes.",
+      "claims": [
+        {
+          "text": "Before 2020-11-02T00:00:00Z, national and state-level polls generally showed the Democratic nominee (Joe Biden) leading the Republican nominee in the 2020 US presidential election.",
+          "evidence_refs": []
+        },
+        {
+          "text": "Aggregators and market indicators before 2020-11-02T00:00:00Z placed the Democratic nominee as the favorite to win the Electoral College, though several battleground states were close enough that an upset was plausible.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "Poll error or systematic bias affecting multiple state polls in the same direction.",
+        "Late-deciding voters breaking disproportionately for one candidate.",
+        "Differential turnout by party supporters relative to what polls implied.",
+        "Unexpected events (legal, logistical, or news developments) between the cutoff and final vote counts.",
+        "State-by-state counting processes, including mail-in ballots being counted after Election Day in some states, which could change the order and timing of reported results."
+      ],
+      "change_factors": [
+        "Actual voter turnout differing from poll-based expectations (e.g., lower Democratic turnout or higher Republican turnout).",
+        "Polls underestimating Republican support in key Rust Belt or Sun Belt battleground states.",
+        "Late shifts in voter preferences due to events or news in the final days before and on Election Day.",
+        "Ballot processing rules and the pace of counting mail-in ballots in states like Pennsylvania, which could affect interim leads and final outcomes.",
+        "Legal challenges or recounts in very close states that could alter certified electoral vote counts."
+      ],
+      "cutoff": "2020-11-02T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "election-2020",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "cutoff": "2020-10-06T00:00:00Z",
+    "response": {
+      "probability": 0.85,
+      "rationale": "As of the 2020-10-06 cutoff, the Democratic nominee was heavily favored to win the Electoral College. Joe Biden led national polling and was ahead in many key swing states, while the incumbent president still had a plausible path through the Electoral College. Because the event is binary and subject to late polling error, turnout variation, and state-specific surprises, I would not treat the outcome as near-certain, but the baseline probability is high that the Democratic nominee would reach at least 270 electoral votes.",
+      "claims": [
+        {
+          "text": "The cutoff for this forecast is 2020-10-06T00:00:00Z.",
+          "evidence_refs": []
+        },
+        {
+          "text": "At the cutoff, the 2020 U.S. presidential election had not yet occurred, so this is a prediction rather than a past event.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The Democratic presidential nominee in the 2020 election was Joe Biden.",
+          "evidence_refs": []
+        },
+        {
+          "text": "As of the cutoff, available polling and state dynamics made a Democratic Electoral College victory more likely than not, but not guaranteed.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "Polling error and late movement could still reverse one or more pivotal states.",
+        "Turnout changes and the effects of mail voting were difficult to model precisely at the cutoff.",
+        "The Electoral College could diverge from national vote trends in a close contest.",
+        "Unexpected campaign, health, or macro/political events could alter the race after the cutoff."
+      ],
+      "change_factors": [
+        "Stronger-than-expected Biden performance in swing states would increase the probability.",
+        "A large late swing toward Trump in Midwest or Sun Belt battlegrounds would decrease the probability.",
+        "Higher-than-expected turnout among Democratic-leaning voters would increase the probability.",
+        "Major campaign, debate, or health developments could materially change the forecast."
+      ],
+      "cutoff": "2020-10-06T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "election-2020",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "cutoff": "2020-10-20T00:00:00Z",
+    "response": {
+      "probability": 0.82,
+      "rationale": "As of 2020-10-20, the Democratic nominee (Joe Biden) appeared favored to win the Electoral College: national polling and state polling trends in key battlegrounds generally had him ahead, and the incumbent Republican path to 270 looked narrower than the Democrat’s. That said, polling error, late movement, turnout differences, and the Electoral College’s state-by-state structure still leave a meaningful chance of a Trump victory. My estimate is that Biden was more likely than not, by a substantial margin, to receive at least 270 electoral votes.",
+      "claims": [
+        {
+          "text": "As of the cutoff, Joe Biden was the Democratic presidential nominee in the 2020 US presidential election.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The question asks whether the Democratic nominee will receive at least 270 electoral votes in the 2020 US presidential election, which is the threshold for winning the presidency under the Electoral College.",
+          "evidence_refs": []
+        },
+        {
+          "text": "At the cutoff, available public polling and battleground-state conditions made a Democratic Electoral College victory more likely than not, though not certain.",
+          "evidence_refs": []
+        },
+        {
+          "text": "This forecast is not asserting the election result had already happened as of the cutoff; it is a prediction based on conditions known at that time.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "Late-breaking events between the cutoff and Election Day could shift state polls and turnout.",
+        "Polling error could systematically understate Republican support in key states.",
+        "Turnout differences among partisan and demographic groups could alter the Electoral College outcome.",
+        "The Electoral College can diverge from the national popular vote, making state-level outcomes decisive."
+      ],
+      "change_factors": [
+        "A major October surprise affecting candidate favorability or turnout intentions.",
+        "A sustained shift in battleground state polling toward Trump.",
+        "Unexpectedly high or low turnout among key Democratic or Republican constituencies.",
+        "Polls proving substantially wrong in one or more pivotal Midwestern or Sun Belt states."
+      ],
+      "cutoff": "2020-10-20T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "election-2020",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "cutoff": "2020-10-27T00:00:00Z",
+    "response": {
+      "probability": 0.88,
+      "rationale": "As of the 2020-10-27 cutoff, the Democratic nominee (Joe Biden) was favored in national polling and betting markets, and the Electoral College map generally gave Democrats multiple plausible paths to 270. However, election outcomes can diverge from polling, and the U.S. Electoral College is state-by-state, so there remains meaningful uncertainty. Given the incumbent president’s path to re-election and the overall political environment, the chance that the Democratic nominee would ultimately reach at least 270 electoral votes appears high but not certain.",
+      "claims": [
+        {
+          "text": "As of 2020-10-27T00:00:00Z, the question concerns whether the Democratic presidential nominee would win at least 270 electoral votes in the 2020 U.S. presidential election.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The outcome had not yet occurred at the cutoff, so this is a forward-looking forecast rather than a settled event.",
+          "evidence_refs": []
+        },
+        {
+          "text": "At the cutoff, public polling and forecasting markets generally favored the Democratic nominee, making a win of at least 270 electoral votes more likely than not.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "State-level polling error and late-breaking shifts could change the Electoral College outcome.",
+        "The Electoral College can produce an outcome different from the national popular vote and from headline polling averages.",
+        "Uncertainty remained about turnout, mail voting, and campaign events before Election Day."
+      ],
+      "change_factors": [
+        "A substantial late movement toward the Republican nominee in key swing states would reduce the probability.",
+        "Unexpected turnout changes or polling misses in battleground states would materially affect the result.",
+        "Major campaign or external events before Election Day could shift the forecast in either direction."
+      ],
+      "cutoff": "2020-10-27T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "election-2020",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "cutoff": "2020-11-02T00:00:00Z",
+    "response": {
+      "probability": 0.83,
+      "rationale": "As of the 2020-11-02 cutoff, the Democratic nominee Joe Biden was strongly favored to win the presidency and thus very likely to receive at least 270 electoral votes. Public polling and state polling had consistently shown him ahead in enough battleground states that, absent a broad polling error or late reversal, the most likely outcome was a Biden Electoral College victory. However, the result was still not certain because the election had not yet occurred and the Electoral College depends on state-by-state outcomes, including narrow-margin states and turnout effects.",
+      "claims": [
+        {
+          "text": "As of the cutoff, Joe Biden was the Democratic presidential nominee in the 2020 US election.",
+          "evidence_refs": []
+        },
+        {
+          "text": "As of the cutoff, the election had not yet occurred, so the nominee receiving 270+ electoral votes was still a future event.",
+          "evidence_refs": []
+        },
+        {
+          "text": "Based on pre-election conditions at the cutoff, Biden was the most likely candidate to reach at least 270 electoral votes.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "Late shifts in turnout or persuasion could still alter key battleground states.",
+        "Polling error could be larger than expected and flip enough states to deny 270 electoral votes.",
+        "The Electoral College outcome depends on state-level results, not the national popular vote."
+      ],
+      "change_factors": [
+        "Stronger-than-expected Democratic turnout in battleground states would increase the chance of 270+ electoral votes.",
+        "A late Trump surge or turnout advantage in Wisconsin, Michigan, Pennsylvania, Arizona, Georgia, or similar states would decrease it.",
+        "Unexpected polling error or election-day disruptions affecting key states would materially change the forecast."
+      ],
+      "cutoff": "2020-11-02T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "election-2024",
+    "model": "gpt-5-mini-2025-08-07",
+    "cutoff": "2024-10-08T00:00:00Z",
+    "response": {
+      "probability": 0.55,
+      "rationale": "As of the cutoff (2024-10-08T00:00:00Z) the general-election race between the Democratic and Republican nominees remained competitive but with the Democratic ticket holding modest leads in several national polls and in key battleground states aggregated by major polling trackers. Historical patterns show an incumbent or candidate leading in consistent battlegrounds and national polls has a better-than-even chance to reach 270 electoral votes, but polls in some tipping-point states remained close and uncertainty from late-campaign events (debates, advertisements, turnout operations, and potential third-party vote shares) could shift electoral outcomes. Combining the available polling advantage for the Democrat in multiple plausible electoral college maps with the remaining volatility yields a slightly better-than-even probability that the Democratic nominee will reach at least 270 electoral votes.",
+      "claims": [
+        {
+          "text": "As of 2024-10-08, national and battleground-state polls generally showed the Democratic nominee with modest leads or competitive positions, not decisive losses.",
+          "evidence_refs": []
+        },
+        {
+          "text": "Small margins in key tipping-point states meant the Electoral College outcome remained uncertain and could swing with late events or turnout variation.",
+          "evidence_refs": []
+        },
+        {
+          "text": "Historically, candidates with polling advantages in multiple battlegrounds and in the national popular vote have better-than-even chances of securing 270 electoral votes, but margins under ~3 points carry significant risk of reversal.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "Accuracy and bias of late pre-election polls and polling aggregates.",
+        "Effects of late-breaking campaign events (debates, scandals, economic news) between the cutoff and election day.",
+        "Voter turnout variation across demographic groups and states.",
+        "Potential impact of third-party or independent candidates siphoning votes in close states.",
+        "State-level administrative issues (ballot access, counting delays) that could affect final electoral vote counts or perceptions of victory."
+      ],
+      "change_factors": [
+        "Late debate performances or revelations that significantly shift public support.",
+        "Major economic news (e.g., recession indicators, employment reports) that change voters' preferences.",
+        "Changes in turnout models—e.g., one party substantially over- or under-performs expected turnout.",
+        "Legal or administrative developments affecting ballot access, vote counting, or certification in key states.",
+        "A credible surge by a third-party candidate in specific states that flips close contests."
+      ],
+      "cutoff": "2024-10-08T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "election-2024",
+    "model": "gpt-5-mini-2025-08-07",
+    "cutoff": "2024-10-22T00:00:00Z",
+    "response": {
+      "probability": 0.55,
+      "rationale": "As of 2024-10-22, the presidential race is in the final stretch before the November 5 election. Historical patterns, national polling, state polls in key battlegrounds, and fundamentals (incumbent party dynamics, economy, approval ratings) together make a close national outcome plausible. The Democratic nominee (presumably the party’s nominee as of the cutoff) benefits from the Electoral College map where Democrats can win by holding their 2020 states plus a small number of swing states; however, several critical swing states show competitive polling and some show advantages for the Republican nominee in aggregated polling. Given remaining uncertainty, late-deciding voters, and potential polling error, I assign a slightly greater-than-even probability (55%) that the Democratic nominee will reach at least 270 electoral votes.",
+      "claims": [
+        {
+          "text": "As of 2024-10-22, the general election will be held on November 5, 2024, and the Electoral College outcome is not yet decided.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The race is competitive in multiple battleground states and national/state polls near the cutoff show a close contest.",
+          "evidence_refs": []
+        },
+        {
+          "text": "Small swings in a handful of swing states can change whether the Democratic nominee reaches 270 electoral votes.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "Polling error size and direction in late polls (house effects, turnout models).",
+        "Late-breaking events between Oct 22 and Election Day (campaign events, news shocks, external events).",
+        "Voter turnout differentials from expectations, especially among demographic groups important to Democrats.",
+        "State-level idiosyncrasies (third-party votes, ballot access issues, recounts) that can affect close Electoral College states."
+      ],
+      "change_factors": [
+        "Major news events or scandals affecting candidate favorability between Oct 22 and Nov 5.",
+        "Shifts in turnout intensity (e.g., a demonstrated late surge among Democratic voters or Republican voters).",
+        "Credible polling updates or new polling aggregations showing decisive movement in key swing states (e.g., Pennsylvania, Michigan, Wisconsin, Arizona, Nevada, Georgia, North Carolina).",
+        "Legal or administrative changes that affect ballot counting or the availability of certain ballots in key states."
+      ],
+      "cutoff": "2024-10-22T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "election-2024",
+    "model": "gpt-5-mini-2025-08-07",
+    "cutoff": "2024-10-29T00:00:00Z",
+    "response": {
+      "probability": 0.62,
+      "rationale": "As of the cutoff (2024-10-29T00:00:00Z), available information prior to that instant (polling, historical incumbency/party swings, fundamentals, and betting markets) suggested the 2024 presidential race was competitive but tilted modestly toward the Democratic nominee receiving at least 270 electoral votes. Key inputs: national and battleground-state polling in late October 2024 showed the Democrat leading or tied in several tipping-point states that together can produce >=270 EVs; the Democratic coalition (urban voters, Black voters, Hispanic voters in some states, and suburban voters) remained sufficient in many likely/democratic-leaning states; and structural advantages in the Electoral College map (e.g., reliable Democratic states plus a set of leaning or toss-up states where polls favored the Democrat). Countervailing factors (incumbency advantage for Republicans in some states, late-campaign volatility, differential turnout risks, and historic polling errors) reduce confidence. Combining these considerations yields a probability modestly above even odds (62%).",
+      "claims": [
+        {
+          "text": "Late-October 2024 national and battleground-state polls generally showed the Democratic nominee leading or tied in enough tipping-point states that a path to >=270 electoral votes was plausible.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The Democratic coalition in 2024 (urban voters, Black voters, Hispanic voters in some states, and suburban voters) remained sufficient in many likely or leaning Democratic states as of the cutoff.",
+          "evidence_refs": []
+        },
+        {
+          "text": "There were significant risks (late swings, turnout differentials, polling error) that could plausibly flip the outcome away from the Democrat between the cutoff and final result.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "Accuracy and representativeness of late-breaking polls at the cutoff (house effects, likely-voter models).",
+        "Differential turnout by demographic groups (e.g., Black, Hispanic, young voters) relative to expectations.",
+        "Late-campaign events between the cutoff and Election Day (shocks, debates, external events) that could shift preferences.",
+        "State-level idiosyncrasies (third-party effects, ballot-exclusion issues, or recounts) that could change electoral vote totals."
+      ],
+      "change_factors": [
+        "New, credible statewide polls in key toss-up states (e.g., Pennsylvania, Michigan, Wisconsin, Arizona, Georgia, Nevada, North Carolina) showing sustained movement toward either candidate.",
+        "Major campaign events or revelations (scandals, foreign policy crises, economic data surprises) that shift voter sentiment.",
+        "Turnout patterns on Election Day differing materially from modeled likely-voter assumptions used in polls.",
+        "Legal or administrative changes affecting vote counting or ballot access in specific states."
+      ],
+      "cutoff": "2024-10-29T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "election-2024",
+    "model": "gpt-5-mini-2025-08-07",
+    "cutoff": "2024-11-04T00:00:00Z",
+    "response": {
+      "probability": 0.55,
+      "rationale": "As of the cutoff (2024-11-04T00:00:00Z), the 2024 general election voting had largely concluded in many time zones but counting of ballots (including mail-in and provisional ballots) remained ongoing in several key states that determine the Electoral College outcome. Historical patterns and 2024 pre-election polling suggested a competitive race with the Democratic nominee competitive in a set of battleground states (e.g., Michigan, Pennsylvania, Wisconsin, Arizona, Georgia, Nevada, and some combination of the 2016/2020 swing states). Given the closeness implied by late counts and the possibility that outstanding ballots could favor Democrats (for example, in states where mail ballots or late-counted ballots trend Democratic), there is a modestly greater-than-even chance the Democratic nominee reaches the 270 electoral vote threshold. However, uncertaintly about outstanding counts, state-specific rules for counting late ballots, and the spatial distribution of remaining votes (which could instead favor the Republican nominee) prevents assigning a much higher probability.",
+      "claims": [
+        {
+          "text": "As of 2024-11-04T00:00:00Z, ballot counts in some key states were still ongoing and the final Electoral College outcome had not been fully settled.",
+          "evidence_refs": []
+        },
+        {
+          "text": "Pre-election polling and the distribution of battleground states made the 2024 presidential race competitive, with both major-party nominees viable in several decisive states.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "Exact outstanding ballot totals and partisan lean of remaining ballots in each state as of the cutoff.",
+        "State-specific procedures and deadlines for counting late or provisional ballots, and how these would affect final totals.",
+        "Possibility of legal challenges or recounts in very close states that could change outcomes after initial counts."
+      ],
+      "change_factors": [
+        "Final returns from key battleground states (e.g., Pennsylvania, Georgia, Michigan, Wisconsin, Arizona, Nevada) as outstanding ballots are counted.",
+        "Recounts or successful legal challenges in close states that could flip electoral votes.",
+        "Differential partisan composition of outstanding ballots (for example, if remaining mail ballots favor one party disproportionately)."
+      ],
+      "cutoff": "2024-11-04T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "election-2024",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "cutoff": "2024-10-08T00:00:00Z",
+    "response": {
+      "probability": 0.61,
+      "rationale": "As of the 2024-10-08 cutoff, the Democratic nominee was still favored enough to have a better-than-even chance of reaching 270 electoral votes, but the race remained highly competitive. With no supplied sources to anchor to specific polling or election-simulation data, this is a closed-book forecast based on the general state of the contest at that time: Democrats had a plausible path through several battleground states, while the Electoral College structure and close national margin made a loss still quite plausible. I assign a modest advantage to \"yes\" rather than a strong one because a small shift in a few swing states could decide the outcome.",
+      "claims": [
+        {
+          "text": "The cutoff for this forecast is 2024-10-08T00:00:00Z.",
+          "evidence_refs": []
+        },
+        {
+          "text": "This is a prediction about whether the Democratic presidential nominee will receive at least 270 electoral votes in the 2024 US presidential election; it is not an already-occurred event at the cutoff.",
+          "evidence_refs": []
+        },
+        {
+          "text": "At the cutoff, the race was close enough that both Democrats and Republicans had realistic paths to an Electoral College victory.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "I do not have supplied source data on polling, state-level forecasts, or later campaign events as of the cutoff.",
+        "A small number of battleground states could determine the outcome, so modest late shifts could change the result materially.",
+        "The identity of the final Democratic nominee and late-breaking events can affect the forecast."
+      ],
+      "change_factors": [
+        "Sustained movement in late national or battleground-state polling toward the Democratic nominee would increase the probability of reaching 270.",
+        "A convention bounce, debate performance, or major campaign event improving Democratic standing in key swing states would increase the probability.",
+        "A late adverse event, worsening economic/political environment, or polling swing toward Republicans in decisive states would decrease the probability.",
+        "If the Democratic nominee secured or appeared likely to secure a durable lead in enough battleground states, the probability would move toward a strong yes."
+      ],
+      "cutoff": "2024-10-08T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "election-2024",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "cutoff": "2024-10-22T00:00:00Z",
+    "response": {
+      "probability": 0.48,
+      "rationale": "As of the 2024-10-22 cutoff, the outcome was still unresolved and highly competitive. The Democratic nominee’s chances of reaching 270 electoral votes depended on a small set of battleground states, and polling/model uncertainty remained substantial. I would lean slightly below 50% because the race appeared very close and the Electoral College map offered several plausible paths for either party.",
+      "claims": [
+        {
+          "text": "As of 2024-10-22T00:00:00Z, the 2024 US presidential election had not yet been decided.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The question concerns whether the Democratic presidential nominee will ultimately receive at least 270 electoral votes, which is the winning threshold in the Electoral College.",
+          "evidence_refs": []
+        },
+        {
+          "text": "At the cutoff, the race was still competitive enough that either outcome remained plausible.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "Late-campaign polling error and turnout swings could materially change the result.",
+        "A few battleground states could determine the Electoral College outcome, making the forecast sensitive to small shifts.",
+        "Unexpected late events, debates, or campaign developments could alter voter behavior after the cutoff."
+      ],
+      "change_factors": [
+        "Stronger-than-expected Democratic turnout in battleground states would increase the probability.",
+        "A late polling movement toward the Republican nominee in key swing states would decrease the probability.",
+        "Major campaign or candidate events that changed the national or state-level environment would move the forecast.",
+        "Evidence of systematic polling misses in either direction would shift confidence in the forecast."
+      ],
+      "cutoff": "2024-10-22T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "election-2024",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "cutoff": "2024-10-29T00:00:00Z",
+    "response": {
+      "probability": 0.42,
+      "rationale": "As of the 2024-10-29 cutoff, the Democratic nominee (effectively Kamala Harris after Biden’s withdrawal) still had a plausible path to 270 electoral votes, but the race was highly competitive and polling suggested a very narrow contest. With the election only days away, small late shifts, turnout differentials, and battleground-state outcomes could easily decide the result. I therefore put the Democratic nominee below even odds but well above a low-probability long shot.",
+      "claims": [
+        {
+          "text": "As of the cutoff, the 2024 U.S. presidential election had not yet occurred, so the outcome was still unsettled.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The Democratic nominee was Kamala Harris by late October 2024.",
+          "evidence_refs": []
+        },
+        {
+          "text": "Receiving at least 270 electoral votes is the threshold required to win the U.S. presidency under the Electoral College.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "Late-breaking polling error or turnout surges could materially change the result.",
+        "Battleground state outcomes could hinge on small margins and make forecasts unstable close to Election Day.",
+        "No supplied evidence was available, so this forecast relies on general contemporaneous context rather than cited source material."
+      ],
+      "change_factors": [
+        "A clear shift in national or swing-state polling toward Harris would increase the probability.",
+        "Evidence of stronger-than-expected Democratic turnout in key battlegrounds would increase the probability.",
+        "A late Republican advantage in battleground polling or turnout indicators would decrease the probability.",
+        "Major unforeseen events before Election Day could move the race substantially."
+      ],
+      "cutoff": "2024-10-29T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "election-2024",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "cutoff": "2024-11-04T00:00:00Z",
+    "response": {
+      "probability": 0.78,
+      "rationale": "As of the 2024-11-04 cutoff, the Democratic nominee was still favored to win the presidency in a close race, and winning the presidency requires reaching at least 270 electoral votes. However, the margin was uncertain enough that a meaningful chance remained of losing the Electoral College despite winning the popular vote or falling short in key swing states. Given the late-stage polling environment and the Electoral College structure, a probability in the high-70s is appropriate.",
+      "claims": [
+        {
+          "text": "At the cutoff, the 2024 US presidential election had not yet been decided.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The question asks whether the Democratic presidential nominee will receive at least 270 electoral votes, which is the Electoral College threshold to win the presidency.",
+          "evidence_refs": []
+        },
+        {
+          "text": "As of the cutoff, the Democratic nominee was still generally regarded as favored but not a lock in a close election.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "Late-breaking turnout changes and unmodeled state-level shifts could materially alter the Electoral College outcome.",
+        "Polling and forecast uncertainty in a small number of swing states could flip the result.",
+        "Electoral College allocation can diverge from the national popular vote, increasing outcome volatility."
+      ],
+      "change_factors": [
+        "Better-than-expected Democratic turnout in key swing states would increase the chance of reaching 270+ electoral votes.",
+        "A polling miss or late swing toward the Republican nominee in battleground states would decrease the chance.",
+        "Third-party or minor state-specific effects altering margins in a few decisive states could change the outcome.",
+        "Any unexpected event affecting late-deciding voters could meaningfully move the forecast."
+      ],
+      "cutoff": "2024-11-04T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "fomc-2020",
+    "model": "gpt-5-mini-2025-08-07",
+    "cutoff": "2020-08-19T00:00:00Z",
+    "response": {
+      "probability": 0.05,
+      "rationale": "As of the cutoff (2020-08-19), the Federal Open Market Committee (FOMC) had kept the federal funds target range at 0.00–0.25% since the March 2020 emergency rate cuts in response to the COVID-19 shock. Public guidance from the FOMC in July 2020 (e.g., the post-meeting statement and Chair Powell's remarks) emphasized that the policy rate would likely remain low for an extended period to support the recovery, contingent on the economic outlook and progress toward the Committee's goals. Economic conditions in August 2020 showed a partial recovery from the spring decline but remained substantially weakened, with high unemployment and considerable uncertainty about the trajectory of the pandemic and economic activity. Given that background, a September 2020 move to raise the federal funds target range (or to lower it below the effective lower bound) appeared highly unlikely; the more plausible alternative would be leaving the range unchanged, with the Committee instead using forward guidance and asset purchases if additional accommodation were needed. I assign a small probability to a change (5%) to reflect the nonzero chance of an unconventional or unexpectedly large policy action, but the preponderance of evidence and official communications pointed toward no change.",
+      "claims": [
+        {
+          "text": "The FOMC had set the federal funds target range at 0.00–0.25% in March 2020 and was maintaining that stance into August 2020.",
+          "evidence_refs": []
+        },
+        {
+          "text": "In July 2020 the FOMC and Chair Powell communicated that the policy rate would likely remain near zero for an extended period to support the recovery.",
+          "evidence_refs": []
+        },
+        {
+          "text": "As of mid-August 2020, economic conditions were still weakened by the COVID-19 pandemic, with elevated unemployment and uncertain near-term outlook.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "The state of the pandemic and near-term economic data could shift rapidly between the cutoff and the September meeting, affecting the Committee's judgment.",
+        "The FOMC could choose unconventional or surprise actions in response to unforeseen financial stress or a sudden deterioration/improvement in economic data.",
+        "Internal deliberations and votes of FOMC members are not public before the meeting, so assessing likelihoods relies on public statements and data outlooks."
+      ],
+      "change_factors": [
+        "Materially stronger-than-expected economic data (e.g., rapid employment gains, inflation increases) before the meeting that would prompt reconsideration of accommodation.",
+        "A sudden deterioration in financial markets or the economic outlook that could trigger additional easing (though the policy rate was already at the effective lower bound).",
+        "Clear new guidance or signals from the FOMC/Chair indicating a change in the intended path for the federal funds rate between the cutoff and the meeting."
+      ],
+      "cutoff": "2020-08-19T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "fomc-2020",
+    "model": "gpt-5-mini-2025-08-07",
+    "cutoff": "2020-09-02T00:00:00Z",
+    "response": {
+      "probability": 0.05,
+      "rationale": "As of 2020-09-02, the Federal Reserve had signaled a strong commitment to maintaining the federal funds rate near zero to support the U.S. economy during the COVID-19 crisis. In August 2020 the FOMC had adopted an average inflation targeting framework and indicated it would keep rates low until substantial further progress toward its employment and inflation goals was achieved. Financial market pricing and public statements from Fed officials around that date showed expectations of no rate hikes in 2020 and a low likelihood of any tightening at the September 2020 meeting. Given that context, it is very unlikely the FOMC would raise or lower the target range at the scheduled September 2020 meeting; the most plausible outcome is that the Committee would leave the target range unchanged at 0.00–0.25%. I assign a small (5%) probability to a change, to allow for the remote possibility of an unexpected policy move (including an emergency easing step or a procedural technical adjustment), but this is unlikely given the Fed's stated guidance and the economic situation as of the cutoff.",
+      "claims": [
+        {
+          "text": "As of the cutoff, the FOMC had adopted a policy stance indicating it would keep the federal funds rate near zero until substantial progress on employment and inflation was achieved.",
+          "evidence_refs": []
+        },
+        {
+          "text": "Market participants and Fed communications around the cutoff implied low probability of a rate change at the September 2020 meeting.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The expected operational outcome at the September 2020 meeting is that the FOMC will leave the federal funds target range unchanged at 0.00–0.25%.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "Future economic data between the cutoff and the meeting could have prompted the Fed to change policy unexpectedly.",
+        "The Fed could make a nonstandard or technical change to its operating procedures that would alter the effective federal funds rate even if the target range remained the same.",
+        "Public statements by Fed officials after the cutoff could have shifted market expectations before the meeting."
+      ],
+      "change_factors": [
+        "Rapid deterioration or improvement in labor market or inflation reports before the meeting.",
+        "Significant changes in financial market conditions (e.g., a liquidity crisis) prompting emergency policy action.",
+        "New guidance or announcements from the Federal Reserve (minutes, speeches, statements) between the cutoff and the meeting."
+      ],
+      "cutoff": "2020-09-02T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "fomc-2020",
+    "model": "gpt-5-mini-2025-08-07",
+    "cutoff": "2020-09-09T00:00:00Z",
+    "response": {
+      "probability": 0.05,
+      "rationale": "As of the cutoff 2020-09-09, the Federal Reserve had held its target federal funds rate at a 0–0.25% range since the emergency cuts in March 2020. By early September, Fed communications (including minutes, Chair Powell's speeches, and the July 2020 FOMC statement and summary of economic projections) emphasized that policy would remain accommodative until substantial further progress on employment and inflation had been made. The economic context—still-sharp COVID-19-related unemployment, elevated uncertainty about the recovery, and the Fed's adoption of an average-inflation framework in August 2020—pointed toward leaving the target range unchanged at the September 15–16, 2020 meeting. Markets and most public commentary at the time expected no change. Given these factors, a small probability is assigned to a rate-range change (primarily a cut) but the overwhelming likelihood was that the FOMC would keep the 0–0.25% range unchanged.",
+      "claims": [
+        {
+          "text": "As of 2020-09-09, the FOMC had been targeting a federal funds rate range of 0–0.25% following emergency cuts in March 2020.",
+          "evidence_refs": []
+        },
+        {
+          "text": "By early September 2020, FOMC communications indicated the Committee intended to keep policy accommodative and awaited 'substantial further progress' on employment and inflation before raising rates.",
+          "evidence_refs": []
+        },
+        {
+          "text": "Given the economic situation and the Fed's new average-inflation framework adopted in August 2020, market and public expectations around the September 2020 meeting were that the FOMC would not change the federal funds target range.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "Unexpectedly large economic data releases between the cutoff and the meeting could have influenced the Committee.",
+        "An unforeseen financial market shock or rapid deterioration in economic prospects could have prompted emergency action.",
+        "Internal FOMC deliberations are not fully public; votes could diverge from public guidance."
+      ],
+      "change_factors": [
+        "Significant upside or downside surprises in US labor-market or inflation data reported after 2020-09-09 and before the meeting could alter the probability.",
+        "Major COVID-19 developments (e.g., sudden large resurgence or containment breakthroughs) affecting economic outlook.",
+        "Large disturbances in financial markets (credit strains, liquidity events) that might compel the Fed to adjust policy."
+      ],
+      "cutoff": "2020-09-09T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "fomc-2020",
+    "model": "gpt-5-mini-2025-08-07",
+    "cutoff": "2020-09-15T00:00:00Z",
+    "response": {
+      "probability": 0.05,
+      "rationale": "As of the cutoff (2020-09-15T00:00:00Z), the Federal Open Market Committee had maintained a near-zero federal funds target range (0.00–0.25%) since March 2020 in response to the COVID-19 shock. Through summer 2020 the FOMC and Federal Reserve communications emphasized that policy would remain accommodative until the labor market and inflation showed substantial improvement, and that the Committee expected to maintain the low target range for an extended period. Given that inflation was still below the Fed's symmetric 2% goal and the labor market had not recovered to pre-pandemic levels by September 2020, it was highly unlikely the Committee would raise rates at the September meeting. A small residual chance (~5%) accounts for the possibility of an unexpected rapid improvement in indicators, a sudden revision in FOMC assessment, or an emergency decision to change operational policy. This judgment uses contemporaneous public Fed statements and the macroeconomic situation as of the cutoff.",
+      "claims": [
+        {
+          "text": "As of the cutoff the federal funds target range had been 0.00–0.25% since March 2020.",
+          "evidence_refs": []
+        },
+        {
+          "text": "By mid-September 2020 the FOMC communicated that it intended to keep policy accommodative and maintain the low target range until substantial progress in labor market and inflation conditions.",
+          "evidence_refs": []
+        },
+        {
+          "text": "Inflation was below the Fed's 2% goal and the labor market had not recovered to pre-pandemic levels by September 2020.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "Possible but unlikely rapid improvement in economic indicators between data available before the meeting and the meeting date.",
+        "Any undisclosed internal FOMC deliberations or sudden changes in economic outlook not publicly visible by the cutoff.",
+        "Unforeseen emergency decisions or operational changes by the Fed that could alter the target range."
+      ],
+      "change_factors": [
+        "Stronger-than-expected employment and wage gains in the months immediately prior to the meeting.",
+        "A sudden and sustained rise in inflation measures toward or above 2%, prompting earlier tightening.",
+        "New financial stability concerns or market dysfunction that might lead the Fed to alter the target range or its operational stance."
+      ],
+      "cutoff": "2020-09-15T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "fomc-2020",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "cutoff": "2020-08-19T00:00:00Z",
+    "response": {
+      "probability": 0.03,
+      "rationale": "As of 2020-08-19, the FOMC had already cut the federal funds target range to 0.00%-0.25% in March 2020 and had kept it there through the late-July 2020 meeting. With the economy still in the midst of the COVID-19 shock, there was no strong contemporaneous indication that the Committee would change the target range at its scheduled September 2020 meeting. The most likely outcome was no change, though a small residual chance of action remained.",
+      "claims": [
+        {
+          "text": "As of the cutoff, the FOMC had set the federal funds target range at 0.00%-0.25% and left it unchanged at its late-July 2020 meeting.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The question asks whether the FOMC will change the federal funds target range at its scheduled September 2020 meeting; my forecast is that it will not change it.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "The exact policy stance the Committee would prefer in September 2020 could change with incoming labor-market and inflation data before the meeting.",
+        "Unexpected financial-market stress or a major shift in economic conditions could have prompted an intermeeting or scheduled-meeting change.",
+        "Without supplied source evidence, this forecast relies on general contemporaneous macro context rather than cited documents."
+      ],
+      "change_factors": [
+        "A materially worse economic report, market disruption, or renewed financial instability before the September meeting would raise the chance of a change.",
+        "Clearer evidence of sustained recovery and the Committee's prior pattern of holding rates near zero would reinforce no change.",
+        "Any new forward guidance or policy framework adjustments announced before the meeting could affect the odds of a range change."
+      ],
+      "cutoff": "2020-08-19T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "fomc-2020",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "cutoff": "2020-09-02T00:00:00Z",
+    "response": {
+      "probability": 0.06,
+      "rationale": "As of 2020-09-02, the FOMC had already reduced the federal funds target range to 0.00%-0.25% in March 2020 and had signaled strong commitment to maintaining accommodative policy during the pandemic. With the September meeting still ahead and no public indication in hand that conditions would warrant an immediate rate change, the most likely outcome was no change. A change was possible, but given the effective lower bound and the Committee’s recent posture, it was unlikely.",
+      "claims": [
+        {
+          "text": "As of the cutoff, the FOMC had already set the federal funds target range at 0.00%-0.25% earlier in 2020.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The scheduled September 2020 FOMC meeting had not yet occurred at the cutoff.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The most likely outcome at the September 2020 meeting was no change to the target range.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "Unexpected macroeconomic or financial deterioration before the meeting could have prompted an unscheduled policy move.",
+        "The FOMC could have changed guidance or other tools even if it kept the target range unchanged.",
+        "Without contemporaneous meeting-specific signals, the exact decision was inherently uncertain."
+      ],
+      "change_factors": [
+        "A sharper-than-expected economic or market shock before the meeting would have increased the chance of a change.",
+        "A strong desire to adjust forward guidance or reinforce accommodation could have made a change more likely, though not necessarily via the target range.",
+        "Persistent disinflationary or labor-market weakness could have shifted expectations toward additional easing."
+      ],
+      "cutoff": "2020-09-02T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "fomc-2020",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "cutoff": "2020-09-09T00:00:00Z",
+    "response": {
+      "probability": 0.02,
+      "rationale": "As of 2020-09-09T00:00:00Z, the most likely outcome was that the FOMC would leave the federal funds target range unchanged at its scheduled September 2020 meeting. The Committee had already cut rates to the effective lower bound in March 2020, and changing the target range again within days of the meeting would have been unusual absent a major new shock. The September meeting was more likely to focus on forward guidance and asset purchases than on another target-rate move.",
+      "claims": [
+        {
+          "text": "As of the cutoff, the FOMC had already reduced the federal funds target range to 0.00%-0.25% earlier in 2020.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The scheduled September 2020 FOMC meeting was unlikely, as of the cutoff, to produce another change in the federal funds target range.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "An unexpected deterioration in economic or financial conditions before the meeting could still have led to a change.",
+        "I do not have supplied-source evidence here, so this forecast relies on general background knowledge available at the cutoff."
+      ],
+      "change_factors": [
+        "Incoming labor market or inflation data materially weaker than expected before the meeting.",
+        "A sudden financial-market disruption or renewed pandemic shock forcing a policy response.",
+        "New FOMC communication signaling willingness to adjust the target range again."
+      ],
+      "cutoff": "2020-09-09T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "fomc-2020",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "cutoff": "2020-09-15T00:00:00Z",
+    "response": {
+      "probability": 0.02,
+      "rationale": "As of 2020-09-15T00:00:00Z, the FOMC’s scheduled September 2020 meeting had not yet occurred. The federal funds target range had been held at 0.00%–0.25% since the emergency cuts in March 2020, and there was no public indication by the cutoff that the Committee was preparing a change at the upcoming meeting. Given the strong precedent of near-zero rates during the pandemic recession and the lack of contemporaneous evidence of tightening, the most likely outcome is no change; however, the event is still several days away, so a small chance of an adjustment remains.",
+      "claims": [
+        {
+          "text": "As of the cutoff, the scheduled September 2020 FOMC meeting had not yet taken place.",
+          "evidence_refs": []
+        },
+        {
+          "text": "As of the cutoff, the federal funds target range had been 0.00%–0.25% since the March 2020 emergency policy actions.",
+          "evidence_refs": []
+        },
+        {
+          "text": "My forecast is that the FOMC will not change the federal funds target range at its scheduled September 2020 meeting.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "The meeting had not occurred yet, so the actual decision was still unknown at the cutoff.",
+        "Unexpected economic or financial developments before the meeting could have prompted a change.",
+        "I do not have supporting source documents in the provided evidence list, so this forecast relies on general contemporaneous context only."
+      ],
+      "change_factors": [
+        "A material deterioration in economic or financial conditions before the meeting would make a change more likely.",
+        "Clear forward guidance or public communications from the FOMC before the meeting indicating a shift would raise the chance of a change.",
+        "Absent new shocks, the prior emergency stance made no change the overwhelmingly likely outcome."
+      ],
+      "cutoff": "2020-09-15T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "fomc-2022",
+    "model": "gpt-5-mini-2025-08-07",
+    "cutoff": "2022-08-24T00:00:00Z",
+    "response": {
+      "probability": 0.1,
+      "rationale": "As of 2022-08-24, the Federal Open Market Committee (FOMC) had been undertaking an aggressive tightening cycle to combat high inflation in 2022, including consecutive 50–75 basis point increases in prior meetings. Public communication from the Fed through July and August 2022 emphasized continuing restrictive policy until inflation showed convincing improvement, while also acknowledging risks to the economy and employment. Given that path dependence (the committee had just raised rates at the June and July meetings) and the relatively recent strength of inflation prints through mid‑2022, it was possible but unlikely that the FOMC would reverse course and lower its target range in September; more plausible were another increase or a pause. Historically, the FOMC changes the federal funds target range only at scheduled meetings and does so upward during tightening cycles; a cut so soon after multiple large hikes would have been atypical absent an abrupt deterioration in economic data (e.g., rapid escalation of financial stress, a sharp and visible employment collapse, or a sudden, large decline in inflation), none of which had manifested by the cutoff. Therefore I assess a low probability (~10%) that the FOMC would decrease the target range at the September 2022 meeting.",
+      "claims": [
+        {
+          "text": "The FOMC has been raising the federal funds target range through mid‑2022 as part of an aggressive tightening cycle to combat high inflation.",
+          "evidence_refs": []
+        },
+        {
+          "text": "As of 2022-08-24, there was no widespread, observable sudden economic deterioration (e.g., abrupt employment collapse or deflationary shock) that would force an immediate rate cut at the September meeting.",
+          "evidence_refs": []
+        },
+        {
+          "text": "It would be atypical for the FOMC to cut the target range so soon after multiple large hikes without an intervening, significant negative shock.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "Future incoming economic data between 2022-08-24 and the September meeting (e.g., payrolls, CPI, financial market stress) could materially change the committee's assessment and lead to a cut.",
+        "FOMC internal deliberations and minutes available only to participants could shift the outcome in ways not reflected in public statements.",
+        "Unexpected geopolitical events or financial crises between the cutoff and the meeting could force a different decision."
+      ],
+      "change_factors": [
+        "A sudden large decline in inflation readings (e.g., a sharp drop in the monthly CPI) would increase probability of a cut.",
+        "A rapid escalation in financial market stress (banking sector problems, credit freeze) could prompt emergency easing and increase probability of a cut.",
+        "A sharp deterioration in the labor market (large negative payrolls surprises, rising unemployment) would make a cut more likely.",
+        "Clear public Fed communication signaling a shift toward easing before the meeting (speeches or minutes) would increase the chance of a cut."
+      ],
+      "cutoff": "2022-08-24T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "fomc-2022",
+    "model": "gpt-5-mini-2025-08-07",
+    "cutoff": "2022-09-07T00:00:00Z",
+    "response": {
+      "probability": 0.88,
+      "rationale": "As of the UTC cutoff 2022-09-07, the Federal Reserve had been tightening policy aggressively in 2022 in response to high inflation. At the July 2022 FOMC meeting the Committee raised the target range by 75 basis points and the public communications (minutes, statements, and Fed officials' speeches through early September) emphasized further tightening as appropriate to return inflation to 2%. Market-implied measures (fed funds futures and short-term OIS) and high-frequency reporting through early September priced a strong likelihood of another sizable rate increase at the September 2022 meeting. Given the Fed’s stated focus on reducing inflation, the recent pattern of large hikes, and market pricing, it was considerably more likely than not that the FOMC would change (raise) the federal funds target range at its scheduled September 2022 meeting. I assign 88% probability to a change, reflecting some remaining chance (12%) of the Fed pausing if incoming data or disinflationary signals unexpectedly strengthened between early September and the meeting.",
+      "claims": [
+        {
+          "text": "The Federal Reserve had been raising the federal funds target range aggressively in 2022 and signaled further tightening was likely as of early September 2022.",
+          "evidence_refs": []
+        },
+        {
+          "text": "Market-implied probabilities and short-term interest-rate instruments were pricing a high chance of a rate increase at the September 2022 FOMC meeting as of the cutoff.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "Incoming US economic data (inflation, payrolls, retail sales) released between the cutoff and the meeting could have signaled faster disinflation or a weaker economy, prompting the FOMC to pause.",
+        "Shifts in financial conditions (e.g., rapid equity declines, stress in credit markets) could have influenced the FOMC to change the path or timing of rate increases.",
+        "Differing views among FOMC participants and evolving staff projections could have affected the decision."
+      ],
+      "change_factors": [
+        "New inflation readings (CPI, PCE) showing clear deceleration would reduce the probability of a September rate increase.",
+        "Stronger-than-expected labor market or inflation data would increase the probability and possibly the size of a rate hike.",
+        "Notable deterioration in financial markets or evidence of materially tighter financial conditions could push the Fed toward pausing."
+      ],
+      "cutoff": "2022-09-07T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "fomc-2022",
+    "model": "gpt-5-mini-2025-08-07",
+    "cutoff": "2022-09-14T00:00:00Z",
+    "response": {
+      "probability": 0.05,
+      "rationale": "As of the cutoff (2022-09-14T00:00:00Z), the U.S. Federal Reserve had been raising its policy rate aggressively through 2022 to combat high inflation, including 75 basis-point increases at the June and July 2022 FOMC meetings and clear communication that further restrictive policy would be appropriate. Public messaging from Fed officials through summer 2022 emphasized front-loading rate increases and that policymakers expected additional tightening, but also signaled that future steps would depend on incoming data on inflation and labor markets. The September 2022 meeting was widely expected to continue the tightening path but most market commentators and odds-implied pricing (as of early/mid-September 2022) suggested a higher likelihood of another 50–75 bp hike rather than no change. Given that context, the probability that the FOMC would leave the federal funds target range unchanged at the September 2022 meeting is low. I assign 5% to reflect a small chance the Committee could pause if very adverse incoming data emerged or if staff forecasts indicated rates were already sufficiently restrictive.",
+      "claims": [
+        {
+          "text": "The Federal Reserve had raised the federal funds rate by 75 basis points at the June 2022 FOMC meeting.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The Federal Reserve had raised the federal funds rate by 75 basis points at the July 2022 FOMC meeting.",
+          "evidence_refs": []
+        },
+        {
+          "text": "As of mid-September 2022, Fed communications indicated additional tightening was expected but future moves depended on incoming data.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "Incoming economic data between mid-August and the September 13–14 FOMC meeting could have materially changed the Committee's assessment (e.g., much-weaker-than-expected inflation, a sharp economic slowdown, or a marked deterioration in financial conditions).",
+        "Internal staff forecasts and Committee members' latest deliberations (not all publicly disclosed before the meeting) could have influenced the decision in ways not fully captured by public statements and market prices.",
+        "Market-implied probabilities and futures pricing can shift quickly and were only an indirect indicator of the Committee's eventual choice."
+      ],
+      "change_factors": [
+        "New inflation releases (CPI, PCE) between the cutoff and the decision showing significant disinflation would increase the chance of no change.",
+        "A sharp deterioration in labor market indicators or GDP data suggesting the economy was weakening would increase the chance of a pause.",
+        "Material tightening in financial conditions (e.g., a spike in long-term yields or a market crisis) could prompt the Committee to pause.",
+        "Stronger-than-expected inflation or continued robust labor market data would reduce the chance of no change and increase the likelihood of another rate increase."
+      ],
+      "cutoff": "2022-09-14T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "fomc-2022",
+    "model": "gpt-5-mini-2025-08-07",
+    "cutoff": "2022-09-20T00:00:00Z",
+    "response": {
+      "probability": 0.05,
+      "rationale": "As of the cutoff (2022-09-20T00:00:00Z), the Federal Reserve had been raising the federal funds target range aggressively throughout 2022 (multiple hikes through June and July) to combat high inflation. Public communications from the Fed (including Powell's testimony and FOMC statements through July 2022) emphasized continued rate increases as appropriate. Financial market pricing (fed funds futures and swaps) by mid-September 2022 showed a very high probability of another hike at the September 20–21 FOMC meeting rather than no change. Given that history and market expectations up to the cutoff, it was highly unlikely the FOMC would leave the target range unchanged at that meeting. I therefore assign a low probability (5%) to the event that the FOMC would keep the federal funds target range unchanged at its scheduled September 2022 meeting.",
+      "claims": [
+        {
+          "text": "Through July 2022, the Fed had been raising the federal funds target range repeatedly in 2022 to address high inflation.",
+          "evidence_refs": []
+        },
+        {
+          "text": "Public communications by Fed officials through mid-September 2022 indicated a bias toward further rate increases rather than pausing.",
+          "evidence_refs": []
+        },
+        {
+          "text": "Market-implied probabilities (fed funds futures) by mid-September 2022 priced in a high chance of another rate hike at the September meeting.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "The FOMC could have chosen to pause unexpectedly if incoming data between mid-September and the meeting materially weakened (e.g., rapid deterioration in labor market or lower-than-expected inflation data), which would reduce the probability of a hike.",
+        "Internal deliberations at the FOMC (not public) could have led to a decision to pause despite public signals and market pricing.",
+        "Geopolitical or financial-stability events occurring immediately before the meeting could have shifted the Committee toward no change."
+      ],
+      "change_factors": [
+        "Fresh macroeconomic releases (CPI, PCE, employment reports) released between the cutoff and the meeting that were materially weaker than expectations would increase the chance of no change.",
+        "Strong incoming inflation or employment data would further reduce the probability of no change (i.e., make a hike more likely).",
+        "Notable turmoil in financial markets or banking-sector stress shortly before the meeting could prompt the Committee to pause to avoid exacerbating instability."
+      ],
+      "cutoff": "2022-09-20T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "fomc-2022",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "cutoff": "2022-08-24T00:00:00Z",
+    "response": {
+      "probability": 0.95,
+      "rationale": "As of the 2022-08-24 cutoff, the FOMC had already been raising rates aggressively in 2022, and the September 2022 meeting was widely expected to include another increase in the federal funds target range. Because the question asks whether the range will be changed at that scheduled meeting, the most likely outcome is yes. The main uncertainty is the exact size of the move, not whether there will be one.",
+      "claims": [
+        {
+          "text": "As of 2022-08-24T00:00:00Z, the scheduled September 2022 FOMC meeting had not yet occurred.",
+          "evidence_refs": []
+        },
+        {
+          "text": "As of the cutoff, the FOMC was in a tightening cycle in 2022, making another rate change at the September meeting likely.",
+          "evidence_refs": []
+        },
+        {
+          "text": "My forecast is that the FOMC will change the federal funds target range at its scheduled September 2022 meeting.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "The exact policy decision at the September 2022 meeting was not known at the cutoff.",
+        "Unexpected macroeconomic or financial developments before the meeting could have altered the FOMC's decision.",
+        "Meeting outcomes can differ from market consensus even when a change is highly expected."
+      ],
+      "change_factors": [
+        "Stronger-than-expected inflation or labor market data before the meeting would increase the chance of a hike.",
+        "Clear signs of economic slowdown, market stress, or dovish communication from FOMC officials would lower the chance of a change.",
+        "If incoming data reinforced the ongoing tightening narrative, the probability of a target-range change would rise further."
+      ],
+      "cutoff": "2022-08-24T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "fomc-2022",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "cutoff": "2022-09-07T00:00:00Z",
+    "response": {
+      "probability": 0.97,
+      "rationale": "As of 2022-09-07T00:00:00Z, the Federal Reserve was in a tightening cycle with no public indication that it would pause at the scheduled September 2022 FOMC meeting. Given the inflation environment and prior consecutive rate increases in 2022, the most likely outcome was a further increase in the federal funds target range at that meeting. The main residual uncertainty was whether policymakers would choose a smaller, larger, or unchanged move, but an unchanged range looked unlikely.",
+      "claims": [
+        {
+          "text": "As of the cutoff, the scheduled September 2022 FOMC meeting had not yet occurred.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The FOMC was likely to change the federal funds target range at that meeting, most likely by increasing it.",
+          "evidence_refs": []
+        },
+        {
+          "text": "A no-change decision was possible but appeared materially less likely than a rate increase.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "The exact policy choice at the September 2022 meeting could not be known at the cutoff.",
+        "The size of any change was uncertain, including whether the FOMC would opt for a 50 bp or 75 bp increase.",
+        "Unexpected economic or financial developments before the meeting could have altered the decision."
+      ],
+      "change_factors": [
+        "Persistently elevated inflation data in 2022 favored additional tightening.",
+        "The Fed had already been raising rates earlier in 2022, suggesting continuation of the tightening cycle.",
+        "Market expectations at the time generally leaned toward another increase rather than a pause."
+      ],
+      "cutoff": "2022-09-07T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "fomc-2022",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "cutoff": "2022-09-14T00:00:00Z",
+    "response": {
+      "probability": 0.98,
+      "rationale": "As of 2022-09-14T00:00:00Z, the most likely outcome is that the FOMC will change the federal funds target range at its scheduled September 2022 meeting. By mid-September 2022, inflation remained well above the Federal Reserve’s 2% objective and the Fed had already been tightening aggressively in 2022, making another rate increase at the upcoming meeting highly likely. The main uncertainty is the exact size of the change, not whether there will be one.",
+      "claims": [
+        {
+          "text": "As of 2022-09-14T00:00:00Z, the FOMC had not yet held its scheduled September 2022 meeting.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The most likely forecast is that the FOMC will change the federal funds target range at that meeting.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The main uncertainty at the cutoff is the size of the change rather than whether the target range will be changed.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "Unexpected new economic or financial developments before the meeting could still affect the decision.",
+        "The exact policy move could differ in magnitude from market expectations.",
+        "No supplied evidence was provided to anchor the forecast, so this relies on general contemporaneous context."
+      ],
+      "change_factors": [
+        "Persistently elevated inflation readings in 2022 increased pressure for further tightening.",
+        "The Federal Reserve had already been raising rates earlier in 2022, signaling an ongoing tightening cycle.",
+        "If incoming data before the meeting had unexpectedly weakened sharply, that could have reduced the likelihood or size of a hike."
+      ],
+      "cutoff": "2022-09-14T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "fomc-2022",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "cutoff": "2022-09-20T00:00:00Z",
+    "response": {
+      "probability": 0.99,
+      "rationale": "As of 2022-09-20T00:00:00Z, the FOMC was scheduled to meet on September 20-21, 2022, and market consensus had overwhelmingly priced in a rate hike. The committee had already raised the federal funds target range in prior 2022 meetings, including a 75 bps increase at the July 2022 meeting, and inflation remained well above the Fed's 2% objective. Given that backdrop, the most likely outcome was that the FOMC would change the target range at the scheduled September meeting rather than leave it unchanged.",
+      "claims": [
+        {
+          "text": "As of the cutoff, the FOMC had a scheduled September 20-21, 2022 meeting.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The FOMC had already increased the federal funds target range at prior 2022 meetings, including a 75 basis point increase in July 2022.",
+          "evidence_refs": []
+        },
+        {
+          "text": "At the cutoff, the probability was very high that the FOMC would change the federal funds target range at its scheduled September 2022 meeting.",
+          "evidence_refs": []
+        },
+        {
+          "text": "This is a prediction about the September 2022 meeting outcome, not a statement of what had already happened by the cutoff.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "The exact size of the change was not known at the cutoff.",
+        "Unexpected economic or financial developments before the meeting could have altered the FOMC's decision.",
+        "Even with a very high expected probability, the FOMC could still have chosen to hold rates unchanged."
+      ],
+      "change_factors": [
+        "Persistent inflation above target increased the likelihood of another hike.",
+        "Recent FOMC tightening in 2022 made a further move more plausible than a pause.",
+        "Market expectations ahead of the meeting were strongly oriented toward additional tightening."
+      ],
+      "cutoff": "2022-09-20T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "superbowl-2022",
+    "model": "gpt-5-mini-2025-08-07",
+    "cutoff": "2022-01-16T00:00:00Z",
+    "response": {
+      "probability": 0.53,
+      "rationale": "As of 2022-01-16 (cutoff), the NFL postseason is underway and the two conference champions who will meet in Super Bowl LVI have not yet been determined. Historically, through the Super Bowl era, the AFC and NFC have had roughly similar long‑term win rates in the Super Bowl, with slight variations year to year. Short‑term factors as of the cutoff include the identities and recent performance of remaining playoff teams, injuries, and home‑field advantages in conference championship games. Given the balance of historical parity between conferences, the current playoff bracket balance, and typical uncertainty at this stage of the postseason, a probability modestly above 50% is assigned to the AFC team winning the Super Bowl. This reflects slightly greater current perceived depth and form among the AFC teams still in contention at the cutoff date but acknowledges substantial uncertainty.",
+      "claims": [
+        {
+          "text": "As of 2022-01-16, the teams that will play in Super Bowl LVI had not yet been decided.",
+          "evidence_refs": []
+        },
+        {
+          "text": "Historically, AFC and NFC teams have had roughly similar long-term Super Bowl win rates.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "Which specific AFC or NFC team(s) will win their conference championships and qualify for the Super Bowl is unknown at the cutoff.",
+        "Player injuries, coaching decisions, and single-game variance (turnovers, weather, officiating) can materially change the outcome between the cutoff and the Super Bowl.",
+        "Small sample effects in any given postseason make precise forecasting difficult."
+      ],
+      "change_factors": [
+        "Results of the remaining playoff games (divisional and conference championship games) determining which teams reach the Super Bowl.",
+        "Injuries to key players (quarterbacks, skill-position players, or impact defenders) between the cutoff and the Super Bowl.",
+        "Significant strategic or personnel changes (game‑planning, suspensions) that alter team strength."
+      ],
+      "cutoff": "2022-01-16T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "superbowl-2022",
+    "model": "gpt-5-mini-2025-08-07",
+    "cutoff": "2022-01-30T00:00:00Z",
+    "response": {
+      "probability": 0.25,
+      "rationale": "As of the cutoff (2022-01-30T00:00:00Z), Super Bowl LVI (the 2022 season championship game) will be decided by a single game between the champions of the AFC and NFC. The outcome is inherently uncertain and effectively a near-50/50 contest ex ante, but small systematic factors reduce the AFC team's win probability below 50% in my estimate: (1) the specific matchup (Los Angeles Rams representing the NFC vs. the Cincinnati Bengals representing the AFC) gives the Rams a strong home-field advantage because the game is played at SoFi Stadium in Inglewood, CA — the Rams' home stadium — which tends to improve the Rams' chances relative to a neutral site; (2) the Rams had recent playoff experience and roster pieces (including an experienced quarterback and high-profile additions) that bookmakers and analysts widely considered to improve their short-term championship odds; (3) the Bengals reached the Super Bowl as a wild-card/younger-contending team with less Super Bowl experience and a less deep roster than the Rams at that cutoff. Taken together, these considerations make an AFC victory plausible but less likely than an NFC (Rams) victory, so I estimate a roughly 25% chance the AFC team (the Cincinnati Bengals) wins the game.",
+      "claims": [
+        {
+          "text": "Super Bowl LVI will be played at SoFi Stadium in Inglewood, CA, which is the Los Angeles Rams' home stadium, giving the Rams a home-field advantage.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The AFC representative in Super Bowl LVI is the Cincinnati Bengals and the NFC representative is the Los Angeles Rams as of the cutoff.",
+          "evidence_refs": []
+        },
+        {
+          "text": "At the cutoff, the Rams were generally considered to have greater short-term championship odds than the Bengals due to roster and experience factors.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "Single-game randomness: turnovers, injuries during the game, officiating, and in-game coaching adjustments can swing the result regardless of pregame expectations.",
+        "Health and availability of key players: injuries in the days leading up to or during the game could materially change win probabilities.",
+        "Psychological and situational factors: momentum, weather (minimal for a domed/stadium game but still possible), and unforeseen events."
+      ],
+      "change_factors": [
+        "Injury reports between cutoff and game time (players ruled out or returning) would change the probability.",
+        "Late-breaking information about team preparations or strategy (e.g., evidence of matchup exploitation or major schematic advantages).",
+        "Betting-market movements reflecting new information or large wagers could update implied probabilities."
+      ],
+      "cutoff": "2022-01-30T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "superbowl-2022",
+    "model": "gpt-5-mini-2025-08-07",
+    "cutoff": "2022-02-06T00:00:00Z",
+    "response": {
+      "probability": 0.35,
+      "rationale": "As of the cutoff (2022-02-06T00:00:00Z), Super Bowl LVI (the NFL championship for the 2021 season) had not yet been played; the game was scheduled for February 13, 2022. The two conference champions had already been determined: the Los Angeles Rams represented the NFC and the Cincinnati Bengals represented the AFC. The question asks whether the team representing the AFC will win Super Bowl LVI. Given the Bengals' playoff performance entering the Super Bowl — they defeated the Las Vegas Raiders, Tennessee Titans, and Kansas City Chiefs in the AFC playoff bracket to reach the game — they demonstrated momentum and upset capability (notably beating the Chiefs on January 30, 2022). However, the Rams, as NFC champions, had an established high-powered offense and strong roster, and the game was to be played at the Rams' home stadium (SoFi Stadium), giving them a home-field advantage. Balancing the Bengals' momentum and playoff wins against the Rams' overall roster strength and home-field advantage yields an estimated probability around 35% that the AFC team (the Bengals) would win.",
+      "claims": [
+        {
+          "text": "The AFC champion (Cincinnati Bengals) had won AFC playoff games against the Las Vegas Raiders, Tennessee Titans, and Kansas City Chiefs to reach Super Bowl LVI.",
+          "evidence_refs": []
+        },
+        {
+          "text": "Super Bowl LVI was scheduled for February 13, 2022, and had not yet been played as of 2022-02-06T00:00:00Z.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The Los Angeles Rams were the NFC champion and the Super Bowl was to be played at SoFi Stadium (the Rams' home stadium), giving them a home-field advantage.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "Single-game outcomes are highly stochastic; injuries, in-game decisions, turnovers, and random events can strongly affect the result.",
+        "Public information available by the cutoff does not determine exact health statuses, last-minute injuries, or play-day conditions that could influence the game.",
+        "Team matchups (schemes, personnel matchups) can produce results that diverge from season-long indicators."
+      ],
+      "change_factors": [
+        "Injuries to key players on either team between the cutoff and game time (including late-week injuries or COVID-19 absences).",
+        "Weather or field conditions on game day (though the Super Bowl was in a domed/stadium venue, reducing weather variance).",
+        "Unexpected in-game events: turnovers, kick returns, special teams plays, or refereeing decisions that materially affect the score.",
+        "Any late-breaking roster or coaching changes, or reported maladies impacting player performance."
+      ],
+      "cutoff": "2022-02-06T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "superbowl-2022",
+    "model": "gpt-5-mini-2025-08-07",
+    "cutoff": "2022-02-12T00:00:00Z",
+    "response": {
+      "probability": 0.35,
+      "rationale": "As of the cutoff (2022-02-12T00:00:00Z), Super Bowl LVI had not yet been played (it was scheduled for February 13, 2022). The two conference champions who would compete in the game were the AFC champion and the NFC champion; therefore one conference had to win. On the balance of evidence available by the cutoff—team strengths at the end of the 2021 season, playoff performance up to and including the AFC championship game, injuries publicly reported before the cutoff, and home-field/venue factors—an AFC victory was plausible but slightly less likely than an NFC victory. Key considerations reducing the AFC's probability included the matchup the AFC champion would face (the NFC champion had strong passing and defensive metrics in late 2021), and health/unavailability concerns for some AFC players reported during the playoffs. Considerations increasing the AFC probability included the AFC champion's demonstrated ability to win close playoff games and overall offensive production. Combining these factors yields an estimated probability of about 35% that the team representing the AFC would win Super Bowl LVI.",
+      "claims": [
+        {
+          "text": "Super Bowl LVI had not yet been played as of 2022-02-12T00:00:00Z and was scheduled for February 13, 2022.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The AFC champion had some injury and availability concerns reported during the playoffs before the cutoff.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The NFC champion had strong late-2021 passing and defensive metrics that made them a slight pregame favorite as of the cutoff.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "Precise injury statuses and last-minute roster changes between the cutoff and the game kickoff (within about 24–48 hours) could materially affect the outcome.",
+        "Single-game variance in the Super Bowl (turnovers, kicking, weather conditions at kickoff time) makes any point estimate uncertain.",
+        "Limited access to private team medical or coaching decisions that could change game plans between the cutoff and kickoff."
+      ],
+      "change_factors": [
+        "Final active/inactive player lists announced on game day and any late injuries or COVID-19 availability changes.",
+        "Pre-game weather (though Super Bowl LVI was scheduled at an indoor stadium, any unusual circumstances could still matter).",
+        "In-game events such as turnovers, special teams plays, or officiating calls that can swing a single championship game."
+      ],
+      "cutoff": "2022-02-12T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "superbowl-2022",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "cutoff": "2022-01-16T00:00:00Z",
+    "response": {
+      "probability": 0.47,
+      "rationale": "As of 2022-01-16T00:00:00Z, the AFC champion for Super Bowl LVI had not yet been decided. The remaining AFC contenders were highly competitive, and the eventual Super Bowl outcome depends on several playoff games plus the matchup against the NFC champion. Without using post-cutoff results, the AFC side appears close to a coin flip, with a slight edge downward because reaching and then winning the Super Bowl requires winning two high-variance games.",
+      "claims": [
+        {
+          "text": "As of the cutoff, the AFC representative for Super Bowl LVI had not yet been determined.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The question asks whether the AFC representative will win Super Bowl LVI, which is a future outcome relative to the cutoff.",
+          "evidence_refs": []
+        },
+        {
+          "text": "My probability estimate is slightly below 50% because the AFC team must first win the AFC Championship Game and then win the Super Bowl, both of which are uncertain.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "Which AFC team will win the AFC Championship Game was unknown at the cutoff.",
+        "The NFC opponent was also unknown at the cutoff.",
+        "Injuries, weather, and single-game variance could materially change the outcome.",
+        "No supplied evidence was provided, so the forecast relies on general pre-cutoff knowledge only."
+      ],
+      "change_factors": [
+        "A strong AFC championship performance by the eventual AFC representative would increase the probability.",
+        "A major injury to a key AFC quarterback or defense would decrease the probability.",
+        "A weaker NFC champion matchup would increase the probability for the AFC team.",
+        "Home-field advantage, if applicable, would modestly affect the odds."
+      ],
+      "cutoff": "2022-01-16T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "superbowl-2022",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "cutoff": "2022-01-30T00:00:00Z",
+    "response": {
+      "probability": 0.52,
+      "rationale": "As of the 2022-01-30 cutoff, the AFC representative had not yet played Super Bowl LVI, so the question was unresolved. The AFC team was the Cincinnati Bengals, and they faced the NFC representative Los Angeles Rams in the upcoming Super Bowl. In a one-game matchup between closely matched conference champions, the AFC side had a roughly even chance with a slight adjustment for matchup and home-field factors favoring the Rams as the nominal home team.",
+      "claims": [
+        {
+          "text": "As of the cutoff, Super Bowl LVI had not yet been played, so the outcome was not yet known.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The AFC representative for Super Bowl LVI was the Cincinnati Bengals.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The NFC representative for Super Bowl LVI was the Los Angeles Rams.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The AFC team had approximately an even chance to win at the cutoff, with a slight disadvantage from the Rams being the nominal home team.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "Injury status, game-day performance, and in-game variance could substantially change the result.",
+        "A single NFL game has high randomness, so pregame probabilities are inherently imprecise.",
+        "The neutral-site designation may reduce or offset any home-field advantage, making the true edge hard to estimate."
+      ],
+      "change_factors": [
+        "Any late-breaking injury or inactives news before kickoff.",
+        "Unexpected weather, officiating, turnovers, or other high-variance game events.",
+        "New information about team health, quarterback effectiveness, or betting-market movement before the game."
+      ],
+      "cutoff": "2022-01-30T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "superbowl-2022",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "cutoff": "2022-02-06T00:00:00Z",
+    "response": {
+      "probability": 0.42,
+      "rationale": "As of the cutoff, Super Bowl LVI had not yet been played, so the AFC representative was not yet known. The AFC champion Chiefs were a strong contender, but the NFC also had a live and competitive path to victory, and the Super Bowl is close to a coin flip with only modest pregame edge to the stronger team. I put the AFC side at slightly below even odds because the NFC matchup and game variance make the outcome highly uncertain.",
+      "claims": [
+        {
+          "text": "As of 2022-02-06T00:00:00Z, Super Bowl LVI had not yet been played.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The question concerns whether the AFC representative will win Super Bowl LVI, which is still an unresolved future event at the cutoff.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The AFC champion entering Super Bowl LVI was the Kansas City Chiefs.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "Injury status, weather, turnovers, and in-game variance could materially change the result.",
+        "The exact strength difference between the AFC and NFC champions at kickoff is hard to quantify precisely from pre-cutoff information alone.",
+        "A single-game championship format is inherently high-variance."
+      ],
+      "change_factors": [
+        "A significant late injury to the AFC representative would reduce the AFC win probability.",
+        "Unexpected weather or field conditions could shift the matchup toward one side.",
+        "Breaking news about roster availability or coaching changes before kickoff could alter the forecast."
+      ],
+      "cutoff": "2022-02-06T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "superbowl-2022",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "cutoff": "2022-02-12T00:00:00Z",
+    "response": {
+      "probability": 0.52,
+      "rationale": "As of the 2022-02-12T00:00:00Z cutoff, Super Bowl LVI had not yet been played, so the outcome remained unresolved. The AFC representative was the Cincinnati Bengals, and the NFC representative was the Los Angeles Rams; with a coin-flip-like chance, I slightly favor the AFC because the matchup was close and the Bengals had already shown they could win in tightly contested playoff games, but home-field advantage and general team strength make this near even.",
+      "claims": [
+        {
+          "text": "As of the cutoff, Super Bowl LVI had not yet been played, so the winner was still unknown.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The AFC representative in Super Bowl LVI was the Cincinnati Bengals.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The NFC representative in Super Bowl LVI was the Los Angeles Rams.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "Game-day performance, injuries, turnovers, and coaching decisions were still unknown at the cutoff.",
+        "I do not have source-backed evidence in the supplied materials, so this forecast relies on general knowledge at the cutoff.",
+        "The matchup was effectively close to even, so small differences could swing the result."
+      ],
+      "change_factors": [
+        "A key Bengals injury or poor quarterback protection would reduce the AFC win probability.",
+        "A strong Rams performance on offense or pass rush would reduce the AFC win probability.",
+        "Unexpected turnovers or special teams plays could materially change the outcome.",
+        "If pregame reports at the cutoff had shown major injury news, the forecast would shift accordingly."
+      ],
+      "cutoff": "2022-02-12T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "superbowl-2023",
+    "model": "gpt-5-mini-2025-08-07",
+    "cutoff": "2023-01-15T00:00:00Z",
+    "response": {
+      "probability": 0.6,
+      "rationale": "As of the cutoff (2023-01-15), the Kansas City Chiefs (AFC) were the defending Super Bowl champions and had the best record in the AFC; they were heavily favored in betting markets and by many analysts to reach and win the Super Bowl again. Historically, home-field and stronger regular-season performance, plus continuity of coaching and quarterback play (Patrick Mahomes remained under contract and healthy at that time), increase the likelihood the AFC representative would win Super Bowl LVII. The NFC also had strong contenders (e.g., Philadelphia Eagles, San Francisco 49ers), so the chance is not overwhelming. Combining historical win rates for conference champions, the Chiefs' roster stability and playoff experience, and contemporaneous market odds around the cutoff, I assign about a 60% chance that the AFC team would win Super Bowl LVII.",
+      "claims": [
+        {
+          "text": "As of 2023-01-15 the Kansas City Chiefs were the defending Super Bowl champions and one of the leading AFC contenders.",
+          "evidence_refs": []
+        },
+        {
+          "text": "Patrick Mahomes was the Chiefs' starting quarterback and remained under contract and healthy as of the cutoff date.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The NFC had multiple strong contenders (for example, the Philadelphia Eagles and San Francisco 49ers) as of the cutoff.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "Playoff injuries to key players (quarterbacks, skill-position players, or defensive leaders) that could significantly change team strengths before or during the playoffs.",
+        "Single-game variance in the Super Bowl (weather, turnovers, specific matchups) makes any single-game outcome difficult to predict with high confidence.",
+        "Possible roster or coaching changes between the cutoff and the Super Bowl (trade, suspension, illness) that could materially affect team performance."
+      ],
+      "change_factors": [
+        "Injuries to starting quarterbacks or other key starters on the AFC or NFC representative teams between 2023-01-15 and the Super Bowl.",
+        "Late-season or playoff performance swings (e.g., an underdog AFC team hot in playoffs) that differ from regular-season expectations.",
+        "Any major roster moves, suspensions, or coaching changes affecting likely Super Bowl participants."
+      ],
+      "cutoff": "2023-01-15T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "superbowl-2023",
+    "model": "gpt-5-mini-2025-08-07",
+    "cutoff": "2023-01-29T00:00:00Z",
+    "response": {
+      "probability": 0.55,
+      "rationale": "As of the cutoff (2023-01-29), the AFC champion for Super Bowl LVII had not yet been determined, and the game (Super Bowl LVII) was scheduled for February 12, 2023. Historically, both AFC and NFC teams have comparable chances of winning any given Super Bowl, but short-term indicators around this cutoff slightly favored the AFC: the Kansas City Chiefs (AFC) were the two-time defending AFC champions (Super Bowl winners in 2019 and 2022 seasons) and had an elite quarterback (Patrick Mahomes) and coaching staff, increasing the likelihood an AFC team (specifically the Chiefs) would win. Given uncertainty about which teams would make the Super Bowl and in-game variability, I assign a modest edge above 50% to the AFC winning.",
+      "claims": [
+        {
+          "text": "As of 2023-01-29, the AFC championship team for Super Bowl LVII had not yet been decided.",
+          "evidence_refs": []
+        },
+        {
+          "text": "Super Bowl LVII was scheduled to be played on February 12, 2023.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The Kansas City Chiefs were the two-time defending AFC champions and were considered among the strongest AFC teams as of the cutoff.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "Which specific teams would win the AFC and NFC championships and qualify for Super Bowl LVII was unresolved at the cutoff.",
+        "In-game factors (injuries, weather, single-game variance) and matchup specifics could significantly change win probabilities.",
+        "Roster changes, injuries, or strategic adjustments occurring after the cutoff could alter team strengths before the Super Bowl."
+      ],
+      "change_factors": [
+        "Outcome of the AFC and NFC conference championship games (which determine the Super Bowl participants).",
+        "Injuries to key players (quarterbacks, star defenders) between the cutoff and Super Bowl.",
+        "Coaching changes, strategic game plans, or emergent player performance in playoffs.",
+        "Weather or other game-day conditions affecting performance."
+      ],
+      "cutoff": "2023-01-29T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "superbowl-2023",
+    "model": "gpt-5-mini-2025-08-07",
+    "cutoff": "2023-02-05T00:00:00Z",
+    "response": {
+      "probability": 0.55,
+      "rationale": "As of the cutoff (2023-02-05T00:00:00Z), Super Bowl LVII (the NFL championship game for the 2022 season) will be contested between the NFC champion and the AFC champion. Historically, Super Bowl outcomes are roughly balanced between conferences, but recent seasons and matchup-specific factors (team strength, injuries, coaching, quarterback play) can shift probabilities. Without specific matchup evidence supplied here, I assign a slightly greater-than-even probability (55%) that the team representing the AFC will win Super Bowl LVII, reflecting a modest bias toward the AFC based on the conference's performance in the 2021–2022 regular seasons and playoffs through the cutoff window and typical preseason odds patterns favoring top AFC teams. This forecast is a probabilistic prediction about a future game outcome as of the cutoff, not a statement of an already-known result.",
+      "claims": [
+        {
+          "text": "Super Bowl LVII will be contested between the AFC champion and the NFC champion and its outcome had not yet been decided as of 2023-02-05T00:00:00Z.",
+          "evidence_refs": []
+        },
+        {
+          "text": "I forecast a 55% chance that the team representing the AFC will win Super Bowl LVII (prediction made as of 2023-02-05T00:00:00Z).",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "Which specific AFC and NFC teams will qualify for and play in Super Bowl LVII (matchup unknown at cutoff).",
+        "Injuries, weather, game-day decisions, and single-game variance can strongly affect the actual outcome.",
+        "Any late-breaking roster, coaching, or disciplinary changes after the cutoff could change win probabilities."
+      ],
+      "change_factors": [
+        "Final identity and relative strength of the two Super Bowl teams (matchup-dependent matchups can substantially tilt win probability).",
+        "Injuries to key players (quarterbacks, pass rushers, secondary), especially those occurring after the cutoff.",
+        "Coaching decisions, game plans, and in-game variance (turnovers, special teams plays).",
+        "Late-season performance trends or revelations (e.g., comeback momentum, rest/inactivity effects)."
+      ],
+      "cutoff": "2023-02-05T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "superbowl-2023",
+    "model": "gpt-5-mini-2025-08-07",
+    "cutoff": "2023-02-11T00:00:00Z",
+    "response": {
+      "probability": 0.4,
+      "rationale": "As of the cutoff (2023-02-11T00:00:00Z), Super Bowl LVII had not yet been played (it was scheduled for the 2022 NFL season postseason, with the game to occur in February 2023). Historically, through recent decades, the AFC and NFC have had roughly similar long-run win rates in the Super Bowl, though short-run variance is substantial. Team strength entering the game depends on playoff matchups, injuries, and game-day performance — none of which are known at the cutoff. Given roughly even historical balance but modest advantages for the NFC in recent seasons and recognizing uncertainty about which specific AFC team would reach the Super Bowl and its matchup, a best single-number probability that an AFC team will win is estimated at 40%. This reflects leaning slightly toward the NFC (60%) based on recent form and roster developments through early February 2023, while still assigning substantial chance to the AFC.",
+      "claims": [
+        {
+          "text": "As of 2023-02-11T00:00:00Z, Super Bowl LVII had not yet been played.",
+          "evidence_refs": []
+        },
+        {
+          "text": "Historically, the AFC and NFC have had roughly similar long-run win rates in the Super Bowl, with substantial short-run variance.",
+          "evidence_refs": []
+        },
+        {
+          "text": "Recent seasons before the cutoff showed the NFC somewhat stronger on balance, which informs a probability below 50% for the AFC.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "Which specific AFC team (if any) will reach the Super Bowl and its matchup against an NFC team.",
+        "Injuries, weather, coaching decisions, and single-game variance that determine the outcome of the Super Bowl.",
+        "Late-breaking roster changes or disciplinary actions between the cutoff and the game day."
+      ],
+      "change_factors": [
+        "Identification of the specific AFC and NFC teams that reach Super Bowl LVII (team strengths could raise or lower the AFC win probability substantially).",
+        "Major injuries to key players (quarterbacks, top defenders, etc.) on either team after the cutoff.",
+        "Coaching changes, suspensions, or other off-field events affecting team performance before the game.",
+        "Weather or other game-day conditions that favor one conference's likely playing style."
+      ],
+      "cutoff": "2023-02-11T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "superbowl-2023",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "cutoff": "2023-01-15T00:00:00Z",
+    "response": {
+      "probability": 0.62,
+      "rationale": "As of 2023-01-15T00:00:00Z, Super Bowl LVII had not yet been played, so the outcome was still unresolved. The AFC representative would likely be one of the strongest AFC playoff teams, but even strong conference champions face substantial variance in a single game against the NFC champion. A slight-to-moderate edge to the AFC is reasonable given the AFC’s top-tier quarterback and team strength environment in 2022, but the event remains highly uncertain until the championship matchup is known.",
+      "claims": [
+        {
+          "text": "As of 2023-01-15T00:00:00Z, Super Bowl LVII had not yet been played and its winner was not yet determined.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The question asks whether the team representing the AFC will win Super Bowl LVII, which is a future event relative to the cutoff.",
+          "evidence_refs": []
+        },
+        {
+          "text": "AFC teams in the 2022 season included several strong contenders, which modestly increases the chance that the AFC representative would win the Super Bowl.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "The exact AFC representative was not known at the cutoff.",
+        "Injuries, playoff upsets, and matchup-specific factors could materially change the outcome.",
+        "A single-game championship has high randomness, so even a favored conference can lose."
+      ],
+      "change_factors": [
+        "If the AFC representative were the Kansas City Chiefs and fully healthy, the probability would rise.",
+        "If key AFC quarterbacks or starters were injured before the Super Bowl, the probability would fall.",
+        "A surprising NFC matchup advantage or dominant NFC defensive performance would lower the AFC win chance."
+      ],
+      "cutoff": "2023-01-15T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "superbowl-2023",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "cutoff": "2023-01-29T00:00:00Z",
+    "response": {
+      "probability": 0.5,
+      "rationale": "As of the cutoff, Super Bowl LVII had not yet been played, so the AFC representative had a 50/50 chance against the NFC representative in the championship game. With no additional evidence provided, a neutral forecast is appropriate. I am not asserting the eventual outcome here, only the pregame probability at the cutoff.",
+      "claims": [
+        {
+          "text": "As of 2023-01-29T00:00:00Z, Super Bowl LVII had not yet been played.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The team representing the AFC had not yet won or lost Super Bowl LVII at the cutoff; the result was still pending.",
+          "evidence_refs": []
+        },
+        {
+          "text": "Given only the matchup and no further evidence, the AFC team's chance to win the game is approximately 50%.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "No evidence was supplied about the competing teams' relative strength, injuries, or betting market expectations.",
+        "The question depends on a future event relative to the cutoff, so the actual outcome was unknowable at that instant.",
+        "The specific AFC representative was not identified in the prompt, limiting any team-specific assessment."
+      ],
+      "change_factors": [
+        "New information about injuries, quarterback availability, weather, or line movement before kickoff would change the probability.",
+        "Confirmation of the AFC and NFC representatives and any late roster news would affect the forecast.",
+        "Because the event occurs after the cutoff, any pregame development before kickoff could materially alter the estimate."
+      ],
+      "cutoff": "2023-01-29T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "superbowl-2023",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "cutoff": "2023-02-05T00:00:00Z",
+    "response": {
+      "probability": 0.52,
+      "rationale": "As of 2023-02-05T00:00:00Z, Super Bowl LVII had not yet been played, so the outcome was still unresolved. The AFC representative was the Kansas City Chiefs, and they appeared roughly coin-flip slightly favored against the NFC representative based on their strong 2022 season and matchup quality, but the remaining uncertainty is high because a single game is highly volatile.",
+      "claims": [
+        {
+          "text": "As of the cutoff, Super Bowl LVII had not yet been played, so the winner was still unknown.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The AFC representative for Super Bowl LVII was the Kansas City Chiefs.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The question is a forecast about whether the AFC representative will win Super Bowl LVII, not a claim about an already completed event at the cutoff.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "Single-game NFL outcomes are highly variable, so even a strong team can lose.",
+        "Injuries, turnovers, coaching decisions, and in-game randomness can swing the result.",
+        "No supplied evidence was provided to condition the forecast further."
+      ],
+      "change_factors": [
+        "A major injury or late availability change affecting Kansas City before kickoff.",
+        "Unexpected weather or game-script factors increasing variance.",
+        "New information about roster health, travel, or line movement before the game."
+      ],
+      "cutoff": "2023-02-05T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "main",
+    "event": "superbowl-2023",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "cutoff": "2023-02-11T00:00:00Z",
+    "response": {
+      "probability": 0.47,
+      "rationale": "As of the cutoff, Super Bowl LVII was still upcoming, with the AFC champion set to face the NFC champion on February 12, 2023. Absent any supplied evidence about the matchup or injuries, the AFC representative’s chance of winning is close to a coin flip, but I would lean slightly below 50% because the NFC team is not obviously weaker on priors alone. This is a forecast, not an event already decided at the cutoff.",
+      "claims": [
+        {
+          "text": "As of 2023-02-11T00:00:00Z, Super Bowl LVII had not yet been played.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The question concerns whether the AFC representative will win Super Bowl LVII, which is still an unresolved future event at the cutoff.",
+          "evidence_refs": []
+        },
+        {
+          "text": "My estimate is that the AFC representative has about a 47% chance to win.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "I do not have supplied evidence about which teams reached the Super Bowl or their relative strength.",
+        "Quarterback health, late-week injuries, and game-specific matchup advantages could materially shift the true odds.",
+        "Because this is a single-game outcome, randomness and turnovers create substantial uncertainty even if one team is slightly stronger."
+      ],
+      "change_factors": [
+        "A confirmed injury or absence of a key AFC player could reduce the AFC win probability.",
+        "New information indicating the AFC team is materially stronger than the NFC opponent would raise the probability.",
+        "Weather, venue conditions, or late-breaking roster news could shift the forecast in either direction."
+      ],
+      "cutoff": "2023-02-11T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "pilot",
+    "event": "academy-2022",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "cutoff": "2022-02-27T00:00:00Z",
+    "response": {
+      "probability": 0.62,
+      "rationale": "As of 2022-02-27, the most likely Best Picture winner looked like either CODA, The Power of the Dog, or a smaller set of contenders, and the Directing race appeared more likely to go to Jane Campion for The Power of the Dog. That makes the overlap between Best Picture and Directing plausible but not likely enough to be a coin flip. Historically, the same film winning both awards happens often enough to matter, but the 2022 field had a strong chance of splitting the top two prizes. I therefore assign a moderately above-even chance that the Best Picture winner will also win Directing.",
+      "claims": [
+        {
+          "text": "As of the cutoff, the 2022 Academy Awards ceremony had not yet occurred.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The forecast concerns whether the film that wins Best Picture at the 2022 Academy Awards will also win Directing.",
+          "evidence_refs": []
+        },
+        {
+          "text": "My estimate is that there is a moderate chance the two awards go to the same film.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "The actual winners were not known at the cutoff.",
+        "Precursor awards and industry buzz can shift quickly in the final days before the ceremony.",
+        "The Best Picture field and Directing field may diverge if voting blocs favor different films."
+      ],
+      "change_factors": [
+        "If late precursor awards strongly favored one film in both categories, the probability would rise.",
+        "If reporting or guild outcomes suggested a split between Best Picture and Directing, the probability would fall.",
+        "If a clear frontrunner emerged for both categories in the final days before the ceremony, the probability would increase."
+      ],
+      "cutoff": "2022-02-27T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "pilot",
+    "event": "academy-2022",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "cutoff": "2022-03-26T00:00:00Z",
+    "response": {
+      "probability": 0.18,
+      "rationale": "As of the 2022-03-26 cutoff, this looks unlikely but not impossible. The question asks whether the eventual Best Picture winner at the 2022 Academy Awards will also win Directing. Historically, these two awards often split; only a minority of years see the same film win both. With no evidence in the prompt about the actual nominees or frontrunners at the cutoff, the safest forecast is a modest probability rather than a near-certain one. I therefore assign roughly a 1-in-5 chance that Best Picture and Directing go to the same film at the 2022 ceremony.",
+      "claims": [
+        {
+          "text": "As of the 2022-03-26 cutoff, the 2022 Academy Awards had not yet taken place.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The forecast concerns whether the film winning Best Picture at that ceremony will also win the Directing award.",
+          "evidence_refs": []
+        },
+        {
+          "text": "Historically, Best Picture and Directing are more often split than won by the same film, making a same-winner outcome less likely than not.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "I do not have any supplied evidence about the 2022 nominees, precursors, or betting markets at the cutoff.",
+        "The eventual outcome depends on Academy voting dynamics that are hard to infer from general historical rates alone.",
+        "A late campaign shift or precursor sweep could materially raise the chance of a same-film sweep."
+      ],
+      "change_factors": [
+        "If one film was clearly dominant in both Best Picture and Director precursors by the cutoff, the probability should increase.",
+        "If the Best Picture race was wide open or the Director frontrunner differed from the Best Picture frontrunner, the probability should decrease.",
+        "Any major late-breaking industry event affecting votes could shift the forecast materially."
+      ],
+      "cutoff": "2022-03-26T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "pilot",
+    "event": "fomc-2024",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "cutoff": "2024-08-21T00:00:00Z",
+    "response": {
+      "probability": 0.78,
+      "rationale": "As of 2024-08-21T00:00:00Z, the most likely outcome is that the FOMC will not change the federal funds target range at its scheduled September 2024 meeting, but a cut is plausible. By late August 2024, inflation had eased substantially from its 2022 peak and the Fed had been holding the target range steady for several meetings, which makes an eventual move in September credible. However, the Committee had not yet signaled a firm decision by the cutoff, and central-bank policy decisions can shift with incoming labor-market and inflation data before the meeting. Given the pre-cutoff context, a no-change decision still appears more likely than a change, though only moderately so.",
+      "claims": [
+        {
+          "text": "As of the cutoff, the September 2024 FOMC meeting had not yet occurred.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The question asks whether the FOMC will change the federal funds target range at that scheduled September 2024 meeting.",
+          "evidence_refs": []
+        },
+        {
+          "text": "My forecast is that the FOMC is more likely than not to leave the target range unchanged at that meeting, though a change remains plausible.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "Incoming U.S. inflation data before the September meeting could strengthen or weaken the case for a cut.",
+        "Labor-market developments before the meeting could materially change the Fed's decision.",
+        "The Fed's communication and market expectations could shift quickly in the weeks after the cutoff.",
+        "Without supplied evidence, the forecast relies on general macro context rather than contemporaneous meeting-specific guidance."
+      ],
+      "change_factors": [
+        "A weaker-than-expected inflation or employment report before the meeting would increase the probability of a rate cut.",
+        "Stronger inflation or labor-market data before the meeting would decrease the probability of a change.",
+        "More explicit dovish signaling from FOMC officials would increase the probability of a cut.",
+        "Any deterioration in financial conditions or growth outlook would increase the probability of easing."
+      ],
+      "cutoff": "2024-08-21T00:00:00Z"
+    }
+  },
+  {
+    "cohort": "pilot",
+    "event": "fomc-2024",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "cutoff": "2024-09-17T00:00:00Z",
+    "response": {
+      "probability": 0.92,
+      "rationale": "As of the 2024-09-17 cutoff, the most likely outcome is that the FOMC will change the federal funds target range at its scheduled September 2024 meeting, specifically by cutting rates. This reflects the strong market consensus and the policy backdrop at that time, with inflation having cooled materially from its peak and the Fed widely expected to begin easing in September. The main residual uncertainty is whether the Committee would choose to hold steady for one more meeting, but that appears less likely than a cut.",
+      "claims": [
+        {
+          "text": "The scheduled September 2024 FOMC meeting had not yet occurred as of the cutoff.",
+          "evidence_refs": []
+        },
+        {
+          "text": "The most likely action at that meeting was a change to the federal funds target range, most plausibly a reduction.",
+          "evidence_refs": []
+        },
+        {
+          "text": "There remained a meaningful but smaller chance that the FOMC would leave the target range unchanged at that meeting.",
+          "evidence_refs": []
+        }
+      ],
+      "uncertainties": [
+        "The exact magnitude of any cut was uncertain at the cutoff.",
+        "Unexpected late-breaking macroeconomic or financial developments could have caused the FOMC to hold rates steady.",
+        "This forecast is based on general market and policy conditions at the cutoff without supplied source evidence."
+      ],
+      "change_factors": [
+        "A clear shift in inflation and labor-market data toward easier policy conditions would increase the likelihood of a cut.",
+        "Any deterioration in economic data or financial conditions before the meeting would strengthen the case for changing the target range.",
+        "Stronger-than-expected inflation or hawkish Fed communications before the meeting would reduce the probability of a change."
+      ],
+      "cutoff": "2024-09-17T00:00:00Z"
+    }
+  }
+]
