@@ -82,6 +82,10 @@ html:has(.home-page) { background: #f4f4f1; }
   list-style: none;
 }
 .home-email summary::-webkit-details-marker { display: none; }
+.home-email summary:hover,
+.home-email[open] summary { color: #4f4f4c; }
+.home-email summary:hover span,
+.home-email[open] summary span { text-decoration-style: solid; }
 .home-email summary:focus-visible { outline: 1px solid #59594f; outline-offset: 3px; }
 .home-email summary span {
   text-decoration: underline dotted 0.75px;
@@ -89,6 +93,11 @@ html:has(.home-page) { background: #f4f4f1; }
   overflow-wrap: anywhere;
 }
 .home-email-laplace { display: none; }
+
+@keyframes home-email-open {
+  from { opacity: 0; transform: translateY(-0.2rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .home-email summary span {
@@ -98,34 +107,53 @@ html:has(.home-page) { background: #f4f4f1; }
   .home-email-laplace { display: block; opacity: 0; transform: translateY(0.2em); }
   .home-email[data-show-laplace] .home-email-ucsd { opacity: 0; transform: translateY(-0.2em); }
   .home-email[data-show-laplace] .home-email-laplace { opacity: 1; transform: translateY(0); }
+  .home-email[open] .home-email-options {
+    animation: home-email-open 150ms cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
 }
 
 .home-email-options {
   position: absolute;
-  z-index: 1;
-  inset-block-start: calc(100% + 0.15rem);
+  z-index: 10;
+  inset-block-start: calc(100% - 0.15rem);
   inset-inline-end: 0;
   width: max-content;
-  max-width: calc(100vw - 3.25rem);
+  max-width: calc(100vw - 2.5rem);
   list-style: none;
   margin: 0;
-  padding: 0.25rem;
-  border: 1px solid #dcdcd5;
-  border-radius: 0.75rem;
-  background: #fbfbf8;
-  box-shadow: 0 0.5rem 1.5rem #26262514;
-  color: #54544d;
-  font: 0.8125rem/1.25 var(--sans);
+  padding: 0;
+  border: 1px solid #dad9d1;
+  background: #f9f9f6;
+  box-shadow: 0 6px 20px rgba(38, 38, 37, 0.08), 0 1px 2px rgba(38, 38, 37, 0.04);
+  color: var(--foreground);
+  font: 1rem/1.25 "Crimson Pro", Georgia, serif;
 }
+.home-email-options li + li { border-top: 1px solid #e8e7e0; }
 .home-email-options a {
-  display: block;
-  min-height: var(--contact-height);
-  padding: 0.75rem;
-  border-radius: 0.5rem;
-  overflow-wrap: anywhere;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: 0.45rem 0.85rem 0.55rem;
+  color: var(--foreground);
+  text-decoration: none;
+  transition: background-color 140ms ease, color 140ms ease;
 }
-.home-email-options a:hover,
-.home-email-options a:focus-visible { background: #eaeae4; }
+.home-email-options a > span:first-child { overflow-wrap: anywhere; }
+.home-email-label {
+  justify-self: end;
+  color: var(--home-faint);
+  font-size: 0.875rem;
+  white-space: nowrap;
+  transition: color 140ms ease;
+}
+.home-column .home-email-options a:hover,
+.home-column .home-email-options a:focus-visible {
+  background: rgba(52, 52, 52, 0.06);
+  color: var(--foreground);
+}
+.home-column .home-email-options a:hover .home-email-label,
+.home-column .home-email-options a:focus-visible .home-email-label { color: var(--home-muted); }
 .home-column .home-email-options a:focus-visible { outline-offset: -2px; }
 
 .home-column :is(.home-photo figcaption, .home-intro, .home-list li) a {
