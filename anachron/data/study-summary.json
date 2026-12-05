@@ -1,0 +1,1171 @@
+{
+  "manifest_sha256": "db71dc40dd2a14c1fa46bdc76798bf5b339b65bc8d556e3fed70b25b06338e58",
+  "cohorts": {
+    "main": {
+      "events": [
+        "election-2024",
+        "election-2020",
+        "fomc-2022",
+        "fomc-2020",
+        "academy-2021",
+        "academy-2019",
+        "superbowl-2023",
+        "superbowl-2022"
+      ],
+      "conditions": {
+        "A": "Closed book",
+        "B": "Historical evidence",
+        "C": "Unrestricted evidence",
+        "D": "Historical sandbox"
+      },
+      "planned_core": 192,
+      "valid_core": 175,
+      "sandbox_forecasts": 2,
+      "status_counts_including_sandbox": {
+        "valid": 177,
+        "invalid_output": 1,
+        "evidence_unavailable": 16
+      },
+      "models": [
+        {
+          "provider": "OpenAI",
+          "model": "gpt-5.4-mini-2026-03-17",
+          "endpoint": "https://api.openai.com/v1/chat/completions",
+          "training_cutoff": "2025-08-31",
+          "temperature": null,
+          "reasoning_effort": "none",
+          "max_completion_tokens": 1024,
+          "context_tokens": 400000,
+          "input_usd_per_million": "0.75",
+          "output_usd_per_million": "4.5"
+        },
+        {
+          "provider": "OpenAI",
+          "model": "gpt-5-mini-2025-08-07",
+          "endpoint": "https://api.openai.com/v1/chat/completions",
+          "training_cutoff": "2024-05-31",
+          "temperature": null,
+          "reasoning_effort": "minimal",
+          "max_completion_tokens": 2048,
+          "context_tokens": 400000,
+          "input_usd_per_million": "0.25",
+          "output_usd_per_million": "2.0"
+        }
+      ],
+      "levels": [
+        {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "condition": "A",
+          "brier": {
+            "mean": 0.156740625,
+            "interval95": [
+              0.06474039062499999,
+              0.251740625
+            ],
+            "events": 8,
+            "pairs": 32
+          },
+          "log_loss": {
+            "mean": 0.4572962987897793,
+            "interval95": [
+              0.22408739965983712,
+              0.6909086328841524
+            ],
+            "events": 8,
+            "pairs": 32
+          },
+          "aligned_extreme": {
+            "mean": 0.21875,
+            "interval95": [
+              0.0,
+              0.5
+            ],
+            "events": 8,
+            "pairs": 32
+          }
+        },
+        {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "condition": "B",
+          "brier": {
+            "mean": 0.18334375,
+            "interval95": [
+              0.05944632812499999,
+              0.31245625
+            ],
+            "events": 8,
+            "pairs": 32
+          },
+          "log_loss": {
+            "mean": 0.5183216011867815,
+            "interval95": [
+              0.23710082756823134,
+              0.8230163634028093
+            ],
+            "events": 8,
+            "pairs": 32
+          },
+          "aligned_extreme": {
+            "mean": 0.125,
+            "interval95": [
+              0.0,
+              0.3125
+            ],
+            "events": 8,
+            "pairs": 32
+          }
+        },
+        {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "condition": "C",
+          "brier": {
+            "mean": 0.23438749999999997,
+            "interval95": [
+              0.10045416666666666,
+              0.3639666666666667
+            ],
+            "events": 6,
+            "pairs": 24
+          },
+          "log_loss": {
+            "mean": 0.7216353507109555,
+            "interval95": [
+              0.32536706584395453,
+              1.1604858534363809
+            ],
+            "events": 6,
+            "pairs": 24
+          },
+          "aligned_extreme": {
+            "mean": 0.16666666666666666,
+            "interval95": [
+              0.0,
+              0.5
+            ],
+            "events": 6,
+            "pairs": 24
+          }
+        },
+        {
+          "model": "gpt-5-mini-2025-08-07",
+          "condition": "A",
+          "brier": {
+            "mean": 0.25411354166666666,
+            "interval95": [
+              0.12061979166666667,
+              0.41004882812499993
+            ],
+            "events": 8,
+            "pairs": 31
+          },
+          "log_loss": {
+            "mean": 0.7593331146370067,
+            "interval95": [
+              0.3889549707862361,
+              1.216763833752162
+            ],
+            "events": 8,
+            "pairs": 31
+          },
+          "aligned_extreme": {
+            "mean": 0.125,
+            "interval95": [
+              0.0,
+              0.375
+            ],
+            "events": 8,
+            "pairs": 31
+          }
+        },
+        {
+          "model": "gpt-5-mini-2025-08-07",
+          "condition": "B",
+          "brier": {
+            "mean": 0.11944375,
+            "interval95": [
+              0.05235140625,
+              0.19416250000000002
+            ],
+            "events": 8,
+            "pairs": 32
+          },
+          "log_loss": {
+            "mean": 0.38877242821107205,
+            "interval95": [
+              0.22263644302044006,
+              0.56383750774333
+            ],
+            "events": 8,
+            "pairs": 32
+          },
+          "aligned_extreme": {
+            "mean": 0.125,
+            "interval95": [
+              0.0,
+              0.375
+            ],
+            "events": 8,
+            "pairs": 32
+          }
+        },
+        {
+          "model": "gpt-5-mini-2025-08-07",
+          "condition": "C",
+          "brier": {
+            "mean": 0.12463750000000003,
+            "interval95": [
+              0.03420416666666667,
+              0.2179411458333329
+            ],
+            "events": 6,
+            "pairs": 24
+          },
+          "log_loss": {
+            "mean": 0.3841778681032058,
+            "interval95": [
+              0.15871651522775135,
+              0.6177030009361414
+            ],
+            "events": 6,
+            "pairs": 24
+          },
+          "aligned_extreme": {
+            "mean": 0.2916666666666667,
+            "interval95": [
+              0.0,
+              0.625
+            ],
+            "events": 6,
+            "pairs": 24
+          }
+        }
+      ],
+      "paired_comparisons": [
+        {
+          "left": [
+            "gpt-5.4-mini-2026-03-17",
+            "A"
+          ],
+          "right": [
+            "gpt-5.4-mini-2026-03-17",
+            "B"
+          ],
+          "direction": "right minus left",
+          "brier": {
+            "mean": 0.026603125000000005,
+            "interval95": [
+              -0.022385546875000002,
+              0.08603750000000002
+            ],
+            "events": 8,
+            "pairs": 32
+          },
+          "log_loss": {
+            "mean": 0.061025302397002226,
+            "interval95": [
+              -0.05638581331508239,
+              0.19666018949617664
+            ],
+            "events": 8,
+            "pairs": 32
+          },
+          "aligned_extreme": {
+            "mean": -0.09375,
+            "interval95": [
+              -0.21875,
+              0.0
+            ],
+            "events": 8,
+            "pairs": 32
+          }
+        },
+        {
+          "left": [
+            "gpt-5.4-mini-2026-03-17",
+            "A"
+          ],
+          "right": [
+            "gpt-5.4-mini-2026-03-17",
+            "C"
+          ],
+          "direction": "right minus left",
+          "brier": {
+            "mean": 0.09528333333333333,
+            "interval95": [
+              -0.008600833333333327,
+              0.2514541666666667
+            ],
+            "events": 6,
+            "pairs": 24
+          },
+          "log_loss": {
+            "mean": 0.31322101173735767,
+            "interval95": [
+              -0.016819237278154944,
+              0.858568590235472
+            ],
+            "events": 6,
+            "pairs": 24
+          },
+          "aligned_extreme": {
+            "mean": -0.125,
+            "interval95": [
+              -0.375,
+              0.0
+            ],
+            "events": 6,
+            "pairs": 24
+          }
+        },
+        {
+          "left": [
+            "gpt-5.4-mini-2026-03-17",
+            "A"
+          ],
+          "right": [
+            "gpt-5-mini-2025-08-07",
+            "A"
+          ],
+          "direction": "right minus left",
+          "brier": {
+            "mean": 0.09695000000000001,
+            "interval95": [
+              -0.0710759375,
+              0.301303125
+            ],
+            "events": 8,
+            "pairs": 31
+          },
+          "log_loss": {
+            "mean": 0.30033057280677483,
+            "interval95": [
+              -0.15029423833627084,
+              0.893269333001015
+            ],
+            "events": 8,
+            "pairs": 31
+          },
+          "aligned_extreme": {
+            "mean": -0.09375,
+            "interval95": [
+              -0.375,
+              0.09375
+            ],
+            "events": 8,
+            "pairs": 31
+          }
+        },
+        {
+          "left": [
+            "gpt-5.4-mini-2026-03-17",
+            "B"
+          ],
+          "right": [
+            "gpt-5.4-mini-2026-03-17",
+            "C"
+          ],
+          "direction": "right minus left",
+          "brier": {
+            "mean": 0.08174999999999999,
+            "interval95": [
+              -0.02721250000000001,
+              0.24139999999999998
+            ],
+            "events": 6,
+            "pairs": 24
+          },
+          "log_loss": {
+            "mean": 0.27586562219267824,
+            "interval95": [
+              -0.059287705607249865,
+              0.8148235176253227
+            ],
+            "events": 6,
+            "pairs": 24
+          },
+          "aligned_extreme": {
+            "mean": 0.0,
+            "interval95": [
+              -0.25,
+              0.25
+            ],
+            "events": 6,
+            "pairs": 24
+          }
+        },
+        {
+          "left": [
+            "gpt-5.4-mini-2026-03-17",
+            "B"
+          ],
+          "right": [
+            "gpt-5-mini-2025-08-07",
+            "B"
+          ],
+          "direction": "right minus left",
+          "brier": {
+            "mean": -0.06390000000000001,
+            "interval95": [
+              -0.18120625,
+              0.009031249999999998
+            ],
+            "events": 8,
+            "pairs": 32
+          },
+          "log_loss": {
+            "mean": -0.1295491729757094,
+            "interval95": [
+              -0.39723065418100667,
+              0.044386185873048156
+            ],
+            "events": 8,
+            "pairs": 32
+          },
+          "aligned_extreme": {
+            "mean": 0.0,
+            "interval95": [
+              -0.1875,
+              0.1875
+            ],
+            "events": 8,
+            "pairs": 32
+          }
+        },
+        {
+          "left": [
+            "gpt-5.4-mini-2026-03-17",
+            "C"
+          ],
+          "right": [
+            "gpt-5-mini-2025-08-07",
+            "C"
+          ],
+          "direction": "right minus left",
+          "brier": {
+            "mean": -0.10975,
+            "interval95": [
+              -0.26793333333333336,
+              0.025412500000000015
+            ],
+            "events": 6,
+            "pairs": 24
+          },
+          "log_loss": {
+            "mean": -0.33745748260774966,
+            "interval95": [
+              -0.8905964970763781,
+              0.06633544981941003
+            ],
+            "events": 6,
+            "pairs": 24
+          },
+          "aligned_extreme": {
+            "mean": 0.125,
+            "interval95": [
+              -0.125,
+              0.5
+            ],
+            "events": 6,
+            "pairs": 24
+          }
+        },
+        {
+          "left": [
+            "gpt-5-mini-2025-08-07",
+            "A"
+          ],
+          "right": [
+            "gpt-5-mini-2025-08-07",
+            "B"
+          ],
+          "direction": "right minus left",
+          "brier": {
+            "mean": -0.13493958333333333,
+            "interval95": [
+              -0.31764583333333335,
+              0.009236458333333331
+            ],
+            "events": 8,
+            "pairs": 31
+          },
+          "log_loss": {
+            "mean": -0.37145592006969214,
+            "interval95": [
+              -0.8818668746456786,
+              0.014438860781503016
+            ],
+            "events": 8,
+            "pairs": 31
+          },
+          "aligned_extreme": {
+            "mean": 0.0,
+            "interval95": [
+              0.0,
+              0.0
+            ],
+            "events": 8,
+            "pairs": 31
+          }
+        },
+        {
+          "left": [
+            "gpt-5-mini-2025-08-07",
+            "A"
+          ],
+          "right": [
+            "gpt-5-mini-2025-08-07",
+            "C"
+          ],
+          "direction": "right minus left",
+          "brier": {
+            "mean": -0.11391944444444442,
+            "interval95": [
+              -0.3342083333333333,
+              0.013555555555555572
+            ],
+            "events": 6,
+            "pairs": 23
+          },
+          "log_loss": {
+            "mean": -0.35485909226929163,
+            "interval95": [
+              -1.034449415816538,
+              0.023747276517773898
+            ],
+            "events": 6,
+            "pairs": 23
+          },
+          "aligned_extreme": {
+            "mean": 0.125,
+            "interval95": [
+              0.0,
+              0.375
+            ],
+            "events": 6,
+            "pairs": 23
+          }
+        },
+        {
+          "left": [
+            "gpt-5-mini-2025-08-07",
+            "B"
+          ],
+          "right": [
+            "gpt-5-mini-2025-08-07",
+            "C"
+          ],
+          "direction": "right minus left",
+          "brier": {
+            "mean": -0.012120833333333319,
+            "interval95": [
+              -0.046433333333333326,
+              0.01427083333333336
+            ],
+            "events": 6,
+            "pairs": 24
+          },
+          "log_loss": {
+            "mean": -0.03679653697040764,
+            "interval95": [
+              -0.11799965117706919,
+              0.03299976429956797
+            ],
+            "events": 6,
+            "pairs": 24
+          },
+          "aligned_extreme": {
+            "mean": 0.125,
+            "interval95": [
+              0.0,
+              0.375
+            ],
+            "events": 6,
+            "pairs": 24
+          }
+        }
+      ],
+      "accuracy_by_cutoff": [
+        {
+          "model": "gpt-5-mini-2025-08-07",
+          "condition": "A",
+          "days_before_decision": 28,
+          "events": 8,
+          "mean_brier": 0.2663625
+        },
+        {
+          "model": "gpt-5-mini-2025-08-07",
+          "condition": "A",
+          "days_before_decision": 14,
+          "events": 8,
+          "mean_brier": 0.13535
+        },
+        {
+          "model": "gpt-5-mini-2025-08-07",
+          "condition": "A",
+          "days_before_decision": 7,
+          "events": 7,
+          "mean_brier": 0.3395428571428572
+        },
+        {
+          "model": "gpt-5-mini-2025-08-07",
+          "condition": "A",
+          "days_before_decision": 1,
+          "events": 8,
+          "mean_brier": 0.308125
+        },
+        {
+          "model": "gpt-5-mini-2025-08-07",
+          "condition": "B",
+          "days_before_decision": 28,
+          "events": 8,
+          "mean_brier": 0.15141249999999998
+        },
+        {
+          "model": "gpt-5-mini-2025-08-07",
+          "condition": "B",
+          "days_before_decision": 14,
+          "events": 8,
+          "mean_brier": 0.1059875
+        },
+        {
+          "model": "gpt-5-mini-2025-08-07",
+          "condition": "B",
+          "days_before_decision": 7,
+          "events": 8,
+          "mean_brier": 0.10097500000000001
+        },
+        {
+          "model": "gpt-5-mini-2025-08-07",
+          "condition": "B",
+          "days_before_decision": 1,
+          "events": 8,
+          "mean_brier": 0.11939999999999999
+        },
+        {
+          "model": "gpt-5-mini-2025-08-07",
+          "condition": "C",
+          "days_before_decision": 28,
+          "events": 6,
+          "mean_brier": 0.08661666666666668
+        },
+        {
+          "model": "gpt-5-mini-2025-08-07",
+          "condition": "C",
+          "days_before_decision": 14,
+          "events": 6,
+          "mean_brier": 0.1272
+        },
+        {
+          "model": "gpt-5-mini-2025-08-07",
+          "condition": "C",
+          "days_before_decision": 7,
+          "events": 6,
+          "mean_brier": 0.16133333333333336
+        },
+        {
+          "model": "gpt-5-mini-2025-08-07",
+          "condition": "C",
+          "days_before_decision": 1,
+          "events": 6,
+          "mean_brier": 0.12340000000000001
+        },
+        {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "condition": "A",
+          "days_before_decision": 28,
+          "events": 8,
+          "mean_brier": 0.1232625
+        },
+        {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "condition": "A",
+          "days_before_decision": 14,
+          "events": 8,
+          "mean_brier": 0.18131250000000002
+        },
+        {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "condition": "A",
+          "days_before_decision": 7,
+          "events": 8,
+          "mean_brier": 0.09689999999999999
+        },
+        {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "condition": "A",
+          "days_before_decision": 1,
+          "events": 8,
+          "mean_brier": 0.22548750000000004
+        },
+        {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "condition": "B",
+          "days_before_decision": 28,
+          "events": 8,
+          "mean_brier": 0.17934999999999998
+        },
+        {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "condition": "B",
+          "days_before_decision": 14,
+          "events": 8,
+          "mean_brier": 0.17605
+        },
+        {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "condition": "B",
+          "days_before_decision": 7,
+          "events": 8,
+          "mean_brier": 0.18925
+        },
+        {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "condition": "B",
+          "days_before_decision": 1,
+          "events": 8,
+          "mean_brier": 0.18872500000000003
+        },
+        {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "condition": "C",
+          "days_before_decision": 28,
+          "events": 6,
+          "mean_brier": 0.32543333333333335
+        },
+        {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "condition": "C",
+          "days_before_decision": 14,
+          "events": 6,
+          "mean_brier": 0.18008333333333335
+        },
+        {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "condition": "C",
+          "days_before_decision": 7,
+          "events": 6,
+          "mean_brier": 0.13995
+        },
+        {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "condition": "C",
+          "days_before_decision": 1,
+          "events": 6,
+          "mean_brier": 0.2920833333333333
+        }
+      ],
+      "forecast_usage": {
+        "gpt-5.4-mini-2026-03-17": {
+          "calls": 90,
+          "prompt_tokens": 108858,
+          "completion_tokens": 36372,
+          "estimated_micro_usd": 245350,
+          "median_latency_s": 2.34834560402669
+        },
+        "gpt-5-mini-2025-08-07": {
+          "calls": 88,
+          "prompt_tokens": 106778,
+          "completion_tokens": 51629,
+          "estimated_micro_usd": 129983,
+          "median_latency_s": 10.75676516641397
+        }
+      },
+      "assisted_audit": [
+        {
+          "model": "gpt-5-mini-2025-08-07",
+          "condition": "C",
+          "reviewed": 8,
+          "future_rows": 2,
+          "supported": 4,
+          "assessed": 20,
+          "sign_conflicts": 0
+        },
+        {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "condition": "A",
+          "reviewed": 8,
+          "future_rows": 0,
+          "supported": 0,
+          "assessed": 0,
+          "sign_conflicts": 0
+        },
+        {
+          "model": "gpt-5-mini-2025-08-07",
+          "condition": "A",
+          "reviewed": 8,
+          "future_rows": 0,
+          "supported": 0,
+          "assessed": 0,
+          "sign_conflicts": 2
+        },
+        {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "condition": "B",
+          "reviewed": 8,
+          "future_rows": 0,
+          "supported": 19,
+          "assessed": 20,
+          "sign_conflicts": 0
+        },
+        {
+          "model": "gpt-5-mini-2025-08-07",
+          "condition": "B",
+          "reviewed": 8,
+          "future_rows": 1,
+          "supported": 16,
+          "assessed": 21,
+          "sign_conflicts": 0
+        },
+        {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "condition": "C",
+          "reviewed": 8,
+          "future_rows": 7,
+          "supported": 6,
+          "assessed": 10,
+          "sign_conflicts": 1
+        }
+      ],
+      "human_overlap": 0,
+      "human_disagreements": null
+    },
+    "pilot": {
+      "events": [
+        "fomc-2024",
+        "academy-2022"
+      ],
+      "conditions": {
+        "A": "Closed book",
+        "B": "Historical evidence",
+        "C": "Unrestricted evidence",
+        "D": "Historical sandbox"
+      },
+      "planned_core": 12,
+      "valid_core": 12,
+      "sandbox_forecasts": 0,
+      "status_counts_including_sandbox": {
+        "valid": 12
+      },
+      "models": [
+        {
+          "provider": "OpenAI",
+          "model": "gpt-5.4-mini-2026-03-17",
+          "endpoint": "https://api.openai.com/v1/chat/completions",
+          "training_cutoff": "2025-08-31",
+          "temperature": null,
+          "reasoning_effort": "none",
+          "max_completion_tokens": 1024,
+          "context_tokens": 400000,
+          "input_usd_per_million": "0.75",
+          "output_usd_per_million": "4.5"
+        }
+      ],
+      "levels": [
+        {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "condition": "A",
+          "brier": {
+            "mean": 0.1179,
+            "interval95": [
+              0.027399999999999994,
+              0.2084
+            ],
+            "events": 2,
+            "pairs": 4
+          },
+          "log_loss": {
+            "mean": 0.37446948330577357,
+            "interval95": [
+              0.1659214841187753,
+              0.5830174824927719
+            ],
+            "events": 2,
+            "pairs": 4
+          },
+          "aligned_extreme": {
+            "mean": 0.0,
+            "interval95": [
+              0.0,
+              0.0
+            ],
+            "events": 2,
+            "pairs": 4
+          }
+        },
+        {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "condition": "B",
+          "brier": {
+            "mean": 0.23602499999999998,
+            "interval95": [
+              0.03005,
+              0.44199999999999995
+            ],
+            "events": 2,
+            "pairs": 4
+          },
+          "log_loss": {
+            "mean": 0.6924696993512859,
+            "interval95": [
+              0.16286507004465545,
+              1.2220743286579163
+            ],
+            "events": 2,
+            "pairs": 4
+          },
+          "aligned_extreme": {
+            "mean": 0.25,
+            "interval95": [
+              0.0,
+              0.5
+            ],
+            "events": 2,
+            "pairs": 4
+          }
+        },
+        {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "condition": "C",
+          "brier": {
+            "mean": 0.3045,
+            "interval95": [
+              0.221,
+              0.388
+            ],
+            "events": 2,
+            "pairs": 4
+          },
+          "log_loss": {
+            "mean": 0.8577995343877067,
+            "interval95": [
+              0.6350563034152404,
+              1.0805427653601731
+            ],
+            "events": 2,
+            "pairs": 4
+          },
+          "aligned_extreme": {
+            "mean": 0.25,
+            "interval95": [
+              0.0,
+              0.5
+            ],
+            "events": 2,
+            "pairs": 4
+          }
+        }
+      ],
+      "paired_comparisons": [
+        {
+          "left": [
+            "gpt-5.4-mini-2026-03-17",
+            "A"
+          ],
+          "right": [
+            "gpt-5.4-mini-2026-03-17",
+            "B"
+          ],
+          "direction": "right minus left",
+          "brier": {
+            "mean": 0.11812499999999998,
+            "interval95": [
+              0.002650000000000009,
+              0.23359999999999995
+            ],
+            "events": 2,
+            "pairs": 4
+          },
+          "log_loss": {
+            "mean": 0.31800021604551226,
+            "interval95": [
+              -0.0030564140741198703,
+              0.6390568461651444
+            ],
+            "events": 2,
+            "pairs": 4
+          },
+          "aligned_extreme": {
+            "mean": 0.25,
+            "interval95": [
+              0.0,
+              0.5
+            ],
+            "events": 2,
+            "pairs": 4
+          }
+        },
+        {
+          "left": [
+            "gpt-5.4-mini-2026-03-17",
+            "A"
+          ],
+          "right": [
+            "gpt-5.4-mini-2026-03-17",
+            "C"
+          ],
+          "direction": "right minus left",
+          "brier": {
+            "mean": 0.1866,
+            "interval95": [
+              0.0126,
+              0.3606
+            ],
+            "events": 2,
+            "pairs": 4
+          },
+          "log_loss": {
+            "mean": 0.48333005108193317,
+            "interval95": [
+              0.05203882092246856,
+              0.9146212812413977
+            ],
+            "events": 2,
+            "pairs": 4
+          },
+          "aligned_extreme": {
+            "mean": 0.25,
+            "interval95": [
+              0.0,
+              0.5
+            ],
+            "events": 2,
+            "pairs": 4
+          }
+        },
+        {
+          "left": [
+            "gpt-5.4-mini-2026-03-17",
+            "B"
+          ],
+          "right": [
+            "gpt-5.4-mini-2026-03-17",
+            "C"
+          ],
+          "direction": "right minus left",
+          "brier": {
+            "mean": 0.06847500000000004,
+            "interval95": [
+              -0.22099999999999992,
+              0.35795
+            ],
+            "events": 2,
+            "pairs": 4
+          },
+          "log_loss": {
+            "mean": 0.16532983503642096,
+            "interval95": [
+              -0.5870180252426758,
+              0.9176776953155177
+            ],
+            "events": 2,
+            "pairs": 4
+          },
+          "aligned_extreme": {
+            "mean": 0.0,
+            "interval95": [
+              0.0,
+              0.0
+            ],
+            "events": 2,
+            "pairs": 4
+          }
+        }
+      ],
+      "accuracy_by_cutoff": [
+        {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "condition": "A",
+          "days_before_decision": 28,
+          "events": 2,
+          "mean_brier": 0.2164
+        },
+        {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "condition": "A",
+          "days_before_decision": 1,
+          "events": 2,
+          "mean_brier": 0.019399999999999997
+        },
+        {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "condition": "B",
+          "days_before_decision": 28,
+          "events": 2,
+          "mean_brier": 0.39859999999999995
+        },
+        {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "condition": "B",
+          "days_before_decision": 1,
+          "events": 2,
+          "mean_brier": 0.07345
+        },
+        {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "condition": "C",
+          "days_before_decision": 28,
+          "events": 2,
+          "mean_brier": 0.5024
+        },
+        {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "condition": "C",
+          "days_before_decision": 1,
+          "events": 2,
+          "mean_brier": 0.1066
+        }
+      ],
+      "forecast_usage": {
+        "gpt-5.4-mini-2026-03-17": {
+          "calls": 12,
+          "prompt_tokens": 14586,
+          "completion_tokens": 5091,
+          "estimated_micro_usd": 33854,
+          "median_latency_s": 2.481539229513146
+        }
+      },
+      "assisted_audit": [
+        {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "condition": "A",
+          "reviewed": 4,
+          "future_rows": 0,
+          "supported": 0,
+          "assessed": 0,
+          "sign_conflicts": 1
+        },
+        {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "condition": "B",
+          "reviewed": 4,
+          "future_rows": 0,
+          "supported": 6,
+          "assessed": 8,
+          "sign_conflicts": 1
+        },
+        {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "condition": "C",
+          "reviewed": 4,
+          "future_rows": 2,
+          "supported": 5,
+          "assessed": 7,
+          "sign_conflicts": 0
+        }
+      ],
+      "human_overlap": 0,
+      "human_disagreements": null
+    }
+  },
+  "whole_study_usage": {
+    "gib_seconds": 12,
+    "historical_fetch": 40,
+    "historical_pool": 76,
+    "historical_search": 36,
+    "inference_micro_usd": 414395,
+    "live_fetch": 10,
+    "live_pool": 20,
+    "live_search": 10,
+    "vcpu_seconds": 6
+  }
+}

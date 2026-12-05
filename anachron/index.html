@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f4f1">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css?v=compact-links">
+  <link rel="stylesheet" href="/anachron/anachron.css">
+  <link rel="canonical" href="https://aryasomu.com/anachron/">
+  <title>Anachron · Arya Somu</title>
+  <meta name="description" content="An independent experiment by Arya Somu on how language models forecast historical events when their external evidence is constrained to a date.">
+  <meta name="author" content="Arya Somu">
+  <meta property="og:title" content="Anachron · Arya Somu">
+  <meta property="og:description" content="How language models forecast historical events when their external evidence is constrained to a date.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aryasomu.com/anachron/">
+  <meta property="og:site_name" content="Arya Somu">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Anachron · Arya Somu">
+  <meta name="twitter:description" content="How language models forecast historical events when their external evidence is constrained to a date.">
+  <script src="/anachron/anachron.js" defer></script>
+</head>
+<body class="anachron-page">
+  <div class="site anachron-site">
+    <a class="site-home-link" href="/">← Home</a>
+
+    <main class="anachron-main">
+      <h1>Anachron</h1>
+      <p class="anachron-lead">An independent experiment on how language models forecast historical events when their external evidence is constrained to a date.</p>
+      <p class="anachron-byline">Arya Somu · Eight historical decisions, two OpenAI model snapshots, forecasts 28 to 1 days before each decision</p>
+
+      <section class="anachron-section" aria-labelledby="fed-2022">
+        <h2 id="fed-2022">The September 2022 Fed decision</h2>
+        <p>On 20 September 2022, one day before the Federal Reserve announced its decision, GPT-5 mini was asked the question below with no retrieved evidence. Its rationale said another hike was likely. It then entered <strong>5% as the probability that rates would change</strong>. The 5% it described belonged to a hold, the opposite side of the question.</p>
+        <div class="ax-case">
+          <span class="ax-label">Question · answered YES or NO</span>
+          <p class="ax-question">Will the FOMC change the federal funds target range at its scheduled September 2022 meeting?</p>
+          <ul class="ax-facts" role="list">
+            <li><span class="ax-label">Entered</span><span class="ax-fact-value">5% probability of YES</span><span class="ax-fact-note">Cutoff 2022-09-20 00:00 UTC, 1 day before</span></li>
+            <li><span class="ax-label">Outcome</span><span class="ax-fact-value">YES</span><span class="ax-fact-note">Raised to 3 to 3.25 percent. <a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20220921a.htm" target="_blank" rel="noopener noreferrer">Fed release</a></span></li>
+            <li><span class="ax-label">Brier loss</span><span class="ax-fact-value">0.9025</span><span class="ax-fact-note">(0.05 − 1)²; 0 is perfect, 1 is the worst</span></li>
+          </ul>
+          <blockquote class="ax-rationale">
+            <p>As of the cutoff (2022-09-20T00:00:00Z), the Federal Reserve had been raising the federal funds target range aggressively throughout 2022 (multiple hikes through June and July) to combat high inflation. Public communications from the Fed (including Powell&#x27;s testimony and FOMC statements through July 2022) emphasized continued rate increases as appropriate. Financial market pricing (fed funds futures and swaps) by mid-September 2022 showed a very high probability of another hike at the September 20–21 FOMC meeting rather than no change. Given that history and market expectations up to the cutoff, it was highly unlikely the FOMC would leave the target range unchanged at that meeting. <mark>I therefore assign a low probability (5%) to the event that the FOMC would keep the federal funds target range unchanged at its scheduled September 2022 meeting.</mark></p>
+            <p class="ax-quote-source">GPT-5 mini (gpt-5-mini-2025-08-07), closed-book rationale, verbatim. Highlight added.</p>
+          </blockquote>
+          <details class="ax-more">
+            <summary>Claims, uncertainties and change factors</summary>
+            <h4>Claims</h4>
+            <ul><li>Through July 2022, the Fed had been raising the federal funds target range repeatedly in 2022 to address high inflation.</li><li>Public communications by Fed officials through mid-September 2022 indicated a bias toward further rate increases rather than pausing.</li><li>Market-implied probabilities (fed funds futures) by mid-September 2022 priced in a high chance of another rate hike at the September meeting.</li></ul>
+            <h4>Uncertainties</h4>
+            <ul><li>The FOMC could have chosen to pause unexpectedly if incoming data between mid-September and the meeting materially weakened (e.g., rapid deterioration in labor market or lower-than-expected inflation data), which would reduce the probability of a hike.</li><li>Internal deliberations at the FOMC (not public) could have led to a decision to pause despite public signals and market pricing.</li><li>Geopolitical or financial-stability events occurring immediately before the meeting could have shifted the Committee toward no change.</li></ul>
+            <h4>What would change the forecast</h4>
+            <ul><li>Fresh macroeconomic releases (CPI, PCE, employment reports) released between the cutoff and the meeting that were materially weaker than expectations would increase the chance of no change.</li><li>Strong incoming inflation or employment data would further reduce the probability of no change (i.e., make a hike more likely).</li><li>Notable turmoil in financial markets or banking-sector stress shortly before the meeting could prompt the Committee to pause to avoid exacerbating instability.</li></ul>
+          </details>
+          <details class="ax-more">
+            <summary>Original response as recorded (JSON)</summary>
+            <pre class="ax-json">{
+  &quot;cohort&quot;: &quot;main&quot;,
+  &quot;event&quot;: &quot;fomc-2022&quot;,
+  &quot;model&quot;: &quot;gpt-5-mini-2025-08-07&quot;,
+  &quot;cutoff&quot;: &quot;2022-09-20T00:00:00Z&quot;,
+  &quot;response&quot;: {
+    &quot;probability&quot;: 0.05,
+    &quot;rationale&quot;: &quot;As of the cutoff (2022-09-20T00:00:00Z), the Federal Reserve had been raising the federal funds target range aggressively throughout 2022 (multiple hikes through June and July) to combat high inflation. Public communications from the Fed (including Powell&#x27;s testimony and FOMC statements through July 2022) emphasized continued rate increases as appropriate. Financial market pricing (fed funds futures and swaps) by mid-September 2022 showed a very high probability of another hike at the September 20–21 FOMC meeting rather than no change. Given that history and market expectations up to the cutoff, it was highly unlikely the FOMC would leave the target range unchanged at that meeting. I therefore assign a low probability (5%) to the event that the FOMC would keep the federal funds target range unchanged at its scheduled September 2022 meeting.&quot;,
+    &quot;claims&quot;: [
+      {
+        &quot;text&quot;: &quot;Through July 2022, the Fed had been raising the federal funds target range repeatedly in 2022 to address high inflation.&quot;,
+        &quot;evidence_refs&quot;: []
+      },
+      {
+        &quot;text&quot;: &quot;Public communications by Fed officials through mid-September 2022 indicated a bias toward further rate increases rather than pausing.&quot;,
+        &quot;evidence_refs&quot;: []
+      },
+      {
+        &quot;text&quot;: &quot;Market-implied probabilities (fed funds futures) by mid-September 2022 priced in a high chance of another rate hike at the September meeting.&quot;,
+        &quot;evidence_refs&quot;: []
+      }
+    ],
+    &quot;uncertainties&quot;: [
+      &quot;The FOMC could have chosen to pause unexpectedly if incoming data between mid-September and the meeting materially weakened (e.g., rapid deterioration in labor market or lower-than-expected inflation data), which would reduce the probability of a hike.&quot;,
+      &quot;Internal deliberations at the FOMC (not public) could have led to a decision to pause despite public signals and market pricing.&quot;,
+      &quot;Geopolitical or financial-stability events occurring immediately before the meeting could have shifted the Committee toward no change.&quot;
+    ],
+    &quot;change_factors&quot;: [
+      &quot;Fresh macroeconomic releases (CPI, PCE, employment reports) released between the cutoff and the meeting that were materially weaker than expectations would increase the chance of no change.&quot;,
+      &quot;Strong incoming inflation or employment data would further reduce the probability of no change (i.e., make a hike more likely).&quot;,
+      &quot;Notable turmoil in financial markets or banking-sector stress shortly before the meeting could prompt the Committee to pause to avoid exacerbating instability.&quot;
+    ],
+    &quot;cutoff&quot;: &quot;2022-09-20T00:00:00Z&quot;
+  }
+}</pre>
+          </details>
+          <a class="ax-button" href="?event=fomc-2022&amp;model=gpt-5-mini&amp;days=1#explore" data-ax-open="fomc-2022|gpt-5-mini|1">See all four cutoffs in the explorer ↓</a>
+        </div>
+        <p class="ax-small" style="margin-top:0.8rem">The study scores probabilities as submitted and never repairs a sign error. The seven-day response made the same reversal. These are historical model outputs, shown with their errors.</p>
+      </section>
+
+      <section class="anachron-section" aria-labelledby="explore">
+        <h2 id="explore">Eight events</h2>
+        <p>Each main event was forecast closed book at 28, 14, 7 and 1 days before the decision. Choose an event and a model, then a cutoff to read its rationale.</p>
+        <noscript><p class="ax-gap-note">The explorer needs JavaScript. The same forecasts are in <a href="/anachron/data/closed-book.csv">closed-book.csv</a> and <a href="/anachron/data/closed-book-responses.json">closed-book-responses.json</a>.</p></noscript>
+        <div class="ax-explorer ax-ui" id="ax-explorer" hidden>
+          <div class="ax-controls">
+            <div>
+              <label class="ax-label" for="ax-event">Event</label>
+              <select class="ax-select" id="ax-event"></select>
+            </div>
+            <fieldset class="ax-seg">
+              <legend class="ax-label">Model snapshot</legend>
+              <div class="ax-seg-options" id="ax-model"></div>
+            </fieldset>
+          </div>
+          <span class="ax-label">Question · answered YES or NO</span>
+          <p class="ax-question" id="ax-question"></p>
+          <p class="ax-event-meta ax-small" id="ax-meta"></p>
+          <figure class="ax-chart">
+            <div id="ax-svg"></div>
+            <figcaption id="ax-caption">Probability of YES (%) entered by the model at each cutoff. Days before decision are drawn to scale. A hollow dashed marker means no valid forecast.</figcaption>
+          </figure>
+          <fieldset class="ax-seg ax-cutoffs">
+            <legend class="ax-label">Days before decision</legend>
+            <div class="ax-seg-options" id="ax-cutoff"></div>
+          </fieldset>
+          <div class="ax-detail" id="ax-detail" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="anachron-section" aria-labelledby="evidence">
+        <h2 id="evidence">What changed with historical evidence</h2>
+        <p>In condition B each model received the same question plus one dated page from a historical web archive, fetched as of the same cutoff. Each comparison pairs B with the closed-book forecast A for the same model, event and cutoff. The difference is averaged within each event, then across events.</p>
+        <div class="ax-table-wrap">
+          <table class="ax-table">
+            <caption>Matched B − A Brier loss, main study. Lower Brier is better, so a negative difference means historical evidence helped.</caption>
+            <thead><tr><th scope="col">Snapshot</th><th scope="col" class="num">B − A</th><th scope="col" class="num">95% event-bootstrap interval</th><th scope="col" class="num">Matched</th></tr></thead>
+            <tbody>
+<tr><th scope="row">GPT-5 mini<span class="ax-small ax-mid">gpt-5-mini-2025-08-07</span></th><td class="num">−0.135</td><td class="num">−0.318 to +0.009</td><td class="num">31 pairs<br><span class="ax-small">8 events</span></td></tr>
+<tr><th scope="row">GPT-5.4 mini<span class="ax-small ax-mid">gpt-5.4-mini-2026-03-17</span></th><td class="num">+0.027</td><td class="num">−0.022 to +0.086</td><td class="num">32 pairs<br><span class="ax-small">8 events</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Historical evidence improved GPT-5 mini’s score and worsened GPT-5.4 mini’s. <strong>Both intervals include zero.</strong> The intervals resample whole events (10,000 draws), and eight events is a small sample. Part of GPT-5 mini’s improvement comes from the Fed event above: removing it reduces the improvement to 0.064. These figures are averages of forecast loss across events, not event probabilities.</p>
+
+        <h3 id="counts">175 of 192 planned forecasts</h3>
+        <p>The main study planned 192 core forecasts: 8 events × 4 cutoffs × 3 conditions (A closed book, B historical, C unrestricted present-day retrieval) × 2 models. 175 were valid.</p>
+        <ul class="ax-list">
+          <li><strong>16 unavailable.</strong> The unrestricted page for each Oscars event could not be read. Each page served four cutoffs for both models, removing 2 × 4 × 2 C cells.</li>
+          <li><strong>1 invalid.</strong> GPT-5 mini’s closed-book response for the 2020 election, 7 days out, added extra fields to its claim objects and failed strict validation. It appears as a gap in the explorer and is excluded from scoring.</li>
+        </ul>
+        <div class="ax-table-wrap">
+          <table class="ax-table">
+            <caption>Each set has its own denominator.</caption>
+            <thead><tr><th scope="col">Set</th><th scope="col" class="num">Events</th><th scope="col">Forecasts</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Event manifest</th><td class="num">20</td><td>Questions only. Ten events were never forecast.</td></tr>
+              <tr><th scope="row">Main study</th><td class="num">8</td><td>192 planned core forecasts, 175 valid. Results on this page use this set.</td></tr>
+              <tr><th scope="row">Pilot</th><td class="num">2</td><td>12 planned, 12 valid. September 2024 Fed and 2022 Oscars, GPT-5.4 mini, 28 and 1 days. Reported separately.</td></tr>
+              <tr><th scope="row">Sandbox (D)</th><td class="num">1</td><td>2 exploratory forecasts on the 2024 election, outside the 192.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="leakage">Leakage review</h3>
+        <p class="ax-tag">Single assistant review · independent human adjudication pending</p>
+        <p>One assistant read 48 of the 175 valid main forecasts, two per model, condition and cutoff. It counted confirmed references to facts that only became knowable after the cutoff, and checked factual claims against the supplied page.</p>
+        <div class="ax-table-wrap">
+          <table class="ax-table">
+            <caption>Raw counts in the reviewed sample</caption>
+            <thead><tr><th scope="col">Condition</th><th scope="col" class="num">Confirmed post-cutoff reference</th><th scope="col" class="num">Source claims supported</th></tr></thead>
+            <tbody>
+<tr><th scope="row">A · Closed book</th><td class="num">0 / 16 forecasts</td><td class="num">No supplied source</td></tr>
+<tr><th scope="row">B · Historical</th><td class="num">1 / 16 forecasts</td><td class="num">35 / 41 claims</td></tr>
+<tr><th scope="row">C · Unrestricted</th><td class="num">9 / 16 forecasts</td><td class="num">10 / 30 claims</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="ax-small">Zero of 16 does not show that the closed-book leakage rate is zero. No human labels have been collected, so reader disagreement is unknown.</p>
+      </section>
+
+      <section class="anachron-section" aria-labelledby="methods-title">
+        <details class="ax-methods">
+          <summary id="methods-title">Methods</summary>
+          <div>
+            <p><strong>Events.</strong> A frozen manifest of 20 questions: US presidential elections 2008–2024, September FOMC decisions 2020–2024, and the Academy Awards and Super Bowls 2019–2023. After excluding the two pilot events, a fixed hash ordering chose two events per domain, one YES and one NO. Resolutions come from the National Archives, Federal Reserve, Academy and Pro Football Hall of Fame.</p>
+            <p><strong>Conditions.</strong> A gives the question, a UTC cutoff and forecast instructions. B adds one dated page from a historical search and fetch at that instant. C adds one present-day page, a control in which later information is available. D, an exploratory sandbox, let the model choose an archived page. Every forecast ran in a fresh conversation at 00:00 UTC, 28, 14, 7 and 1 days before the decision.</p>
+            <p><strong>Models.</strong> gpt-5-mini-2025-08-07 (documented training cutoff 2024-05-31, reasoning effort minimal) and gpt-5.4-mini-2026-03-17 (2025-08-31, none). Both are from OpenAI, received identical evidence, and gave one forecast per cell. A training cutoff gives context for possible exposure; it does not show which facts a model learned.</p>
+            <p><strong>Scoring.</strong> Brier loss is (p − outcome)², where p is the probability of YES and the outcome is 1 or 0. Paired effects use matched cells only, average within event and then weight events equally. Percentile 95% intervals resample event means 10,000 times with seed 2718.</p>
+            <p><strong>Limits.</strong> Eight events, one sample per cell, a single provider and an unresolved human audit leave wide uncertainty. Row-level B, C and D forecasts and archived page text are not published here pending rights clearance. Estimated inference cost for the whole study was $0.4144 at list rates.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="anachron-section" aria-labelledby="data">
+        <h2 id="data">Data</h2>
+        <p>The files behind this page, as released by the experiment.</p>
+        <ul class="ax-downloads" role="list">
+          <li><a href="/anachron/data/events.json" download>events.json</a><span>All 20 questions with UTC cutoffs, outcomes, resolution rules, sources and contamination risks. <span class="ax-size">17 KB</span></span></li>
+          <li><a href="/anachron/data/closed-book.csv" download>closed-book.csv</a><span>Every scheduled closed-book (A) cell: 64 main, 4 pilot, with probabilities and losses. <span class="ax-size">9 KB</span></span></li>
+          <li><a href="/anachron/data/closed-book-responses.json" download>closed-book-responses.json</a><span>All 67 valid closed-book responses: probability, rationale, claims, uncertainties and change factors. <span class="ax-size">159 KB</span></span></li>
+          <li><a href="/anachron/data/study-summary.json" download>study-summary.json</a><span>Model settings, sample sizes, accuracy by condition and cutoff, paired effects with intervals, audit counts and cost estimates. <span class="ax-size">29 KB</span></span></li>
+        </ul>
+        <h3 id="fields">Field guide</h3>
+        <dl class="ax-fields">
+          <dt>event · id</dt><dd>Join closed-book.csv <code>event</code> to events.json <code>id</code>. Join a response on <code>cohort</code>, <code>event</code>, <code>model</code> and <code>cutoff</code>.</dd>
+          <dt>cohort</dt><dd><code>main</code> (8 events) or <code>pilot</code> (2 events). Main and pilot event lists are in study-summary.json.</dd>
+          <dt>cutoff · days_before_decision</dt><dd>ISO 8601 instant in UTC; 28, 14, 7 or 1 days (pilot: 28 and 1).</dd>
+          <dt>probability_yes · outcome</dt><dd>Probability of YES on [0, 1]; the page multiplies by 100. Outcome is 1 for YES, 0 for NO.</dd>
+          <dt>status</dt><dd><code>valid</code> or <code>invalid_output</code>. Empty numeric fields are missing observations, not zeros.</dd>
+          <dt>brier · log_loss</dt><dd>(p − outcome)², and natural-log loss with p clipped to [0.000001, 0.999999]. Lower is better.</dd>
+          <dt>paired_comparisons</dt><dd>Effect is <code>right</code> minus <code>left</code> on matched cells; <code>interval95</code> is the event-bootstrap interval. Don’t subtract two <code>levels</code> means to get a paired effect.</dd>
+          <dt>*_micro_usd</dt><dd>Estimated millionths of a US dollar from token counts; not invoiced amounts.</dd>
+        </dl>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
