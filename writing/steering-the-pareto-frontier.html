@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f4f1">
+  <link rel="icon" href="../favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../styles.css?v=compact-links">
+  <link rel="stylesheet" href="article.css">
+  <link rel="canonical" href="https://aryasomu.com/writing/steering-the-pareto-frontier">
+  <link rel="alternate" type="application/rss+xml" title="Arya Somu Writing" href="https://aryasomu.com/writing/feed.xml">
+  <title>Steering the Pareto Frontier on a Real Language Model · Arya Somu</title>
+  <meta name="description" content="Adaptive-lambda Pareto steering works on a five-parameter toy policy, collapses under standard GRPO on Qwen2.5-0.5B, and recovers when you remove 1/L length normalization.">
+  <meta property="og:title" content="Steering the Pareto Frontier on a Real Language Model · Arya Somu">
+  <meta property="og:description" content="Eleven seed-matched LoRA GRPO runs on a single T4 showing why adaptive-lambda Pareto steering breaks on a real LLM and how Dr. GRPO restores a monotonic steering fan.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aryasomu.com/writing/steering-the-pareto-frontier">
+  <meta property="og:site_name" content="Arya Somu">
+  <meta name="twitter:card" content="summary">
+  <style>
+    .pg-art { margin: 0; padding: 1.1rem 1rem; border: 1px solid var(--border); border-radius: 6px; background: #fbfbf8; }
+    .pg-art svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .pg-art .pg-narrow { display: none; }
+    .pg-t { font: 500 12px var(--sans); fill: #1b1b1a; letter-spacing: -0.01em; }
+    .pg-s { font: 400 10.5px var(--sans); fill: #686864; }
+    .pg-m { font: 400 9.5px var(--mono); fill: #686864; }
+    .pg-grid { stroke: #eaeae4; stroke-width: 1; }
+    .pg-axis { stroke: #c9c9c1; stroke-width: 1; }
+    .pg-base { fill: none; stroke: #9d9c96; stroke-width: 1.4; stroke-dasharray: 4 3; }
+    .writing-post__header .pg-hero { margin: 2rem 0 0; }
+    .pg-eq {
+      margin: 1.4rem 0;
+      padding: 0.9rem 1.05rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fbfbf8;
+      font: 0.84rem/1.65 var(--mono);
+      color: var(--foreground);
+      overflow-x: auto;
+    }
+    .pg-table table { width: 100%; border-collapse: collapse; color: var(--body); }
+    .pg-table th, .pg-table td { padding: 0.5rem 0.55rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    .pg-table th:first-child, .pg-table td:first-child { padding-left: 0; }
+    .pg-table td.num, .pg-table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .pg-table tbody tr.pg-hl { background: #f3f6f6; }
+    .pg-table tbody tr.pg-hl th, .pg-table tbody tr.pg-hl td { color: var(--foreground); }
+    .pg-table tbody th { font-weight: 400; color: var(--foreground); }
+
+    /* Interactive explorer matching site paper palette */
+    .pg-exp {
+      padding: 1.15rem 1.1rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fbfbf8;
+    }
+    .pg-exp__bar { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.55rem; }
+    .pg-exp__btn {
+      padding: 0.32rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #fff;
+      color: var(--muted);
+      font: 500 0.74rem/1.3 var(--sans);
+      cursor: pointer;
+    }
+    .pg-exp__btn:hover { color: var(--foreground); border-color: #b5b5ae; }
+    .pg-exp__btn.is-active { background: var(--article-accent); color: #fff; border-color: var(--article-accent); }
+    .pg-exp__desc { margin: 0 0 0.85rem !important; font: 0.78rem/1.45 var(--sans); color: var(--muted); }
+    .pg-exp__pills { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.85rem; }
+    .pg-pill {
+      display: inline-flex; align-items: center; gap: 0.38rem;
+      padding: 0.22rem 0.55rem; border: 1px solid var(--border); border-radius: 999px;
+      background: #fff; color: var(--foreground); font: 400 0.72rem/1.3 var(--sans); cursor: pointer;
+    }
+    .pg-pill.is-off { opacity: 0.32; }
+    .pg-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .pg-exp__grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1rem; align-items: start; }
+    .pg-exp__sub { font: 500 0.75rem/1.3 var(--sans); color: var(--foreground); margin: 0 0 0.35rem !important; }
+    .pg-exp__slider { display: flex; align-items: center; gap: 0.65rem; margin-top: 0.55rem; font: 0.73rem/1.3 var(--mono); color: var(--muted); }
+    .pg-exp__slider input[type=range] { flex: 1; accent-color: var(--article-accent); }
+    .pg-exp__rollouts { margin-top: 1.15rem; padding-top: 0.95rem; border-top: 1px solid var(--border); }
+    .pg-exp__controls { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-bottom: 0.65rem; font: 0.74rem/1.3 var(--sans); color: var(--muted); }
+    .pg-exp__controls select { padding: 0.22rem 0.45rem; border: 1px solid var(--border); border-radius: 4px; background: #fff; color: var(--foreground); font: 0.74rem/1.3 var(--sans); }
+    .pg-exp__q { margin: 0 0 0.75rem !important; padding: 0.6rem 0.75rem; border: 1px solid var(--border); border-radius: 4px; background: #fff; font: 0.76rem/1.5 var(--sans); color: var(--body); }
+    .pg-exp__cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.65rem; }
+    .pg-rcard { border: 1px solid var(--border); border-radius: 4px; padding: 0.65rem; background: #fff; font: 0.72rem/1.4 var(--sans); }
+    .pg-rcard__top { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; margin-bottom: 0.35rem; }
+    .pg-rcard__badge { padding: 0.1rem 0.4rem; border-radius: 3px; font: 500 0.66rem/1.3 var(--mono); }
+    .pg-rcard__badge.ok { background: #e3f1ed; color: #1e5b52; }
+    .pg-rcard__badge.no { background: #f6e6e3; color: #8c3a2b; }
+    .pg-rcard pre { margin: 0.35rem 0 0 !important; padding: 0.5rem !important; border: 1px solid #efefe9 !important; background: #fafaf7 !important; max-height: 175px; overflow-y: auto; white-space: pre-wrap; word-break: break-word; font: 0.67rem/1.45 var(--mono) !important; }
+
+    @media screen and (min-width: 77.5rem) {
+      .writing-article-page .writing-figure > .pg-exp {
+        width: calc(100% + 6rem);
+        margin-inline: -3rem;
+      }
+    }
+    @media (max-width: 44rem) {
+      .pg-art .pg-wide { display: none; }
+      .pg-art .pg-narrow { display: block; max-width: 24rem; margin-inline: auto; }
+      .pg-exp__grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="writing-page writing-article-page">
+  <div class="site writing-site">
+    <main class="writing-article-main" id="top">
+      <article class="writing-post">
+        <div class="writing-post__content">
+          <aside class="writing-rail">
+            <a class="site-home-link" href="/">← Home</a>
+            <nav class="writing-toc" aria-label="On this page">
+              <ul>
+                <li><a href="#introduction">When the toy meets a real model</a></li>
+                <li><a href="#setup">From five parameters to 0.5B</a></li>
+                <li><a href="#collapse">Why standard GRPO collapses</a></li>
+                <li><a href="#causes">Isolating the causes</a></li>
+                <li><a href="#drgrpo">Removing 1/L restores the fan</a></li>
+                <li><a href="#explorer">Interactive trajectory explorer</a></li>
+                <li><a href="#evidence">All eleven runs</a></li>
+                <li><a href="#limits">Where this experiment stops</a></li>
+              </ul>
+            </nav>
+          </aside>
+
+          <div class="writing-post__body">
+            <header class="writing-post__header">
+              <div class="writing-post__meta"><span class="writing-post__volume">Volume VII</span><span aria-hidden="true"> · </span>Arya Somu</div>
+              <h1>Steering the Pareto Frontier on a Real Language Model</h1>
+              <p class="writing-post__dek">Adaptive-λ reward steering works on a five-parameter toy policy, collapses under standard GRPO, and recovers when you remove 1/L length normalization.</p>
+
+              <figure class="writing-figure pg-hero" aria-describedby="fig-hero-desc">
+                <div class="pg-art" role="img" aria-label="Side-by-side Pareto frontiers on held-out GSM8K (N=60, step 35) for Qwen2.5-0.5B-Instruct. Left panel, Standard GRPO: all three adaptive alpha values collapse to 22 to 118 tokens and 5 to 35 percent solve rate. Right panel, Dr. GRPO with the exact same dual update: alpha 0.0 reaches 103.1 mean tokens at 28.9 percent solve, alpha 0.5 reaches 157.6 tokens at 36.7 percent, and alpha 1.0 reaches 210.2 tokens at 46.7 percent, strictly monotonic at every effort level.">
+                  <!-- Wide 600px side-by-side SVG -->
+                  <svg class="pg-wide" viewBox="0 0 600 264" aria-hidden="true" focusable="false">
+                    <!-- Left panel: Standard GRPO (x: 42..278, y: 34..186) -->
+                    <text class="pg-t" x="42" y="16">Standard GRPO (broken fan)</text>
+                    <text class="pg-m" x="278" y="16" text-anchor="end">KL 0.16–0.40</text>
+                    <!-- Grid left: x in [0, 300] -> [42, 278], y in [0, 60%] -> [186, 34] -->
+                    <line class="pg-grid" x1="42" y1="186" x2="278" y2="186"/>
+                    <line class="pg-grid" x1="42" y1="135.3" x2="278" y2="135.3"/>
+                    <line class="pg-grid" x1="42" y1="84.7" x2="278" y2="84.7"/>
+                    <line class="pg-grid" x1="42" y1="34" x2="278" y2="34"/>
+                    <line class="pg-axis" x1="42" y1="34" x2="42" y2="186"/>
+                    <line class="pg-axis" x1="42" y1="186" x2="278" y2="186"/>
+                    <text class="pg-m" x="36" y="189" text-anchor="end">0%</text>
+                    <text class="pg-m" x="36" y="138" text-anchor="end">20%</text>
+                    <text class="pg-m" x="36" y="88" text-anchor="end">40%</text>
+                    <text class="pg-m" x="36" y="37" text-anchor="end">60%</text>
+                    <text class="pg-m" x="42" y="199" text-anchor="middle">0</text>
+                    <text class="pg-m" x="120.7" y="199" text-anchor="middle">100</text>
+                    <text class="pg-m" x="199.3" y="199" text-anchor="middle">200</text>
+                    <text class="pg-m" x="278" y="199" text-anchor="middle">300 tok</text>
+
+                    <!-- Base pi_0 left: (106.1, 23.3%), (244.8, 33.3%), (286.3, 45.0%) -->
+                    <polyline class="pg-base" points="125.5,127.0 234.6,101.6 267.2,72.0"/>
+                    <circle cx="125.5" cy="127.0" r="2.6" fill="#fff" stroke="#9d9c96" stroke-width="1.3"/>
+                    <circle cx="234.6" cy="101.6" r="2.6" fill="#fff" stroke="#9d9c96" stroke-width="1.3"/>
+                    <circle cx="267.2" cy="72.0" r="2.6" fill="#fff" stroke="#9d9c96" stroke-width="1.3"/>
+                    <text class="pg-m" x="267" y="64" text-anchor="end">π₀</text>
+
+                    <!-- alpha_0.0: (22.5,5.0), (44.2,10.0), (53.8,18.3) -->
+                    <polyline fill="none" stroke="#286f78" stroke-width="1.8" points="59.7,173.3 76.8,160.7 84.3,139.6"/>
+                    <circle cx="59.7" cy="173.3" r="3" fill="#286f78"/>
+                    <circle cx="76.8" cy="160.7" r="3" fill="#286f78"/>
+                    <circle cx="84.3" cy="139.6" r="3" fill="#286f78"/>
+                    <!-- alpha_0.5: (28.1,5.0), (49.8,16.7), (59.1,16.7) -->
+                    <polyline fill="none" stroke="#365f9a" stroke-width="1.8" points="64.1,173.3 81.2,143.7 88.5,143.7"/>
+                    <circle cx="64.1" cy="173.3" r="3" fill="#365f9a"/>
+                    <circle cx="81.2" cy="143.7" r="3" fill="#365f9a"/>
+                    <circle cx="88.5" cy="143.7" r="3" fill="#365f9a"/>
+                    <!-- alpha_1.0: (29.9,8.3), (73.1,31.7), (118.5,35.0) -->
+                    <polyline fill="none" stroke="#a4523e" stroke-width="1.8" points="65.5,165.0 99.5,105.7 135.2,97.3"/>
+                    <circle cx="65.5" cy="165.0" r="3" fill="#a4523e"/>
+                    <circle cx="99.5" cy="105.7" r="3" fill="#a4523e"/>
+                    <circle cx="135.2" cy="97.3" r="3" fill="#a4523e"/>
+                    <text class="pg-m" x="140" y="95" style="fill:#a4523e">α=1.0</text>
+                    <text class="pg-m" x="93" y="156" style="fill:#365f9a">α=0.5, 0.0</text>
+                    <text class="pg-s" x="96" y="176">all α collapse</text>
+
+                    <!-- Right panel: Dr. GRPO (x: 348..584, y: 34..186) -->
+                    <text class="pg-t" x="348" y="16">Dr. GRPO (monotonic fan)</text>
+                    <text class="pg-m" x="584" y="16" text-anchor="end">KL 0.006–0.042</text>
+                    <line class="pg-grid" x1="348" y1="186" x2="584" y2="186"/>
+                    <line class="pg-grid" x1="348" y1="135.3" x2="584" y2="135.3"/>
+                    <line class="pg-grid" x1="348" y1="84.7" x2="584" y2="84.7"/>
+                    <line class="pg-grid" x1="348" y1="34" x2="584" y2="34"/>
+                    <line class="pg-axis" x1="348" y1="34" x2="348" y2="186"/>
+                    <line class="pg-axis" x1="348" y1="186" x2="584" y2="186"/>
+                    <text class="pg-m" x="342" y="189" text-anchor="end">0%</text>
+                    <text class="pg-m" x="342" y="138" text-anchor="end">20%</text>
+                    <text class="pg-m" x="342" y="88" text-anchor="end">40%</text>
+                    <text class="pg-m" x="342" y="37" text-anchor="end">60%</text>
+                    <text class="pg-m" x="348" y="199" text-anchor="middle">0</text>
+                    <text class="pg-m" x="426.7" y="199" text-anchor="middle">100</text>
+                    <text class="pg-m" x="505.3" y="199" text-anchor="middle">200</text>
+                    <text class="pg-m" x="584" y="199" text-anchor="middle">300 tok</text>
+
+                    <!-- Base pi_0 right -->
+                    <polyline class="pg-base" points="431.5,127.0 540.6,101.6 573.2,72.0"/>
+                    <circle cx="431.5" cy="127.0" r="2.6" fill="#fff" stroke="#9d9c96" stroke-width="1.3"/>
+                    <circle cx="540.6" cy="101.6" r="2.6" fill="#fff" stroke="#9d9c96" stroke-width="1.3"/>
+                    <circle cx="573.2" cy="72.0" r="2.6" fill="#fff" stroke="#9d9c96" stroke-width="1.3"/>
+                    <text class="pg-m" x="580" y="96" text-anchor="end">π₀</text>
+
+                    <!-- drgrpo_alpha_0.0: (51.5,18.3), (76.3,25.0), (181.7,43.3) -->
+                    <polyline fill="none" stroke="#286f78" stroke-width="2" points="388.5,139.6 408.0,122.7 490.9,76.3"/>
+                    <circle cx="388.5" cy="139.6" r="3.2" fill="#286f78"/>
+                    <circle cx="408.0" cy="122.7" r="3.2" fill="#286f78"/>
+                    <circle cx="490.9" cy="76.3" r="3.2" fill="#286f78"/>
+                    <text class="pg-m" x="486" y="68" text-anchor="end" style="fill:#286f78">α=0.0</text>
+
+                    <!-- drgrpo_alpha_0.5: (67.2,21.7), (156.2,43.3), (249.3,45.0) -->
+                    <polyline fill="none" stroke="#365f9a" stroke-width="2" points="400.9,131.0 470.9,76.3 544.1,72.0"/>
+                    <circle cx="400.9" cy="131.0" r="3.2" fill="#365f9a"/>
+                    <circle cx="470.9" cy="76.3" r="3.2" fill="#365f9a"/>
+                    <circle cx="544.1" cy="72.0" r="3.2" fill="#365f9a"/>
+                    <text class="pg-m" x="539" y="64" text-anchor="end" style="fill:#365f9a">α=0.5</text>
+
+                    <!-- drgrpo_alpha_1.0: (109.8,38.3), (251.5,46.7), (269.4,55.0) -->
+                    <polyline fill="none" stroke="#a4523e" stroke-width="2.2" points="434.4,89.0 545.8,67.7 559.9,46.7"/>
+                    <circle cx="434.4" cy="89.0" r="3.5" fill="#a4523e"/>
+                    <circle cx="545.8" cy="67.7" r="3.5" fill="#a4523e"/>
+                    <circle cx="559.9" cy="46.7" r="3.5" fill="#a4523e"/>
+                    <text class="pg-m" x="565" y="45" style="fill:#a4523e">α=1.0</text>
+
+                    <!-- Bottom summary metrics -->
+                    <line x1="0" y1="216" x2="600" y2="216" stroke="#eaeae4" stroke-width="1"/>
+                    <text class="pg-t" x="0" y="240" style="font-size:16px">11</text>
+                    <text class="pg-s" x="0" y="255">seed-matched runs</text>
+                    <text class="pg-t" x="155" y="240" style="font-size:16px">16 GB T4</text>
+                    <text class="pg-s" x="155" y="255">Qwen2.5-0.5B LoRA</text>
+                    <text class="pg-t" x="318" y="240" style="font-size:16px">−51% → −1%</text>
+                    <text class="pg-s" x="318" y="255">Dr. GRPO token cost</text>
+                    <text class="pg-t" x="478" y="240" style="font-size:16px">+12.8 pts</text>
+                    <text class="pg-s" x="478" y="255">mean solve at α = 1.0</text>
+                  </svg>
+
+                  <!-- Narrow 340px stacked SVG -->
+                  <svg class="pg-narrow" viewBox="0 0 340 418" aria-hidden="true" focusable="false">
+                    <text class="pg-t" x="38" y="16">Standard GRPO (broken fan)</text>
+                    <text class="pg-m" x="328" y="16" text-anchor="end">KL 0.16–0.40</text>
+                    <line class="pg-grid" x1="38" y1="154" x2="328" y2="154"/>
+                    <line class="pg-grid" x1="38" y1="112" x2="328" y2="112"/>
+                    <line class="pg-grid" x1="38" y1="70" x2="328" y2="70"/>
+                    <line class="pg-grid" x1="38" y1="28" x2="328" y2="28"/>
+                    <line class="pg-axis" x1="38" y1="28" x2="38" y2="154"/>
+                    <line class="pg-axis" x1="38" y1="154" x2="328" y2="154"/>
+                    <text class="pg-m" x="32" y="157" text-anchor="end">0%</text>
+                    <text class="pg-m" x="32" y="115" text-anchor="end">20%</text>
+                    <text class="pg-m" x="32" y="73" text-anchor="end">40%</text>
+                    <text class="pg-m" x="32" y="31" text-anchor="end">60%</text>
+                    <polyline class="pg-base" points="140.6,105.1 274.6,84.1 314.8,59.5"/>
+                    <polyline fill="none" stroke="#286f78" stroke-width="1.8" points="59.8,143.5 80.7,133.0 90.0,115.6"/>
+                    <polyline fill="none" stroke="#365f9a" stroke-width="1.8" points="65.2,143.5 86.1,118.9 95.1,118.9"/>
+                    <polyline fill="none" stroke="#a4523e" stroke-width="1.8" points="66.9,136.6 108.7,87.4 152.6,80.5"/>
+                    <text class="pg-m" x="158" y="80" style="fill:#a4523e">α=1.0</text>
+                    <text class="pg-m" x="101" y="130" style="fill:#365f9a">α=0.5, 0.0</text>
+
+                    <text class="pg-t" x="38" y="190">Dr. GRPO (monotonic fan)</text>
+                    <text class="pg-m" x="328" y="190" text-anchor="end">KL 0.006–0.042</text>
+                    <line class="pg-grid" x1="38" y1="328" x2="328" y2="328"/>
+                    <line class="pg-grid" x1="38" y1="286" x2="328" y2="286"/>
+                    <line class="pg-grid" x1="38" y1="244" x2="328" y2="244"/>
+                    <line class="pg-grid" x1="38" y1="202" x2="328" y2="202"/>
+                    <line class="pg-axis" x1="38" y1="202" x2="38" y2="328"/>
+                    <line class="pg-axis" x1="38" y1="328" x2="328" y2="328"/>
+                    <text class="pg-m" x="32" y="331" text-anchor="end">0%</text>
+                    <text class="pg-m" x="32" y="289" text-anchor="end">20%</text>
+                    <text class="pg-m" x="32" y="247" text-anchor="end">40%</text>
+                    <text class="pg-m" x="32" y="205" text-anchor="end">60%</text>
+                    <text class="pg-m" x="38" y="341" text-anchor="middle">0</text>
+                    <text class="pg-m" x="134.7" y="341" text-anchor="middle">100</text>
+                    <text class="pg-m" x="231.3" y="341" text-anchor="middle">200</text>
+                    <text class="pg-m" x="328" y="341" text-anchor="middle">300 tok</text>
+                    <polyline class="pg-base" points="140.6,279.1 274.6,258.1 314.8,233.5"/>
+                    <polyline fill="none" stroke="#286f78" stroke-width="2" points="87.8,289.6 111.8,275.5 213.6,237.1"/>
+                    <polyline fill="none" stroke="#365f9a" stroke-width="2" points="103.0,282.4 189.0,237.1 279.0,233.5"/>
+                    <polyline fill="none" stroke="#a4523e" stroke-width="2.2" points="144.1,247.6 281.1,229.9 298.4,212.5"/>
+                    <text class="pg-m" x="210" y="231" text-anchor="end" style="fill:#286f78">α=0.0</text>
+                    <text class="pg-m" x="274" y="227" text-anchor="end" style="fill:#365f9a">α=0.5</text>
+                    <text class="pg-m" x="303" y="211" style="fill:#a4523e">α=1.0</text>
+
+                    <line x1="0" y1="358" x2="340" y2="358" stroke="#eaeae4" stroke-width="1"/>
+                    <text class="pg-t" x="6" y="382" style="font-size:15px">11 runs</text>
+                    <text class="pg-s" x="6" y="396">single 16 GB T4</text>
+                    <text class="pg-t" x="172" y="382" style="font-size:15px">+12.8 pts</text>
+                    <text class="pg-s" x="172" y="396">mean solve at α = 1.0</text>
+                  </svg>
+                </div>
+                <figcaption id="fig-hero-desc">Held-out GSM8K frontiers at step 35 (N = 60, three effort levels: low, medium, high, dashed curve is base policy π₀). Both panels use the exact same mirror-descent adaptive-λ update (η = 0.45, EMA = 0.6). Under standard GRPO, all three α values collapse left into short-CoT hysteresis. Under Dr. GRPO, α cleanly fans the frontier from −51.4% tokens (α = 0.0) to +12.8 points mean accuracy at base cost (α = 1.0).</figcaption>
+              </figure>
+            </header>
+
+            <details class="writing-toc-mobile">
+              <summary>In this article</summary>
+              <nav aria-label="On this page">
+                <ul>
+                  <li><a href="#introduction">When the toy meets a real model</a></li>
+                  <li><a href="#setup">From five parameters to 0.5B</a></li>
+                  <li><a href="#collapse">Why standard GRPO collapses</a></li>
+                  <li><a href="#causes">Isolating the causes</a></li>
+                  <li><a href="#drgrpo">Removing 1/L restores the fan</a></li>
+                  <li><a href="#explorer">Interactive trajectory explorer</a></li>
+                  <li><a href="#evidence">All eleven runs</a></li>
+                  <li><a href="#limits">Where this experiment stops</a></li>
+                </ul>
+              </nav>
+            </details>
+
+            <p class="writing-post__lead" id="introduction">I ran eleven seed-matched LoRA GRPO experiments on <code>Qwen2.5-0.5B-Instruct</code> on a single 16 GB T4 GPU to test whether adaptive-λ Pareto steering survives outside a five-parameter toy environment. Under standard GRPO, it does not: all three steering targets collapse into short-chain-of-thought hysteresis. Removing standard GRPO's <code>1/L</code> token-length normalization via Dr. GRPO restores a strictly monotonic steering fan across every effort level.</p>
+
+            <p>In SWE-2, Cognition set the per-effort reward to <code>R(S, C; e) = S − λ⁽ᵉ⁾ C</code>, where <code>λ⁽ᵉ⁾</code> matches the slope of the base model's accuracy-versus-cost Pareto frontier at effort level <code>e</code>.<span class="writing-citation"><a class="writing-citation__mark" id="note-ref-1" href="#cite-swe2" aria-label="Citation 1">1</a></span> Anish Lakkapragada observed that a fixed slope pushes the frontier outward without specifying a direction: cheaper at equal accuracy earns the same reward as more accurate at higher cost.<span class="writing-citation"><a class="writing-citation__mark" id="note-ref-2" href="#cite-anish" aria-label="Citation 2">2</a></span> He derived a mirror-descent update on <code>log λ⁽ᵉ⁾</code> parameterized by <code>α ∈ [0, 1]</code>, where <code>α = 0</code> targets pure cost reduction and <code>α = 1</code> targets pure accuracy gain, and showed median steering error under 1° across 100 problems on a five-parameter toy policy.</p>
+
+            <p>A five-parameter policy has two clean properties that a real language model lacks. First, each effort level has its own independent cost parameter <code>uₑ</code>, so a penalty spike on <code>low</code> cannot touch <code>medium</code> or <code>high</code>. Second, there is no autoregressive token-level policy gradient with length normalization. I wanted to see what happens the moment you put the exact same dual update onto a real 0.5B language model trained with GRPO.</p>
+
+            <h2 id="setup">From five parameters to 0.5B<a class="heading-anchor" href="#setup" aria-label="Link to From five parameters to 0.5B">#</a></h2>
+
+            <p>Everything in this study runs on <code>Qwen/Qwen2.5-0.5B-Instruct</code> in FP16 with rank-16 LoRA adapters on a single 16 GB Tesla T4.<span class="writing-citation"><a class="writing-citation__mark" id="note-ref-3" href="#cite-repo" aria-label="Citation 3">3</a></span> Reference log-probabilities are computed via PEFT's <code>disable_adapter()</code> with zero extra base-model VRAM, and token log-probabilities are gathered only at active completion positions so the 151,936-token vocabulary fits comfortably in 16 GB.</p>
+
+            <p>To construct a real multi-effort Pareto curve without modifying the tokenizer, each GSM8K prompt is conditioned with a one-shot demonstration matching one of three reasoning styles: terse equation-only (<code>low</code>), concise step-by-step (<code>medium</code>), or thorough step-by-step with verification (<code>high</code>). Answers are extracted from <code>\boxed{}</code> and checked against exact ground truth. On 60 held-out GSM8K test problems, the base policy <code>π₀</code> produces a clean monotonic frontier:</p>
+
+            <div class="pg-eq">low:    23.3% solve @ 106.1 tok  →  λ₀ = 0.1748
+medium: 33.3% solve @ 244.8 tok  →  λ₀ = 0.0758
+high:   45.0% solve @ 286.3 tok  →  λ₀ = 0.0648</div>
+
+            <p>Initial slopes <code>λ₀⁽ᵉ⁾</code> are estimated by a log-linear fit <code>s(c) = a + b ln(c)</code> with cost measured in hundreds of tokens (<code>C = tokens / 100</code>), giving <code>λ₀⁽ᵉ⁾ = b / cₑ</code>. At every GRPO step (24 rollouts per step: 2 prompts × 4 completions × 3 effort levels; 35 steps total; <code>lr = 4e-5</code>; <code>kl_coef = 0.04</code>; fixed <code>seed = 42</code>), the dual controller updates each effort's penalty from exponential moving averages of relative solve gain <code>ûₑ = (ŝₑ − sₑ,₀) / sₑ,₀</code> and relative cost reduction <code>v̂ₑ = (cₑ,₀ − ĉₑ) / cₑ,₀</code>:</p>
+
+            <div class="pg-eq">log λ⁽ᵉ⁾ ← log λ⁽ᵉ⁾ + η · [(1 − α) · ûₑ − α · v̂ₑ]</div>
+
+            <p>Every run in the study sees the exact same prompts in the exact same order from the exact same base policy.</p>
+
+            <h2 id="collapse">Why standard GRPO collapses<a class="heading-anchor" href="#collapse" aria-label="Link to Why standard GRPO collapses">#</a></h2>
+
+            <p>The first four runs compare SWE-2's fixed slope (<code>fixed_lambda</code>) against adaptive-λ at <code>α ∈ {0.0, 0.5, 1.0}</code> (<code>η = 0.45</code>, EMA decay <code>0.6</code>, cap <code>λ ≤ 5.0</code>) under standard GRPO.<span class="writing-citation"><a class="writing-citation__mark" id="note-ref-4" href="#cite-grpo" aria-label="Citation 4">4</a></span></p>
+
+            <p>The fixed-slope baseline behaves sensibly. By step 35 it compresses tokens by 43–66% across efforts while holding or beating base accuracy: <code>low</code> moves to 25.0% at 60.4 tokens, <code>medium</code> peaks at 45.0% at 107.2 tokens (step 21) before settling at 31.7% at 84.1 tokens, and <code>high</code> finishes at <strong>48.3% at 147.7 tokens</strong> (strictly dominating <code>π₀</code>'s 45.0% at 286.3 tokens, <code>KL = 0.044</code>).</p>
+
+            <p>Every adaptive-λ run under standard GRPO collapses. At step 35, <code>alpha_0.0</code> falls to 5.0% / 10.0% / 18.3% at 22–54 tokens (<code>KL = 0.399</code>). <code>alpha_0.5</code> falls to 5.0% / 16.7% / 16.7% at 28–59 tokens (<code>KL = 0.234</code>). Even <code>alpha_1.0</code>—which only cares about accuracy and drove its own penalties down to <code>λ = 0.003 / 0.000 / 0.000</code>—still collapses to 8.3% / 31.7% / 35.0% at 30–118 tokens (<code>KL = 0.161</code>).</p>
+
+            <p>Inspecting the per-step telemetry exposes three real-LLM mechanisms that do not exist in the five-parameter toy model:</p>
+
+            <p><strong>Small-baseline overshoot.</strong> Because <code>s₀,low = 0.233</code> is small, a noisy minibatch where <code>low</code> solves 4 of 8 rollouts yields <code>û_low = +1.14</code>. In <code>alpha_0.0</code> and <code>alpha_0.5</code>, a handful of lucky minibatches slam <code>λ_low</code> into the <code>5.0</code> cap—nearly 29× its initial slope.</p>
+
+            <p><strong>Cross-effort collapse contagion.</strong> In <code>alpha_0.5</code>, <code>λ_low</code> hit <code>5.0</code> while <code>λ_medium</code> stayed mild (<code>0.15 → 0.018</code>) and <code>λ_high</code> stayed near zero (<code>0.069 → 0.003</code>). Because all three efforts share one LoRA adapter, the brevity gradient from <code>low</code> bled straight through the shared weights and dragged <code>medium</code> and <code>high</code> down to 50–59 tokens anyway.</p>
+
+            <p><strong>Chain-of-thought collapse hysteresis.</strong> Once the policy shifts probability mass onto terse, broken derivations, dropping <code>λ → 0</code> does not restore reasoning length. In <code>alpha_1.0</code>, the dual controller did its job—zeroing out cost penalties—and standard GRPO kept compressing tokens anyway.</p>
+
+            <h2 id="causes">Isolating the causes<a class="heading-anchor" href="#causes" aria-label="Link to Isolating the causes">#</a></h2>
+
+            <p>Observing collapse is easy; separating which mechanism actually caused it requires controlled interventions. I ran five seed-matched ablations changing one piece at a time.</p>
+
+            <p><strong>Intervention 1: Damping the dual controller.</strong> Across <code>α ∈ {0.0, 0.5, 1.0}</code>, I cut the dual step size to <code>η = 0.10</code>, clipped each step to <code>|Δ log λ| ≤ 0.15</code>, raised EMA decay to <code>0.8</code>, and capped <code>λ ≤ 1.0</code>. Damping helps on <code>alpha_0.0</code> (high rises from 18.3% to 38.3%) and <code>alpha_0.5</code> (low rises from 5.0% to 21.7%, high from 16.7% to 36.7%). Yet <strong>damping alone fails to save standard GRPO</strong>: even <code>stab_alpha_1.0</code> still drifts into late-stage collapse (6.7% / 15.0% / 18.3% at 35–62 tokens, <code>KL = 0.180</code>).</p>
+
+            <p><strong>Intervention 2: Per-effort LoRA adapters.</strong> On the exact same aggressive <code>alpha_0.5</code> dual (<code>η = 0.45</code>, <code>λ ≤ 5.0</code>), I replaced the shared LoRA weights with three independent PEFT adapters (<code>low</code>, <code>medium</code>, <code>high</code>) routed by effort level. This directly tests collapse contagion. With shared weights, <code>high</code> collapsed to 16.7% at 59.1 tokens; with isolated adapters, <strong><code>high</code> stays at 40.0% at 178.2 tokens (+23.3 points)</strong> and <code>low</code> holds exact base accuracy (23.3%) at 2.1× fewer tokens (49.4 vs. 106.1).</p>
+
+            <p><strong>Intervention 3: Dr. GRPO loss.</strong> On the exact same aggressive <code>alpha_1.0</code> dual, I switched from standard GRPO to Dr. GRPO: unnormalized group advantages (<code>Aᵢ = rᵢ − r̄</code> without dividing by group standard deviation) and a constant sequence denominator (<code>max_new_tokens = 384</code> instead of each completion's token length <code>Lᵢ</code>).<span class="writing-citation"><a class="writing-citation__mark" id="note-ref-5" href="#cite-drgrpo" aria-label="Citation 5">5</a></span> Collapse vanishes completely. Solve rates jump to <strong>38.3% / 46.7% / 55.0%</strong> (+15.0 / +13.4 / +10.0 points over <code>π₀</code>) while holding token counts within 6% of base (109.8 / 251.5 / 269.4 tokens) and keeping <code>KL = 0.006</code>.</p>
+
+            <figure class="writing-figure">
+              <div class="writing-figure__head"><span class="writing-figure__label">Figure 1</span><strong>Two causal proofs: isolating LoRA weights and removing 1/L normalization</strong></div>
+              <div class="pg-art" role="img" aria-label="Two head-to-head causal comparisons at step 35. Left, collapse contagion on alpha 0.5: shared LoRA drops high-effort solve rate to 16.7 percent at 59.1 tokens, while per-effort LoRA holds 40.0 percent at 178.2 tokens. Right, short-CoT ratchet on alpha 1.0: standard GRPO drops to 8.3, 31.7, and 35.0 percent at 30 to 118 tokens, while Dr. GRPO reaches 38.3, 46.7, and 55.0 percent at 110 to 269 tokens.">
+                <svg class="pg-wide" viewBox="0 0 600 184" aria-hidden="true" focusable="false">
+                  <!-- Left: alpha_0.5 shared vs isolated -->
+                  <text class="pg-t" x="0" y="14">Collapse contagion (α = 0.5, same dual)</text>
+                  <text class="pg-m" x="0" y="34">low</text>
+                  <rect x="44" y="24" width="21" height="12" fill="#d8d6ce"/><text class="pg-m" x="69" y="34">5.0% (shared)</text>
+                  <rect x="44" y="39" width="97" height="12" fill="#286f78"/><text class="pg-m" x="145" y="49" style="fill:#286f78">23.3% (isolated)</text>
+
+                  <text class="pg-m" x="0" y="80">medium</text>
+                  <rect x="44" y="70" width="70" height="12" fill="#d8d6ce"/><text class="pg-m" x="118" y="80">16.7%</text>
+                  <rect x="44" y="85" width="118" height="12" fill="#286f78"/><text class="pg-m" x="166" y="95" style="fill:#286f78">28.3%</text>
+
+                  <text class="pg-m" x="0" y="126">high</text>
+                  <rect x="44" y="116" width="70" height="12" fill="#d8d6ce"/><text class="pg-m" x="118" y="126">16.7% @ 59 tok</text>
+                  <rect x="44" y="131" width="167" height="12" fill="#286f78"/><text class="pg-m" x="215" y="141" style="fill:#286f78">40.0% @ 178 tok</text>
+                  <text class="pg-s" x="0" y="170">+23.3 pts on high from isolating adapters alone</text>
+
+                  <!-- Divider -->
+                  <line x1="305" y1="6" x2="305" y2="176" stroke="#eaeae4" stroke-width="1"/>
+
+                  <!-- Right: alpha_1.0 std GRPO vs Dr. GRPO -->
+                  <text class="pg-t" x="322" y="14">Short-CoT ratchet (α = 1.0, same dual)</text>
+                  <text class="pg-m" x="322" y="34">low</text>
+                  <rect x="366" y="24" width="35" height="12" fill="#d8d6ce"/><text class="pg-m" x="405" y="34">8.3% (std GRPO)</text>
+                  <rect x="366" y="39" width="160" height="12" fill="#a4523e"/><text class="pg-m" x="530" y="49" style="fill:#a4523e">38.3%</text>
+
+                  <text class="pg-m" x="322" y="80">medium</text>
+                  <rect x="366" y="70" width="132" height="12" fill="#d8d6ce"/><text class="pg-m" x="502" y="80">31.7%</text>
+                  <rect x="366" y="85" width="195" height="12" fill="#a4523e"/><text class="pg-m" x="565" y="95" style="fill:#a4523e">46.7%</text>
+
+                  <text class="pg-m" x="322" y="126">high</text>
+                  <rect x="366" y="116" width="146" height="12" fill="#d8d6ce"/><text class="pg-m" x="516" y="126">35.0%</text>
+                  <rect x="366" y="131" width="229" height="12" fill="#a4523e"/><text class="pg-m" x="598" y="141" text-anchor="end" style="fill:#a4523e">55.0%</text>
+                  <text class="pg-s" x="322" y="170">+20.0 to +30.0 pts across efforts via Dr. GRPO</text>
+                </svg>
+                <svg class="pg-narrow" viewBox="0 0 340 310" aria-hidden="true" focusable="false">
+                  <text class="pg-t" x="0" y="14">Collapse contagion (α = 0.5, same dual)</text>
+                  <text class="pg-m" x="0" y="34">low</text>
+                  <rect x="44" y="24" width="24" height="11" fill="#d8d6ce"/><text class="pg-m" x="72" y="33">5.0% shared</text>
+                  <rect x="44" y="38" width="110" height="11" fill="#286f78"/><text class="pg-m" x="158" y="47" style="fill:#286f78">23.3% isolated</text>
+                  <text class="pg-m" x="0" y="74">medium</text>
+                  <rect x="44" y="64" width="79" height="11" fill="#d8d6ce"/><text class="pg-m" x="127" y="73">16.7%</text>
+                  <rect x="44" y="78" width="134" height="11" fill="#286f78"/><text class="pg-m" x="182" y="87" style="fill:#286f78">28.3%</text>
+                  <text class="pg-m" x="0" y="114">high</text>
+                  <rect x="44" y="104" width="79" height="11" fill="#d8d6ce"/><text class="pg-m" x="127" y="113">16.7%</text>
+                  <rect x="44" y="118" width="189" height="11" fill="#286f78"/><text class="pg-m" x="237" y="127" style="fill:#286f78">40.0%</text>
+
+                  <line x1="0" y1="146" x2="340" y2="146" stroke="#eaeae4" stroke-width="1"/>
+                  <text class="pg-t" x="0" y="168">Short-CoT ratchet (α = 1.0, same dual)</text>
+                  <text class="pg-m" x="0" y="188">low</text>
+                  <rect x="44" y="178" width="39" height="11" fill="#d8d6ce"/><text class="pg-m" x="87" y="187">8.3% std GRPO</text>
+                  <rect x="44" y="192" width="181" height="11" fill="#a4523e"/><text class="pg-m" x="229" y="201" style="fill:#a4523e">38.3% Dr. GRPO</text>
+                  <text class="pg-m" x="0" y="228">medium</text>
+                  <rect x="44" y="218" width="150" height="11" fill="#d8d6ce"/><text class="pg-m" x="198" y="227">31.7%</text>
+                  <rect x="44" y="232" width="221" height="11" fill="#a4523e"/><text class="pg-m" x="269" y="241" style="fill:#a4523e">46.7%</text>
+                  <text class="pg-m" x="0" y="268">high</text>
+                  <rect x="44" y="258" width="166" height="11" fill="#d8d6ce"/><text class="pg-m" x="214" y="267">35.0%</text>
+                  <rect x="44" y="272" width="260" height="11" fill="#a4523e"/><text class="pg-m" x="308" y="281" style="fill:#a4523e">55.0%</text>
+                </svg>
+              </div>
+              <figcaption>Both panels hold the adaptive-λ dual hyperparameters fixed (η = 0.45, EMA = 0.6, max λ = 5.0, seed = 42) and change a single architectural or loss variable.</figcaption>
+            </figure>
+
+            <h2 id="drgrpo">Removing 1/L restores the fan<a class="heading-anchor" href="#drgrpo" aria-label="Link to Removing 1/L restores the fan">#</a></h2>
+
+            <p>Why did Dr. GRPO make such a large difference even when <code>λ</code> was tiny? Standard GRPO divides each sequence's policy gradient by its own token length <code>Lᵢ</code>. When a reward includes a linear cost term <code>−λ C</code>, every group of four completions has non-zero reward variance even when all four are wrong (because their lengths differ). Under <code>1/L</code> normalization, a shorter completion receives a larger per-token gradient weight than a longer one, and dividing by the group standard deviation amplifies tiny length-only reward differences on all-wrong groups into full unit-variance updates. The result is a built-in short-CoT ratchet: whenever accuracy dips slightly, all-wrong groups still push the policy shorter, which lowers accuracy further, creating hysteresis that <code>λ → 0</code> cannot undo.</p>
+
+            <p>Dr. GRPO removes both amplifiers at once. Without advantage standard-deviation scaling, an all-wrong group with tiny cost spread produces a tiny gradient. With a constant denominator <code>max_new_tokens</code>, shorter completions no longer receive artificially inflated per-token gradient weight.</p>
+
+            <p>To verify that Dr. GRPO does not merely rescue <code>α = 1.0</code>, I ran the remaining two points of the steering fan—<code>drgrpo_alpha_0.0</code> and <code>drgrpo_alpha_0.5</code>—with the exact same aggressive dual and shared LoRA weights. The result is a clean, strictly monotonic steering fan across every single effort level:</p>
+
+            <ul>
+              <li><strong><code>α = 0.0</code> (cost target):</strong> mean tokens fall <strong>−51.4%</strong> (212.4 → 103.1 tok), with <code>high</code> holding 43.3% at 181.7 tokens (vs. 45.0% at 286.3) and <code>medium</code> peaking at 40.0% at 87.7 tokens at step 28 (<code>KL = 0.042</code>).</li>
+              <li><strong><code>α = 0.5</code> (balanced target):</strong> mean tokens fall <strong>−25.8%</strong> (212.4 → 157.6 tok) while mean solve rate rises <strong>+2.8 points</strong> (33.9% → 36.7%; <code>medium</code> jumps from 33.3% to 43.3%, <code>KL = 0.010</code>).</li>
+              <li><strong><code>α = 1.0</code> (accuracy target):</strong> mean tokens stay within <strong>−1.0%</strong> of base (212.4 → 210.2 tok) while mean solve rate rises <strong>+12.8 points</strong> (33.9% → 46.7%; <code>low</code> 38.3%, <code>medium</code> 46.7%, <code>high</code> 55.0%, <code>KL = 0.006</code>).</li>
+            </ul>
+
+            <p>At step 35, sorting the three Dr. GRPO runs by <code>α</code> sorts both mean token count (<code>103.1 &lt; 157.6 &lt; 210.2</code>) and mean solve rate (<code>28.9% &lt; 36.7% &lt; 46.7%</code>), and the same monotonicity holds inside <code>low</code>, <code>medium</code>, and <code>high</code> individually.</p>
+
+            <h2 id="explorer">Interactive trajectory explorer<a class="heading-anchor" href="#explorer" aria-label="Link to Interactive trajectory explorer">#</a></h2>
+
+            <p>Use the suite buttons below to switch between the Dr. GRPO steering fan, the broken standard-GRPO fan, the causal proofs, and the stabilized-dual sweep. Scrub the step slider to watch the frontier move across checkpoints, and inspect actual held-out GSM8K completions from the same problem side by side.</p>
+
+            <figure class="writing-figure">
+              <div class="pg-exp" id="pg-explorer">
+                <div class="pg-exp__bar" id="pg-suite-bar"></div>
+                <p class="pg-exp__desc" id="pg-suite-desc"></p>
+                <div class="pg-exp__pills" id="pg-pills"></div>
+                <div class="pg-exp__grid">
+                  <div>
+                    <p class="pg-exp__sub">Pareto frontier across training (● low, ■ medium, ▲ high)</p>
+                    <svg id="pg-pareto-svg" viewBox="0 0 420 270"></svg>
+                    <div class="pg-exp__slider">
+                      <button type="button" class="pg-exp__btn is-active" id="pg-play-btn">Play</button>
+                      <input type="range" id="pg-step-slider" min="0" max="5" value="5" aria-label="Training step">
+                      <span id="pg-step-label">Step 35</span>
+                    </div>
+                  </div>
+                  <div>
+                    <p class="pg-exp__sub">Mean relative steering trajectory from π₀</p>
+                    <svg id="pg-steer-svg" viewBox="0 0 360 270"></svg>
+                  </div>
+                </div>
+                <div class="pg-exp__rollouts">
+                  <p class="pg-exp__sub">Held-out rollout inspector (step 35)</p>
+                  <div class="pg-exp__controls">
+                    <label>Effort <select id="pg-roll-eff"><option value="low">low</option><option value="medium" selected>medium</option><option value="high">high</option></select></label>
+                    <label>Problem <select id="pg-roll-prob"></select></label>
+                  </div>
+                  <p class="pg-exp__q" id="pg-roll-q"></p>
+                  <div class="pg-exp__cards" id="pg-roll-cards"></div>
+                </div>
+              </div>
+              <figcaption>All trajectories and rollouts are loaded directly from the logged JSONL artifacts of the eleven runs (N = 60 held-out GSM8K test problems).</figcaption>
+            </figure>
+
+            <h2 id="evidence">All eleven runs<a class="heading-anchor" href="#evidence" aria-label="Link to All eleven runs">#</a></h2>
+
+            <p>The table below collects every condition at step 35 on the same 60 held-out GSM8K problems, together with mean accuracy, mean completion tokens, and final KL divergence against <code>π₀</code>.</p>
+
+            <figure class="writing-figure writing-table pg-table">
+              <div class="writing-table__scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Condition</th>
+                      <th scope="col" class="num">Low</th>
+                      <th scope="col" class="num">Medium</th>
+                      <th scope="col" class="num">High</th>
+                      <th scope="col" class="num">Mean solve</th>
+                      <th scope="col" class="num">Mean tok</th>
+                      <th scope="col" class="num">KL</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">Base π₀</th><td class="num">23.3% @ 106.1</td><td class="num">33.3% @ 244.8</td><td class="num">45.0% @ 286.3</td><td class="num">33.9%</td><td class="num">212.4</td><td class="num">0.000</td></tr>
+                    <tr><th scope="row">Fixed λ (SWE-2)</th><td class="num">25.0% @ 60.4</td><td class="num">31.7% @ 84.1</td><td class="num">48.3% @ 147.7</td><td class="num">35.0%</td><td class="num">97.4</td><td class="num">0.044</td></tr>
+                    <tr><th scope="row">α = 0.0 (std GRPO)</th><td class="num">5.0% @ 22.5</td><td class="num">10.0% @ 44.2</td><td class="num">18.3% @ 53.8</td><td class="num">11.1%</td><td class="num">40.2</td><td class="num">0.399</td></tr>
+                    <tr><th scope="row">α = 0.5 (std GRPO)</th><td class="num">5.0% @ 28.1</td><td class="num">16.7% @ 49.8</td><td class="num">16.7% @ 59.1</td><td class="num">12.8%</td><td class="num">45.6</td><td class="num">0.234</td></tr>
+                    <tr><th scope="row">α = 1.0 (std GRPO)</th><td class="num">8.3% @ 29.9</td><td class="num">31.7% @ 73.1</td><td class="num">35.0% @ 118.5</td><td class="num">25.0%</td><td class="num">73.9</td><td class="num">0.161</td></tr>
+                    <tr><th scope="row">α = 0.0 (stabilized dual)</th><td class="num">10.0% @ 28.4</td><td class="num">30.0% @ 70.4</td><td class="num">38.3% @ 152.8</td><td class="num">26.1%</td><td class="num">83.9</td><td class="num">0.204</td></tr>
+                    <tr><th scope="row">α = 0.5 (stabilized dual)</th><td class="num">21.7% @ 61.9</td><td class="num">23.3% @ 68.4</td><td class="num">36.7% @ 90.5</td><td class="num">27.2%</td><td class="num">73.6</td><td class="num">0.146</td></tr>
+                    <tr><th scope="row">α = 1.0 (stabilized dual)</th><td class="num">6.7% @ 35.1</td><td class="num">15.0% @ 50.8</td><td class="num">18.3% @ 61.5</td><td class="num">13.3%</td><td class="num">49.2</td><td class="num">0.180</td></tr>
+                    <tr class="pg-hl"><th scope="row">α = 0.5 + Per-Effort LoRA</th><td class="num">23.3% @ 49.4</td><td class="num">28.3% @ 73.2</td><td class="num">40.0% @ 178.2</td><td class="num">30.6%</td><td class="num">100.2</td><td class="num">0.119</td></tr>
+                    <tr class="pg-hl"><th scope="row">α = 0.0 + Dr. GRPO</th><td class="num">18.3% @ 51.5</td><td class="num">25.0% @ 76.3</td><td class="num">43.3% @ 181.7</td><td class="num">28.9%</td><td class="num">103.1</td><td class="num">0.042</td></tr>
+                    <tr class="pg-hl"><th scope="row">α = 0.5 + Dr. GRPO</th><td class="num">21.7% @ 67.2</td><td class="num">43.3% @ 156.2</td><td class="num">45.0% @ 249.3</td><td class="num">36.7%</td><td class="num">157.6</td><td class="num">0.010</td></tr>
+                    <tr class="pg-hl"><th scope="row">α = 1.0 + Dr. GRPO</th><td class="num">38.3% @ 109.8</td><td class="num">46.7% @ 251.5</td><td class="num">55.0% @ 269.4</td><td class="num">46.7%</td><td class="num">210.2</td><td class="num">0.006</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <figcaption>All runs share the same base model, LoRA rank (r = 16), learning rate (4e-5), KL penalty (0.04), prompt schedule, and random seed (42).</figcaption>
+            </figure>
+
+            <h2 id="limits">Where this experiment stops<a class="heading-anchor" href="#limits" aria-label="Link to Where this experiment stops">#</a></h2>
+
+            <p>This is a controlled mechanistic study on a single 16 GB T4, not a frontier post-training recipe. Four boundaries matter when reading the numbers.</p>
+
+            <p>First, the held-out evaluation set has 60 GSM8K problems per effort level (so one problem is 1.67 percentage points) and every condition was run at one shared seed (<code>42</code>). The gap between standard GRPO and Dr. GRPO (+20 to +30 points across efforts, 10×–25× lower KL) and the gap between shared and per-effort LoRA (+23.3 points on high) are well above sampling noise, but fine differences between adjacent checkpoints are not.</p>
+
+            <p>Second, all runs use a 0.5B model for 35 GRPO steps on arithmetic word problems. Larger models with stronger base chain-of-thought priors may tolerate higher <code>λ</code> before collapsing, and longer runs (hundreds of steps) could still uncover slow dual drift even under Dr. GRPO. Third, effort levels here are induced by one-shot style conditioning rather than trained reasoning-budget control tokens. Finally, I did not combine Dr. GRPO with per-effort LoRA; testing whether their gains compose on <code>α = 0.0</code> (where <code>drgrpo_alpha_0.0</code> still traded 5 points of mean accuracy for its 51% token cut) is an obvious next run.</p>
+
+            <p>The broader takeaway is practical. When a clean dual update rule fails on a real language model, the dual controller is not always the culprit. Here, the exact same mirror-descent update went from total collapse to a textbook monotonic Pareto fan once the policy-gradient length bias beneath it was removed.</p>
+
+            <section class="writing-post__notes" data-writing-endnotes aria-labelledby="article-notes">
+              <h2 id="article-notes">Notes</h2>
+              <ol>
+                <li><span class="writing-citation__note" id="cite-swe2">Cognition, <a href="https://cognition.ai/blog/swe-2">SWE-2 post-training reward function</a> (September 2026), introducing the slope-matched penalty <code>R(S, C) = S − λ⁽ᵉ⁾ C</code>.</span> <a class="writing-note-return" href="#note-ref-1" aria-label="Return to citation 1">↩</a></li>
+                <li><span class="writing-citation__note" id="cite-anish">Anish Lakkapragada, <a href="https://anishlk.com/swe-2-extended/">“Extending SWE-2’s reward function to steer the Pareto frontier”</a> (September 2026).</span> <a class="writing-note-return" href="#note-ref-2" aria-label="Return to citation 2">↩</a></li>
+                <li><span class="writing-citation__note" id="cite-repo">Arya Somu, <a href="https://github.com/arpjw/pareto-grpo">pareto-grpo</a>: reproducible single-T4 training code, evaluation scripts, and raw JSONL logs for all eleven runs.</span> <a class="writing-note-return" href="#note-ref-3" aria-label="Return to citation 3">↩</a></li>
+                <li><span class="writing-citation__note" id="cite-grpo">Zhihong Shao et al., <a href="https://arxiv.org/abs/2402.03300">“DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models”</a> (2024), introducing GRPO.</span> <a class="writing-note-return" href="#note-ref-4" aria-label="Return to citation 4">↩</a></li>
+                <li><span class="writing-citation__note" id="cite-drgrpo">Zichen Liu et al., <a href="https://arxiv.org/abs/2503.20783">“Understanding R1-Zero-Like Training: A Critical Perspective”</a> (2025), identifying standard GRPO’s length and advantage-scaling biases and proposing Dr. GRPO.</span> <a class="writing-note-return" href="#note-ref-5" aria-label="Return to citation 5">↩</a></li>
+              </ol>
+            </section>
+
+            <p><a href="https://github.com/arpjw/pareto-grpo">Code and raw JSONL logs</a> · <a href="https://anishlk.com/swe-2-extended/">Anish Lakkapragada’s original post</a></p>
+          </div>
+        </div>
+
+        <section class="writing-post__cite" aria-labelledby="cite-this-essay">
+          <div class="writing-post__cite-header">
+            <h2 id="cite-this-essay">Cite this essay</h2>
+            <button class="writing-post__copy" type="button">Copy BibTeX</button>
+          </div>
+          <pre><code>@misc{somu2026paretogrpo,
+  title  = {Steering the Pareto Frontier on a Real Language Model},
+  author = {Somu, Arya},
+  year   = {2026},
+  url    = {https://aryasomu.com/writing/steering-the-pareto-frontier}
+}</code></pre>
+        </section>
+      </article>
+    </main>
+  </div>
+
+  <script src="writing.js"></script>
+  <script src="citations.js"></script>
+  <script>
+  (function () {
+    const EFFORTS = ["low", "medium", "high"];
+    const NS = "http://www.w3.org/2000/svg";
+    function el(tag, attrs, text) {
+      const n = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+      if (text != null) n.textContent = text;
+      return n;
+    }
+
+    fetch("steering-the-pareto-frontier-assets/data.json")
+      .then(r => r.json())
+      .then(init)
+      .catch(() => {
+        const box = document.getElementById("pg-explorer");
+        if (box) box.innerHTML = "<p class='pg-exp__desc'>Could not load trajectory data.</p>";
+      });
+
+    function init(DATA) {
+      let suite = DATA.suites[0];
+      let suiteRuns = [...suite.runs];
+      let active = new Set(suiteRuns);
+      const firstRun = DATA.runs[Object.keys(DATA.runs)[0]];
+      const steps = firstRun.evals.map(e => e.step);
+      let idx = steps.length - 1;
+      let playing = false;
+      let timer = null;
+
+      const slider = document.getElementById("pg-step-slider");
+      const stepLbl = document.getElementById("pg-step-label");
+      const playBtn = document.getElementById("pg-play-btn");
+      slider.max = steps.length - 1;
+      slider.value = idx;
+
+      function renderSuiteBar() {
+        const bar = document.getElementById("pg-suite-bar");
+        bar.innerHTML = "";
+        DATA.suites.forEach(s => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "pg-exp__btn" + (s.id === suite.id ? " is-active" : "");
+          b.textContent = s.label;
+          b.onclick = () => {
+            suite = s;
+            suiteRuns = [...s.runs];
+            active = new Set(suiteRuns);
+            renderSuiteBar();
+            renderPills();
+            renderCharts();
+            renderRollouts();
+          };
+          bar.appendChild(b);
+        });
+        document.getElementById("pg-suite-desc").textContent = suite.desc;
+      }
+
+      function renderPills() {
+        const box = document.getElementById("pg-pills");
+        box.innerHTML = "";
+        suiteRuns.forEach(rid => {
+          const r = DATA.runs[rid];
+          const p = document.createElement("button");
+          p.type = "button";
+          p.className = "pg-pill" + (active.has(rid) ? "" : " is-off");
+          p.innerHTML = `<span class="pg-dot" style="background:${r.color}"></span>${r.label}`;
+          p.onclick = () => {
+            if (active.has(rid)) active.delete(rid); else active.add(rid);
+            p.classList.toggle("is-off", !active.has(rid));
+            renderCharts();
+            renderRollouts();
+          };
+          box.appendChild(p);
+        });
+      }
+
+      function renderPareto() {
+        const svg = document.getElementById("pg-pareto-svg");
+        svg.innerHTML = "";
+        const W = 420, H = 270, pad = {l: 42, r: 14, t: 14, b: 32};
+        const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+        const sx = x => pad.l + (x / 305) * pw;
+        const sy = y => pad.t + ph - (y / 0.62) * ph;
+
+        [0, 0.2, 0.4, 0.6].forEach(yv => {
+          const y = sy(yv);
+          svg.appendChild(el("line", {x1: pad.l, x2: W - pad.r, y1: y, y2: y, class: "pg-grid"}));
+          svg.appendChild(el("text", {x: pad.l - 6, y: y + 3, "text-anchor": "end", class: "pg-m"}, `${Math.round(yv*100)}%`));
+        });
+        [0, 100, 200, 300].forEach(xv => {
+          const x = sx(xv);
+          svg.appendChild(el("line", {x1: x, x2: x, y1: pad.t, y2: H - pad.b, class: "pg-grid"}));
+          svg.appendChild(el("text", {x, y: H - pad.b + 14, "text-anchor": "middle", class: "pg-m"}, `${xv}`));
+        });
+        svg.appendChild(el("text", {x: pad.l + pw/2, y: H - 4, "text-anchor": "middle", class: "pg-s"}, "Mean completion tokens"));
+
+        const bPts = EFFORTS.map(e => `${sx(DATA.baseline.efforts[e].mean_tokens)},${sy(DATA.baseline.efforts[e].solve_rate)}`).join(" ");
+        svg.appendChild(el("polyline", {points: bPts, class: "pg-base"}));
+
+        suiteRuns.forEach(rid => {
+          if (!active.has(rid)) return;
+          const r = DATA.runs[rid];
+          const maxI = Math.min(idx, r.evals.length - 1);
+          EFFORTS.forEach(e => {
+            const tr = [];
+            for (let i = 0; i <= maxI; i++) {
+              const p = r.evals[i].efforts[e];
+              tr.push(`${sx(p.mean_tokens)},${sy(p.solve_rate)}`);
+            }
+            svg.appendChild(el("polyline", {points: tr.join(" "), fill: "none", stroke: r.color, "stroke-width": 1.2, opacity: 0.3}));
+          });
+          const cur = r.evals[maxI];
+          const fPts = EFFORTS.map(e => `${sx(cur.efforts[e].mean_tokens)},${sy(cur.efforts[e].solve_rate)}`).join(" ");
+          svg.appendChild(el("polyline", {points: fPts, fill: "none", stroke: r.color, "stroke-width": 2.2}));
+          EFFORTS.forEach(e => {
+            const p = cur.efforts[e];
+            const cx = sx(p.mean_tokens), cy = sy(p.solve_rate);
+            let m;
+            if (e === "low") m = el("circle", {cx, cy, r: 3.8, fill: r.color, stroke: "#fff", "stroke-width": 1.1});
+            else if (e === "medium") m = el("rect", {x: cx - 3.5, y: cy - 3.5, width: 7, height: 7, fill: r.color, stroke: "#fff", "stroke-width": 1.1});
+            else m = el("polygon", {points: `${cx},${cy-4.8} ${cx-4.5},${cy+3.5} ${cx+4.5},${cy+3.5}`, fill: r.color, stroke: "#fff", "stroke-width": 1.1});
+            m.appendChild(el("title", {}, `${r.label} (${e}, step ${cur.step}): ${(p.solve_rate*100).toFixed(1)}% @ ${p.mean_tokens.toFixed(1)} tok`));
+            svg.appendChild(m);
+          });
+        });
+        stepLbl.textContent = `Step ${steps[idx]}`;
+      }
+
+      function meanRel(ev) {
+        let du = 0, dc = 0;
+        EFFORTS.forEach(e => {
+          const b = DATA.baseline.efforts[e], p = ev.efforts[e];
+          du += (p.solve_rate - b.solve_rate) / b.solve_rate;
+          dc += (p.mean_tokens - b.mean_tokens) / b.mean_tokens;
+        });
+        return {dx: dc / 3, dy: du / 3};
+      }
+
+      function renderSteer() {
+        const svg = document.getElementById("pg-steer-svg");
+        svg.innerHTML = "";
+        const W = 360, H = 270, pad = {l: 44, r: 14, t: 14, b: 32};
+        const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+        let mx = 0.25, my = 0.25;
+        suiteRuns.forEach(rid => {
+          if (!active.has(rid)) return;
+          DATA.runs[rid].evals.forEach(ev => {
+            const d = meanRel(ev);
+            mx = Math.max(mx, Math.abs(d.dx) * 1.15);
+            my = Math.max(my, Math.abs(d.dy) * 1.15);
+          });
+        });
+        const sx = x => pad.l + ((x + mx) / (2 * mx)) * pw;
+        const sy = y => pad.t + ph - ((y + my) / (2 * my)) * ph;
+
+        svg.appendChild(el("rect", {x: pad.l, y: pad.t, width: sx(0) - pad.l, height: sy(0) - pad.t, fill: "#edf4f2"}));
+        svg.appendChild(el("text", {x: pad.l + 5, y: pad.t + 12, class: "pg-m", style: "fill:#286f78"}, "dominates π₀"));
+        svg.appendChild(el("line", {x1: pad.l, x2: W - pad.r, y1: sy(0), y2: sy(0), class: "pg-axis", "stroke-dasharray": "3 3"}));
+        svg.appendChild(el("line", {x1: sx(0), x2: sx(0), y1: pad.t, y2: H - pad.b, class: "pg-axis", "stroke-dasharray": "3 3"}));
+
+        [-mx, 0, mx].forEach(v => svg.appendChild(el("text", {x: sx(v), y: H - pad.b + 14, "text-anchor": "middle", class: "pg-m"}, `${Math.round(v*100)}%`)));
+        [-my, 0, my].forEach(v => svg.appendChild(el("text", {x: pad.l - 6, y: sy(v) + 3, "text-anchor": "end", class: "pg-m"}, `${Math.round(v*100)}%`)));
+        svg.appendChild(el("text", {x: pad.l + pw/2, y: H - 4, "text-anchor": "middle", class: "pg-s"}, "Relative cost change (← cheaper)"));
+
+        suiteRuns.forEach(rid => {
+          if (!active.has(rid)) return;
+          const r = DATA.runs[rid];
+          const pts = r.evals.slice(0, idx + 1).map(ev => {
+            const d = meanRel(ev);
+            return [sx(d.dx), sy(d.dy), d];
+          });
+          svg.appendChild(el("polyline", {points: pts.map(p => `${p[0]},${p[1]}`).join(" "), fill: "none", stroke: r.color, "stroke-width": 2}));
+          const last = pts[pts.length - 1];
+          svg.appendChild(el("circle", {cx: last[0], cy: last[1], r: 4.2, fill: r.color, stroke: "#fff", "stroke-width": 1.2}));
+        });
+      }
+
+      function initRollouts() {
+        const sel = document.getElementById("pg-roll-prob");
+        const effSel = document.getElementById("pg-roll-eff");
+        const samples = firstRun.final_rollouts.medium || [];
+        sel.innerHTML = "";
+        samples.forEach((s, i) => {
+          const o = document.createElement("option");
+          o.value = i;
+          o.textContent = `${s.problem_id} (gold: ${s.gold})`;
+          sel.appendChild(o);
+        });
+        sel.onchange = renderRollouts;
+        effSel.onchange = renderRollouts;
+        renderRollouts();
+      }
+
+      function renderRollouts() {
+        const eff = document.getElementById("pg-roll-eff").value;
+        const i = parseInt(document.getElementById("pg-roll-prob").value || "0", 10);
+        const cards = document.getElementById("pg-roll-cards");
+        cards.innerHTML = "";
+        let q = "";
+        suiteRuns.forEach(rid => {
+          if (!active.has(rid)) return;
+          const r = DATA.runs[rid];
+          const s = (r.final_rollouts[eff] || [])[i];
+          if (!s) return;
+          q = `<strong>${s.problem_id}</strong> (gold = <code>${s.gold}</code>): ${s.question}`;
+          const div = document.createElement("div");
+          div.className = "pg-rcard";
+          div.innerHTML = `<div class="pg-rcard__top"><span><span class="pg-dot" style="background:${r.color};margin-right:5px"></span><strong>${r.label}</strong></span><span class="pg-rcard__badge ${s.correct ? "ok" : "no"}">${s.correct ? "PASS" : "FAIL"} · ${s.num_tokens} tok</span></div><pre></pre>`;
+          div.querySelector("pre").textContent = s.completion;
+          cards.appendChild(div);
+        });
+        document.getElementById("pg-roll-q").innerHTML = q;
+      }
+
+      function renderCharts() { renderPareto(); renderSteer(); }
+
+      slider.oninput = () => { idx = parseInt(slider.value, 10); renderCharts(); };
+      playBtn.onclick = () => {
+        playing = !playing;
+        playBtn.textContent = playing ? "Pause" : "Play";
+        if (playing) {
+          if (idx >= steps.length - 1) idx = 0;
+          timer = setInterval(() => {
+            idx = (idx + 1) % steps.length;
+            slider.value = idx;
+            renderCharts();
+          }, 800);
+        } else {
+          clearInterval(timer);
+        }
+      };
+
+      renderSuiteBar();
+      renderPills();
+      renderCharts();
+      initRollouts();
+    }
+  })();
+  </script>
+</body>
+</html>

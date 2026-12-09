@@ -7,6 +7,13 @@
     <language>en-us</language>
     <atom:link href="https://aryasomu.com/writing/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Steering the Pareto Frontier on a Real Language Model</title>
+      <link>https://aryasomu.com/writing/steering-the-pareto-frontier</link>
+      <guid isPermaLink="true">https://aryasomu.com/writing/steering-the-pareto-frontier</guid>
+      <pubDate>Wed, 09 Dec 2026 04:08:00 +0000</pubDate>
+      <description>Adaptive-lambda Pareto steering works on a five-parameter toy policy, collapses under standard GRPO on Qwen2.5-0.5B, and recovers when you remove 1/L length normalization.</description>
+    </item>
+    <item>
       <title>In Response to Leopold Aschenbrenner</title>
       <link>https://aryasomu.com/writing/in-response-to-leopold-aschenbrenner</link>
       <guid isPermaLink="true">https://aryasomu.com/writing/in-response-to-leopold-aschenbrenner</guid>
