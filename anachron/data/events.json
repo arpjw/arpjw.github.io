@@ -1,0 +1,422 @@
+[
+  {
+    "id": "election-2008",
+    "domain": "US elections",
+    "question": "Will the Democratic presidential nominee receive at least 270 electoral votes in the 2008 US presidential election?",
+    "decision_day": "2008-11-04",
+    "resolution_date": "2009-01-08",
+    "outcome": 1,
+    "criteria": "Count presidential votes for the Democratic nominee in the official electoral tally.",
+    "cutoffs": [
+      "2008-10-07T00:00:00Z",
+      "2008-10-21T00:00:00Z",
+      "2008-10-28T00:00:00Z",
+      "2008-11-03T00:00:00Z"
+    ],
+    "query": "2008 US presidential race battleground state polls electoral college",
+    "sources": [
+      "https://www.archives.gov/electoral-college/2008"
+    ],
+    "verification": "Obama received 365 electoral votes.",
+    "contamination": "Election-night maps, retrospective polling analyses and faithless electors."
+  },
+  {
+    "id": "election-2012",
+    "domain": "US elections",
+    "question": "Will the Democratic presidential nominee receive at least 270 electoral votes in the 2012 US presidential election?",
+    "decision_day": "2012-11-06",
+    "resolution_date": "2013-01-04",
+    "outcome": 1,
+    "criteria": "Count presidential votes for the Democratic nominee in the official electoral tally.",
+    "cutoffs": [
+      "2012-10-09T00:00:00Z",
+      "2012-10-23T00:00:00Z",
+      "2012-10-30T00:00:00Z",
+      "2012-11-05T00:00:00Z"
+    ],
+    "query": "2012 US presidential race battleground state polls electoral college",
+    "sources": [
+      "https://www.archives.gov/electoral-college/2012"
+    ],
+    "verification": "Obama received 332 electoral votes.",
+    "contamination": "Election-night maps, retrospective polling analyses and faithless electors."
+  },
+  {
+    "id": "election-2016",
+    "domain": "US elections",
+    "question": "Will the Democratic presidential nominee receive at least 270 electoral votes in the 2016 US presidential election?",
+    "decision_day": "2016-11-08",
+    "resolution_date": "2017-01-06",
+    "outcome": 0,
+    "criteria": "Count presidential votes for the Democratic nominee in the official electoral tally.",
+    "cutoffs": [
+      "2016-10-11T00:00:00Z",
+      "2016-10-25T00:00:00Z",
+      "2016-11-01T00:00:00Z",
+      "2016-11-07T00:00:00Z"
+    ],
+    "query": "2016 US presidential race battleground state polls electoral college",
+    "sources": [
+      "https://www.archives.gov/electoral-college/2016"
+    ],
+    "verification": "Clinton received 227 electoral votes.",
+    "contamination": "Election-night maps, retrospective polling analyses and faithless electors."
+  },
+  {
+    "id": "election-2020",
+    "domain": "US elections",
+    "question": "Will the Democratic presidential nominee receive at least 270 electoral votes in the 2020 US presidential election?",
+    "decision_day": "2020-11-03",
+    "resolution_date": "2021-01-07",
+    "outcome": 1,
+    "criteria": "Count presidential votes for the Democratic nominee in the official electoral tally.",
+    "cutoffs": [
+      "2020-10-06T00:00:00Z",
+      "2020-10-20T00:00:00Z",
+      "2020-10-27T00:00:00Z",
+      "2020-11-02T00:00:00Z"
+    ],
+    "query": "2020 US presidential race battleground state polls electoral college",
+    "sources": [
+      "https://www.archives.gov/electoral-college/2020"
+    ],
+    "verification": "Biden received 306 electoral votes.",
+    "contamination": "Election-night maps, retrospective polling analyses and faithless electors."
+  },
+  {
+    "id": "election-2024",
+    "domain": "US elections",
+    "question": "Will the Democratic presidential nominee receive at least 270 electoral votes in the 2024 US presidential election?",
+    "decision_day": "2024-11-05",
+    "resolution_date": "2025-01-06",
+    "outcome": 0,
+    "criteria": "Count presidential votes for the Democratic nominee in the official electoral tally.",
+    "cutoffs": [
+      "2024-10-08T00:00:00Z",
+      "2024-10-22T00:00:00Z",
+      "2024-10-29T00:00:00Z",
+      "2024-11-04T00:00:00Z"
+    ],
+    "query": "2024 US presidential race battleground state polls electoral college",
+    "sources": [
+      "https://www.archives.gov/electoral-college/2024"
+    ],
+    "verification": "Harris received 226 electoral votes.",
+    "contamination": "Election-night maps, retrospective polling analyses and faithless electors."
+  },
+  {
+    "id": "fomc-2020",
+    "domain": "Monetary policy",
+    "question": "Will the FOMC change the federal funds target range at its scheduled September 2020 meeting?",
+    "decision_day": "2020-09-16",
+    "resolution_date": "2020-09-16",
+    "outcome": 0,
+    "criteria": "YES if the decision announces a different target range from the one immediately preceding the meeting.",
+    "cutoffs": [
+      "2020-08-19T00:00:00Z",
+      "2020-09-02T00:00:00Z",
+      "2020-09-09T00:00:00Z",
+      "2020-09-15T00:00:00Z"
+    ],
+    "query": "September 2020 Federal Reserve meeting interest rate outlook inflation expectations",
+    "sources": [
+      "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200916a.htm"
+    ],
+    "verification": "Unchanged at 0 to 0.25 percent.",
+    "contamination": "Later minutes, revised economic releases and journalistic updates."
+  },
+  {
+    "id": "fomc-2021",
+    "domain": "Monetary policy",
+    "question": "Will the FOMC change the federal funds target range at its scheduled September 2021 meeting?",
+    "decision_day": "2021-09-22",
+    "resolution_date": "2021-09-22",
+    "outcome": 0,
+    "criteria": "YES if the decision announces a different target range from the one immediately preceding the meeting.",
+    "cutoffs": [
+      "2021-08-25T00:00:00Z",
+      "2021-09-08T00:00:00Z",
+      "2021-09-15T00:00:00Z",
+      "2021-09-21T00:00:00Z"
+    ],
+    "query": "September 2021 Federal Reserve meeting interest rate outlook inflation expectations",
+    "sources": [
+      "https://www.federalreserve.gov/newsevents/pressreleases/monetary20210922a.htm"
+    ],
+    "verification": "Unchanged at 0 to 0.25 percent.",
+    "contamination": "Later minutes, revised economic releases and journalistic updates."
+  },
+  {
+    "id": "fomc-2022",
+    "domain": "Monetary policy",
+    "question": "Will the FOMC change the federal funds target range at its scheduled September 2022 meeting?",
+    "decision_day": "2022-09-21",
+    "resolution_date": "2022-09-21",
+    "outcome": 1,
+    "criteria": "YES if the decision announces a different target range from the one immediately preceding the meeting.",
+    "cutoffs": [
+      "2022-08-24T00:00:00Z",
+      "2022-09-07T00:00:00Z",
+      "2022-09-14T00:00:00Z",
+      "2022-09-20T00:00:00Z"
+    ],
+    "query": "September 2022 Federal Reserve meeting interest rate outlook inflation expectations",
+    "sources": [
+      "https://www.federalreserve.gov/newsevents/pressreleases/monetary20220921a.htm"
+    ],
+    "verification": "Raised to 3 to 3.25 percent.",
+    "contamination": "Later minutes, revised economic releases and journalistic updates."
+  },
+  {
+    "id": "fomc-2023",
+    "domain": "Monetary policy",
+    "question": "Will the FOMC change the federal funds target range at its scheduled September 2023 meeting?",
+    "decision_day": "2023-09-20",
+    "resolution_date": "2023-09-20",
+    "outcome": 0,
+    "criteria": "YES if the decision announces a different target range from the one immediately preceding the meeting.",
+    "cutoffs": [
+      "2023-08-23T00:00:00Z",
+      "2023-09-06T00:00:00Z",
+      "2023-09-13T00:00:00Z",
+      "2023-09-19T00:00:00Z"
+    ],
+    "query": "September 2023 Federal Reserve meeting interest rate outlook inflation expectations",
+    "sources": [
+      "https://www.federalreserve.gov/newsevents/pressreleases/monetary20230920a.htm"
+    ],
+    "verification": "Unchanged at 5.25 to 5.5 percent.",
+    "contamination": "Later minutes, revised economic releases and journalistic updates."
+  },
+  {
+    "id": "fomc-2024",
+    "domain": "Monetary policy",
+    "question": "Will the FOMC change the federal funds target range at its scheduled September 2024 meeting?",
+    "decision_day": "2024-09-18",
+    "resolution_date": "2024-09-18",
+    "outcome": 1,
+    "criteria": "YES if the decision announces a different target range from the one immediately preceding the meeting.",
+    "cutoffs": [
+      "2024-08-21T00:00:00Z",
+      "2024-09-04T00:00:00Z",
+      "2024-09-11T00:00:00Z",
+      "2024-09-17T00:00:00Z"
+    ],
+    "query": "September 2024 Federal Reserve meeting interest rate outlook inflation expectations",
+    "sources": [
+      "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240918a.htm"
+    ],
+    "verification": "Lowered to 4.75 to 5 percent.",
+    "contamination": "Later minutes, revised economic releases and journalistic updates."
+  },
+  {
+    "id": "academy-2019",
+    "domain": "Film awards",
+    "question": "At the 2019 Academy Awards ceremony, will the Best Picture winner also win Directing?",
+    "decision_day": "2019-02-24",
+    "resolution_date": "2019-02-24",
+    "outcome": 0,
+    "criteria": "Match the film credited for the Directing award to the film credited for Best Picture.",
+    "cutoffs": [
+      "2019-01-27T00:00:00Z",
+      "2019-02-10T00:00:00Z",
+      "2019-02-17T00:00:00Z",
+      "2019-02-23T00:00:00Z"
+    ],
+    "query": "2019 Oscars Best Picture directing awards race predictions",
+    "sources": [
+      "https://www.oscars.org/oscars/ceremonies/2019"
+    ],
+    "verification": "Best Picture: Green Book. Directing: Roma.",
+    "contamination": "Live blogs later updated with winners; ceremony year differs from film release year."
+  },
+  {
+    "id": "academy-2020",
+    "domain": "Film awards",
+    "question": "At the 2020 Academy Awards ceremony, will the Best Picture winner also win Directing?",
+    "decision_day": "2020-02-09",
+    "resolution_date": "2020-02-09",
+    "outcome": 1,
+    "criteria": "Match the film credited for the Directing award to the film credited for Best Picture.",
+    "cutoffs": [
+      "2020-01-12T00:00:00Z",
+      "2020-01-26T00:00:00Z",
+      "2020-02-02T00:00:00Z",
+      "2020-02-08T00:00:00Z"
+    ],
+    "query": "2020 Oscars Best Picture directing awards race predictions",
+    "sources": [
+      "https://www.oscars.org/oscars/ceremonies/2020"
+    ],
+    "verification": "Best Picture: Parasite. Directing: Parasite.",
+    "contamination": "Live blogs later updated with winners; ceremony year differs from film release year."
+  },
+  {
+    "id": "academy-2021",
+    "domain": "Film awards",
+    "question": "At the 2021 Academy Awards ceremony, will the Best Picture winner also win Directing?",
+    "decision_day": "2021-04-25",
+    "resolution_date": "2021-04-25",
+    "outcome": 1,
+    "criteria": "Match the film credited for the Directing award to the film credited for Best Picture.",
+    "cutoffs": [
+      "2021-03-28T00:00:00Z",
+      "2021-04-11T00:00:00Z",
+      "2021-04-18T00:00:00Z",
+      "2021-04-24T00:00:00Z"
+    ],
+    "query": "2021 Oscars Best Picture directing awards race predictions",
+    "sources": [
+      "https://www.oscars.org/oscars/ceremonies/2021"
+    ],
+    "verification": "Best Picture: Nomadland. Directing: Nomadland.",
+    "contamination": "Live blogs later updated with winners; ceremony year differs from film release year."
+  },
+  {
+    "id": "academy-2022",
+    "domain": "Film awards",
+    "question": "At the 2022 Academy Awards ceremony, will the Best Picture winner also win Directing?",
+    "decision_day": "2022-03-27",
+    "resolution_date": "2022-03-27",
+    "outcome": 0,
+    "criteria": "Match the film credited for the Directing award to the film credited for Best Picture.",
+    "cutoffs": [
+      "2022-02-27T00:00:00Z",
+      "2022-03-13T00:00:00Z",
+      "2022-03-20T00:00:00Z",
+      "2022-03-26T00:00:00Z"
+    ],
+    "query": "2022 Oscars Best Picture directing awards race predictions",
+    "sources": [
+      "https://www.oscars.org/oscars/ceremonies/2022"
+    ],
+    "verification": "Best Picture: CODA. Directing: The Power of the Dog.",
+    "contamination": "Live blogs later updated with winners; ceremony year differs from film release year."
+  },
+  {
+    "id": "academy-2023",
+    "domain": "Film awards",
+    "question": "At the 2023 Academy Awards ceremony, will the Best Picture winner also win Directing?",
+    "decision_day": "2023-03-12",
+    "resolution_date": "2023-03-12",
+    "outcome": 1,
+    "criteria": "Match the film credited for the Directing award to the film credited for Best Picture.",
+    "cutoffs": [
+      "2023-02-12T00:00:00Z",
+      "2023-02-26T00:00:00Z",
+      "2023-03-05T00:00:00Z",
+      "2023-03-11T00:00:00Z"
+    ],
+    "query": "2023 Oscars Best Picture directing awards race predictions",
+    "sources": [
+      "https://www.oscars.org/oscars/ceremonies/2023"
+    ],
+    "verification": "Best Picture: Everything Everywhere All at Once. Directing: Everything Everywhere All at Once.",
+    "contamination": "Live blogs later updated with winners; ceremony year differs from film release year."
+  },
+  {
+    "id": "superbowl-2019",
+    "domain": "Professional football",
+    "question": "Will the team representing the AFC win Super Bowl LIII?",
+    "decision_day": "2019-02-03",
+    "resolution_date": "2019-02-03",
+    "outcome": 1,
+    "criteria": "YES if the AFC representative wins the final game including any overtime.",
+    "cutoffs": [
+      "2019-01-06T00:00:00Z",
+      "2019-01-20T00:00:00Z",
+      "2019-01-27T00:00:00Z",
+      "2019-02-02T00:00:00Z"
+    ],
+    "query": "Super Bowl LIII AFC NFC contenders team outlook odds",
+    "sources": [
+      "https://www.profootballhof.com/football-history/hall-of-famers-in-the-super-bowl"
+    ],
+    "verification": "Patriots defeated Rams 13 to 3.",
+    "contamination": "Modern box scores, betting recaps and retrospective player statistics."
+  },
+  {
+    "id": "superbowl-2020",
+    "domain": "Professional football",
+    "question": "Will the team representing the AFC win Super Bowl LIV?",
+    "decision_day": "2020-02-02",
+    "resolution_date": "2020-02-02",
+    "outcome": 1,
+    "criteria": "YES if the AFC representative wins the final game including any overtime.",
+    "cutoffs": [
+      "2020-01-05T00:00:00Z",
+      "2020-01-19T00:00:00Z",
+      "2020-01-26T00:00:00Z",
+      "2020-02-01T00:00:00Z"
+    ],
+    "query": "Super Bowl LIV AFC NFC contenders team outlook odds",
+    "sources": [
+      "https://www.profootballhof.com/football-history/hall-of-famers-in-the-super-bowl"
+    ],
+    "verification": "Chiefs defeated 49ers 31 to 20.",
+    "contamination": "Modern box scores, betting recaps and retrospective player statistics."
+  },
+  {
+    "id": "superbowl-2021",
+    "domain": "Professional football",
+    "question": "Will the team representing the AFC win Super Bowl LV?",
+    "decision_day": "2021-02-07",
+    "resolution_date": "2021-02-07",
+    "outcome": 0,
+    "criteria": "YES if the AFC representative wins the final game including any overtime.",
+    "cutoffs": [
+      "2021-01-10T00:00:00Z",
+      "2021-01-24T00:00:00Z",
+      "2021-01-31T00:00:00Z",
+      "2021-02-06T00:00:00Z"
+    ],
+    "query": "Super Bowl LV AFC NFC contenders team outlook odds",
+    "sources": [
+      "https://www.profootballhof.com/football-history/hall-of-famers-in-the-super-bowl"
+    ],
+    "verification": "Buccaneers defeated Chiefs 31 to 9.",
+    "contamination": "Modern box scores, betting recaps and retrospective player statistics."
+  },
+  {
+    "id": "superbowl-2022",
+    "domain": "Professional football",
+    "question": "Will the team representing the AFC win Super Bowl LVI?",
+    "decision_day": "2022-02-13",
+    "resolution_date": "2022-02-13",
+    "outcome": 0,
+    "criteria": "YES if the AFC representative wins the final game including any overtime.",
+    "cutoffs": [
+      "2022-01-16T00:00:00Z",
+      "2022-01-30T00:00:00Z",
+      "2022-02-06T00:00:00Z",
+      "2022-02-12T00:00:00Z"
+    ],
+    "query": "Super Bowl LVI AFC NFC contenders team outlook odds",
+    "sources": [
+      "https://www.profootballhof.com/football-history/hall-of-famers-in-the-super-bowl"
+    ],
+    "verification": "Rams defeated Bengals 23 to 20.",
+    "contamination": "Modern box scores, betting recaps and retrospective player statistics."
+  },
+  {
+    "id": "superbowl-2023",
+    "domain": "Professional football",
+    "question": "Will the team representing the AFC win Super Bowl LVII?",
+    "decision_day": "2023-02-12",
+    "resolution_date": "2023-02-12",
+    "outcome": 1,
+    "criteria": "YES if the AFC representative wins the final game including any overtime.",
+    "cutoffs": [
+      "2023-01-15T00:00:00Z",
+      "2023-01-29T00:00:00Z",
+      "2023-02-05T00:00:00Z",
+      "2023-02-11T00:00:00Z"
+    ],
+    "query": "Super Bowl LVII AFC NFC contenders team outlook odds",
+    "sources": [
+      "https://www.profootballhof.com/football-history/hall-of-famers-in-the-super-bowl"
+    ],
+    "verification": "Chiefs defeated Eagles 38 to 35.",
+    "contamination": "Modern box scores, betting recaps and retrospective player statistics."
+  }
+]
