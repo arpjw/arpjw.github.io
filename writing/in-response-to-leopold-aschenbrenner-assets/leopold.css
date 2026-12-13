@@ -117,9 +117,6 @@
 .writing-post__notes .rl-letter-locs { display: block; margin-top: 0.2rem; }
 .writing-post__notes .rl-letter-loc { white-space: nowrap; }
 
-/* Title: a modest step up from the shared article size. */
-.writing-article-page .writing-post h1 { font: 500 clamp(1.5rem, 1.15rem + 1.1vw, 1.875rem)/1.2 var(--sans); letter-spacing: -0.02em; text-wrap: balance; }
-
 /* Editorial figures (design pass). Varied frames; no animation, so reduced motion needs nothing extra. */
 .rl-ed { --rl-soft: color-mix(in srgb, var(--article-accent) 9%, #fbfbf8); }
 .rl-ed--open { padding-left: 1rem; border-left: 2px solid var(--article-accent); }

@@ -59,8 +59,9 @@
         note.style.removeProperty('left');
         note.style.removeProperty('top');
       } else {
-        var markBox = citation.getBoundingClientRect();
+        // Take the note out of the line before measuring its marker on resize.
         note.classList.add('is-rail');
+        var markBox = citation.getBoundingClientRect();
         note.style.left = 'calc(' + (railEdge - markBox.left) + 'px + var(--writing-rail-gap))';
         note.style.top = Math.max(0, previousBottom + 10 - markBox.top) + 'px';
         previousBottom = note.getBoundingClientRect().bottom;
@@ -106,7 +107,7 @@
     scheduled = false;
     var current = 0;
     sections.forEach(function (section, index) {
-      if (section && section.getBoundingClientRect().top <= 100) current = index;
+      if (section && section.getClientRects().length && section.getBoundingClientRect().top <= 100) current = index;
     });
     links.forEach(function (link, index) {
       if (index === current) link.setAttribute('aria-current', 'location');

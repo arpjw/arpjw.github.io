@@ -31,7 +31,9 @@ Research and Writings share the `.home-list` styles in `home.css`.
 The homepage's Writings heading is a plain title. Posts are plain HTML files in
 `writing/`, so they can be edited locally or in GitHub without a separate service.
 The Writing index links to its RSS feed. It and the article pages share
-`writing/reading-layout.css`, which loads Inter and sets the reading width.
+`writing/reading-layout.css`, which loads Inter for navigation and labels.
+`writing/article.css` sets the 36rem reading column and loads Crimson Pro for
+titles, summaries and prose. Figures, controls and notes keep their own type.
 
 To publish a post:
 
@@ -49,7 +51,7 @@ To publish a post:
    endnote can link back. `writing.js` numbers each `<h2>` (01, 02) and `<h3>`
    (1.1, 1.2) in the body and in both tables of contents; add `data-unnumbered`
    to a heading to skip it. Keep `<strong>` for a few key phrases; the shared
-   CSS renders it at medium weight in the darker text color.
+   CSS renders it in semibold within the prose.
    Draw charts as inline SVG with the shared `.wa-art` classes in
    `writing/article.css`: one `.wa-wide` (600 wide) and one `.wa-narrow`
    (340 wide) variant, direct labels instead of legends, an `aria-label` that
