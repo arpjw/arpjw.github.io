@@ -29,7 +29,10 @@ html:has(.home-page) { background: #f4f4f1; }
   display: block;
   width: 100%;
   height: auto;
-  background: #d9400f;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  object-position: center bottom;
+  background: #344a77;
 }
 
 .home-photo figcaption {
