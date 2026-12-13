@@ -35,7 +35,7 @@
           </aside>
           <div class="writing-post__body">
             <header class="writing-post__header">
-              <div class="writing-post__meta"><span class="writing-post__volume">Volume I</span><span aria-hidden="true"> · </span>Arya Somu · Essay</div>
+              <div class="writing-post__meta"><span class="writing-post__volume">Volume I</span></div>
               <h1>Your post title</h1>
               <p class="writing-post__dek">A one-line summary of the article.</p>
             </header>
