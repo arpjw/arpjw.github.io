@@ -1,0 +1,78 @@
+@font-face {
+  font-family: "Crimson Pro";
+  src: url("/writing/fonts/crimson-pro-latin.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Inter;
+  src: url("/writing/fonts/inter-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --background: #f4f4f1;
+  --foreground: #232421;
+  --serif: "Crimson Pro", Georgia, serif;
+  --sans: Inter, system-ui, sans-serif;
+  scrollbar-gutter: auto;
+}
+
+body {
+  width: min(100% - 3.25rem, 40rem);
+  margin: auto;
+  padding: 2rem 0 3rem;
+  color: var(--foreground);
+}
+.site-home-link { color: #60605b; font: 400 0.9375rem/1.5 var(--sans); }
+main { text-align: center; }
+h1 { margin: 0; font: 420 2.125rem/1.08 var(--serif); letter-spacing: -0.028em; }
+svg { display: block; width: 100%; height: auto; }
+.caption span { display: none; }
+
+/* Ridgeline is also the static page when JavaScript is off. */
+.ridgeline { margin-top: 2rem; text-align: left; }
+.painting { overflow: hidden; }
+.painting svg { background: #354d80 url("/images/nan-shan.jpg") center / 100% 100%; }
+.painting text { font: 300 320px var(--serif); letter-spacing: -0.055em; fill: #f6f0df; }
+.ridgeline .caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+.ridgeline .caption span { display: block; font: 0.75rem/1.5 var(--mono); color: #65655e; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .painting text { animation: rise 1100ms cubic-bezier(.2, .72, .23, 1) both; }
+  @keyframes rise { from { transform: translateY(212px); } to { transform: translateY(0); } }
+}
+
+.compass { margin-top: clamp(1rem, 4svh, 3rem); }
+.dial { width: min(100%, 26rem); margin: auto; overflow: visible; }
+.dial text { font: 500 12px var(--sans); fill: #4e5862; text-anchor: middle; }
+.dial .north { fill: #a23a1e; }
+.error { color: #535f72; font: 0.75rem/1.5 var(--mono); letter-spacing: 0.1em; margin: 1.75rem auto 0.45rem; }
+
+.triptych { margin: clamp(2rem, 7vh, 5rem) auto 0; max-width: 30rem; }
+.triptych text { font: 360 105px var(--serif); fill: #fff0d9; }
+.triptych h1 { margin-top: 2.25rem; }
+
+@media (max-width: 600px) {
+  body { padding-top: 1rem; }
+  h1 { font-size: 1.85rem; }
+  .ridgeline { margin-top: clamp(1.5rem, 49svh - 70vw, 12svh); }
+  .painting { margin-inline: -1.625rem; }
+  .painting svg {
+    width: clamp(100%, 30rem + 10vw, 132%);
+    margin-left: clamp(-16%, 45vw - 15rem, 0%);
+  }
+  .ridgeline .caption span { font-size: 0.68rem; }
+  .ridgeline h1 { font-size: 1.65rem; }
+  .compass { margin-top: 10svh; }
+  .triptych { margin-top: 15svh; }
+}
