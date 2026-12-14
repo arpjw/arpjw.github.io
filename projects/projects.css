@@ -10,98 +10,122 @@ html:has(.projects-page) { background: #f4f4f1; }
 .projects-page {
   --background: #f4f4f1;
   --foreground: #262625;
-  --body: #494944;
-  --muted: #64645e;
-  --border: #dbdbd3;
+  --body: #41413e;
+  --muted: #60605b;
+  --border: #d6d6cf;
   --serif: "Crimson Pro", Georgia, serif;
+  --ink: #385980;
+  --rust: #954e34;
 }
 
 .projects-site { width: min(100% - 2.5rem, 42rem); }
-.projects-main { margin-top: 1.45rem; padding-bottom: 4rem; }
-.projects-main h1 { margin: 0; color: var(--foreground); font: 500 1.5rem/1.2 var(--serif); }
-.projects-intro { margin: 0.35rem 0 0; color: var(--muted); font-size: 1.0625rem; }
+.projects-main { font-size: 1.125rem; line-height: 1.4; }
+.projects-main :is(h1, h2, h3, p, ul) { margin: 0; padding: 0; }
+.projects-main :is(h1, h2, h3) { color: var(--foreground); font-weight: 500; line-height: 1.15; }
+.projects-main :is(h2, h3, article) { scroll-margin-top: 1.5rem; }
+.projects-main h1 { font-size: 1.85rem; }
+.projects-main .projects-intro { margin-top: 0.45rem; max-width: 34rem; }
+.projects-main section { margin-top: 2.65rem; }
+.projects-main h2 {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.3rem;
+}
+.projects-main h2::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+.projects-main ul { list-style: none; }
 
-/* Category jump links: a quiet inline list, not a second table. */
-.project-index ul {
+.projects-main a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: #9caabc;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+.projects-main a:is(:hover, :focus-visible) { color: var(--foreground); text-decoration-color: currentColor; }
+.projects-main a:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
+.project-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem 1.1rem;
-  margin: 1.1rem 0 0;
-  padding: 0;
-  list-style: none;
+  align-items: baseline;
+  gap: 0 1rem;
+  margin-top: 0.45rem;
   font: 0.8125rem/1.4 var(--sans);
 }
-.project-index a { display: inline-block; padding-block: 0.25rem; color: var(--muted); }
-.projects-main .project-index a { text-decoration: none; }
-.projects-main .project-index a:is(:hover, :focus-visible) { color: var(--foreground); text-decoration: underline; text-underline-offset: 0.2em; }
+.project-links a { padding-block: 0.3rem; }
+.projects-main nav { margin-top: 0.8rem; }
+.projects-main nav a { color: var(--muted); text-decoration: underline dashed #a1a19a; }
 
-.projects-main a:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
-
-/* Sections separate with space and a full-width rule; headings outrank project names. */
-.project-groups { display: grid; gap: 2.75rem; margin-top: 2.5rem; }
-.project-group h2 {
-  display: flex;
-  align-items: baseline;
-  gap: 0.6rem;
-  margin: 0 0 1.1rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--border);
-  color: var(--foreground);
-  font: 500 1.375rem/1.2 var(--serif);
-  scroll-margin-top: 1.25rem;
+.projects-main article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 10rem;
+  column-gap: 2rem;
+  margin-top: 1.65rem;
 }
-.project-count { color: var(--muted); font: 0.75rem/1 var(--sans); font-variant-numeric: tabular-nums; }
+.projects-main article + article { margin-top: 2.35rem; }
+.projects-main article h3 { margin-bottom: 0.45rem; font-size: 1.4rem; }
+.projects-main article .project-links { grid-column: 1 / -1; }
+.projects-main article svg {
+  grid-area: 1 / 2 / 3 / 3;
+  align-self: center;
+  width: 100%;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.35;
+  stroke-linejoin: round;
+}
+.projects-main svg text { font: 10.5px var(--mono); text-anchor: middle; stroke: none; fill: var(--ink); }
+/* Keep the reused rows inside SVG <use> instances styled as well. */
+.wire { stroke: #8997a8; stroke-width: 1; }
+.block { fill: #dbe3ec; }
+.projects-main svg .solid { fill: var(--ink); stroke: none; }
+.projects-main svg .inverse { fill: white; }
+.projects-main svg .ask { fill: #eeded4; stroke: var(--rust); }
+.projects-main svg .accent { fill: var(--rust); }
 
-/* Projects: name over description, in two columns, with space instead of rules. */
-.project-items {
+.projects-main .experiments {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.15rem 2rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  gap: 1.3rem 2.25rem;
+  margin-top: 1.5rem;
+  font-size: 1.0625rem;
 }
-.project-items li { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; overflow-wrap: anywhere; }
-.projects-main .project-name {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.15rem 0.45rem;
+.experiments a:first-child, .archive li > a {
+  display: block;
   width: fit-content;
   color: var(--foreground);
-  font-size: 1.125rem;
-  line-height: 1.3;
-  text-decoration: none;
+  font-weight: 500;
+  text-decoration-color: #bcbcb4;
 }
-.project-name-text::after { content: "\2197" / ""; margin-inline-start: 0.2rem; color: var(--muted); font: 0.75em var(--sans); }
-.project-name:is(:hover, :focus-visible) .project-name-text {
-  text-decoration: underline;
-  text-decoration-color: currentColor;
-  text-underline-offset: 0.15em;
-}
-.project-kind {
-  padding: 0.1rem 0.35rem;
-  border: 1px solid var(--border);
-  border-radius: 3px;
+.experiments a:first-child { margin-bottom: 0.3rem; font-size: 1.125rem; }
+.experiments a:first-child::after, .archive li > a::after {
+  content: " ↗" / "";
   color: var(--muted);
-  font: 500 0.625rem/1.2 var(--sans);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  white-space: nowrap;
+  font: 0.75em var(--sans);
 }
-.project-description { color: var(--muted); font-size: 1rem; line-height: 1.35; }
-.projects-main .project-demo {
-  margin-inline-start: 0.2rem;
-  color: var(--body);
-  font: 0.75rem var(--sans);
-  white-space: nowrap;
-  text-decoration: underline;
-  text-decoration-color: #8f8f83;
-  text-underline-offset: 0.2em;
+.projects-main section > h3 { font-size: 1.175rem; margin: 1.8rem 0 0.75rem; }
+.archive { font-size: 1.025rem; }
+.archive li {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  gap: 1.25rem;
+  align-items: baseline;
 }
-.projects-main .project-demo:hover { color: var(--foreground); text-decoration-color: currentColor; }
+.archive li + li { margin-top: 0.65rem; }
+.archive span a, .experiments a + a { margin-inline-start: 0.2rem; white-space: nowrap; font: 0.8rem var(--sans); }
 
-@media (max-width: 36rem) {
-  .project-items { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-  .project-groups { gap: 2.25rem; }
+@media (max-width: 38rem) {
+  .projects-main article { grid-template-columns: 1fr min(44%, 10rem); gap: 0 1rem; }
+  .projects-main article :is(h3, p) { grid-column: 1 / -1; }
+  .projects-main article svg { grid-area: 3 / 2; margin-top: 1rem; }
+  .projects-main article .project-links { grid-area: 3 / 1; align-self: center; margin-top: 0.8rem; }
+  .projects-main .experiments { grid-template-columns: 1fr; gap: 1rem; }
+  .archive li { grid-template-columns: 1fr; gap: 0.15rem; }
+  .archive li + li { margin-top: 1rem; }
+}
+
+@media (max-width: 22rem) {
+  .projects-main article { grid-template-columns: 1fr; }
+  .projects-main article svg { grid-area: auto; width: 10rem; justify-self: center; }
+  .projects-main article .project-links { grid-area: auto; }
 }
