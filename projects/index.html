@@ -36,6 +36,27 @@
       <section aria-labelledby="selected">
         <h2 id="selected">Selected projects</h2>
 
+        <article id="semantic-collapse">
+          <h3>Semantic Collapse of the Public Web</h3>
+          <svg viewBox="0 0 168 116" role="img" aria-label="Quarterly semantic diversity from 2021 to 2026: academic papers remain flat after November 2022 while public web diversity drops sharply.">
+            <path class="wire" d="M12 14v76h146"/>
+            <path class="wire" d="M68 14v76" stroke-dasharray="3 3"/>
+            <path d="M14 44 L28 41 L42 45 L55 39 L68 41 L82 43 L96 40 L110 38 L124 41 L139 39 L154 35"/>
+            <path style="stroke:var(--rust)" d="M14 43 L28 40 L42 42 L55 41 L68 45 L82 51 L96 57 L110 64 L124 72 L139 76 L154 81"/>
+            <text x="20" y="106">2021</text>
+            <text x="68" y="106">Nov ’22</text>
+            <text x="148" y="106">2026</text>
+            <text x="138" y="28">academic</text>
+            <text class="accent" x="144" y="71">web</text>
+          </svg>
+          <p>Did the public web actually lose conceptual diversity after ChatGPT, or only converge on LLM phrasing? Across 189,572 full-text pages collected via Exa date-bounded search (300 topics, 2018–2026), public web diversity sat flat before November 2022 and broke sharply downward after (p = 0.0006), while academic papers stayed flat despite a 2.5× jump in LLM phrasing. BM25 keyword controls, cross-site clone density (1.87×), and style-stripped claim decomposition confirm 41% of the collapse is conceptual.</p>
+          <div class="project-links">
+            <a href="../semantic-collapse/">Interactive explorer</a>
+            <a href="https://github.com/arpjw/web-semantic-collapse" aria-label="Source for Semantic Collapse of the Public Web">Source</a>
+            <a href="https://github.com/arpjw/web-semantic-collapse/blob/main/README.md">Findings &amp; figures</a>
+          </div>
+        </article>
+
         <article id="qwen">
           <h3>Qwen-GPU &amp; QwenCPU</h3>
           <svg viewBox="0 0 168 116" role="img" aria-label="Qwen-GPU schedules two warps of eight lanes in each workgroup.">
