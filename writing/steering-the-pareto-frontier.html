@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f4f4f1">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="../favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="stylesheet" href="../styles.css?v=compact-links">
   <link rel="stylesheet" href="article.css">
+  <link rel="stylesheet" href="article-technical.css">
   <link rel="canonical" href="https://aryasomu.com/writing/steering-the-pareto-frontier">
   <link rel="alternate" type="application/rss+xml" title="Arya Somu Writing" href="https://aryasomu.com/writing/feed.xml">
   <title>Steering the Pareto Frontier on a Real Language Model · Arya Somu</title>
@@ -104,7 +105,7 @@
     }
   </style>
 </head>
-<body class="writing-page writing-article-page">
+<body class="writing-page writing-article-page writing-technical">
   <div class="site writing-site">
     <main class="writing-article-main" id="top">
       <article class="writing-post">
@@ -127,9 +128,16 @@
 
           <div class="writing-post__body">
             <header class="writing-post__header">
-              <div class="writing-post__meta"><span class="writing-post__volume">Volume VII</span></div>
+              <div class="writing-post__meta"><span class="writing-post__volume">TB02</span></div>
               <h1>Steering the Pareto Frontier on a Real Language Model</h1>
               <p class="writing-post__dek">Adaptive-λ reward steering works on a five-parameter toy policy, collapses under standard GRPO, and recovers when you remove 1/L length normalization.</p>
+
+              <dl class="tech-spec" aria-label="Experiment summary">
+                <div class="tech-spec__item"><dt>Model</dt><dd>Qwen2.5-0.5B</dd></div>
+                <div class="tech-spec__item"><dt>Runs</dt><dd>11 LoRA · 1× T4</dd></div>
+                <div class="tech-spec__item"><dt>Eval</dt><dd>GSM8K (N=60)</dd></div>
+                <div class="tech-spec__item"><dt>Dr. GRPO</dt><dd>46.7% @ 210 tok</dd></div>
+              </dl>
 
               <figure class="writing-figure pg-hero" aria-describedby="fig-hero-desc">
                 <div class="pg-art" role="img" aria-label="Side-by-side Pareto frontiers on held-out GSM8K (N=60, step 35) for Qwen2.5-0.5B-Instruct. Left panel, Standard GRPO: all three adaptive alpha values collapse to 22 to 118 tokens and 5 to 35 percent solve rate. Right panel, Dr. GRPO with the exact same dual update: alpha 0.0 reaches 103.1 mean tokens at 28.9 percent solve, alpha 0.5 reaches 157.6 tokens at 36.7 percent, and alpha 1.0 reaches 210.2 tokens at 46.7 percent, strictly monotonic at every effort level.">
@@ -554,8 +562,7 @@ high:   45.0% solve @ 286.3 tok  →  λ₀ = 0.0648</div>
     </main>
   </div>
 
-  <script src="writing.js"></script>
-  <script src="citations.js"></script>
+  <script src="article-technical.js"></script>
   <script>
   (function () {
     const EFFORTS = ["low", "medium", "high"];
