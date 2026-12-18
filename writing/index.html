@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f4f4f1">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="../favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="stylesheet" href="../styles.css?v=compact-links">
-  <link rel="stylesheet" href="reading-layout.css">
+  <link rel="stylesheet" href="writing-index.css">
   <link rel="canonical" href="https://aryasomu.com/writing/">
   <link rel="alternate" type="application/rss+xml" title="Arya Somu Writing" href="https://aryasomu.com/writing/feed.xml">
   <title>Writing · Arya Somu</title>
-  <meta name="description" content="Writing by Arya Somu.">
+  <meta name="description" content="Essays and technical blogs by Arya Somu.">
   <meta property="og:title" content="Writing · Arya Somu">
-  <meta property="og:description" content="Writing by Arya Somu.">
+  <meta property="og:description" content="Essays and technical blogs by Arya Somu.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://aryasomu.com/writing/">
   <meta property="og:site_name" content="Arya Somu">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Writing · Arya Somu">
-  <meta name="twitter:description" content="Writing by Arya Somu.">
+  <meta name="twitter:description" content="Essays and technical blogs by Arya Somu.">
 </head>
 <body class="writing-page writing-index-page">
   <div class="site writing-site">
@@ -31,19 +31,55 @@
           <h1>Writing</h1>
           <a href="feed.xml">RSS</a>
         </div>
-        <ul class="writing-list" role="list">
-          <li><a href="steering-the-pareto-frontier">Steering the Pareto Frontier on a Real Language Model</a><span>TB02</span></li>
-          <li><a href="in-response-to-leopold-aschenbrenner">In Response to Leopold Aschenbrenner</a><span>Volume V</span></li>
-          <li><a href="the-grid-is-the-limit">The Grid Is the Limit</a><span>Volume IV</span></li>
-          <li><a href="the-handshake-moat">The Handshake Moat</a><span>Volume III</span></li>
-          <li><a href="the-truth-behind-ai-doomerism">The Truth Behind AI Doomerism</a><span>Volume II</span></li>
-          <li><a href="a-tiny-gpu-inside-qwen">A tiny GPU inside Qwen</a><span>TB01</span></li>
-          <li><a href="https://theepistemiccentury.com/writing/the-epistemic-century/">The Epistemic Century</a><span>Volume I</span></li>
-        </ul>
+
+        <section class="writing-index-section" aria-labelledby="essays-heading">
+          <h2 class="writing-index-section__label" id="essays-heading">Essays</h2>
+          <ul class="writing-list" role="list">
+            <li>
+              <a href="in-response-to-leopold-aschenbrenner">In Response to Leopold Aschenbrenner</a>
+              <span class="writing-list__label">Volume V</span>
+              <p class="writing-list__dek">On capability, scientific autonomy, economic value, and the assumptions connecting them.</p>
+            </li>
+            <li>
+              <a href="the-grid-is-the-limit">The Grid Is the Limit</a>
+              <span class="writing-list__label">Volume IV</span>
+              <p class="writing-list__dek">America’s electricity problem, the AI race, and the physical limits of technological progress.</p>
+            </li>
+            <li>
+              <a href="the-handshake-moat">The Handshake Moat</a>
+              <span class="writing-list__label">Volume III</span>
+              <p class="writing-list__dek">The economics of trust in NVIDIA’s supply chain.</p>
+            </li>
+            <li>
+              <a href="the-truth-behind-ai-doomerism">The Truth Behind AI Doomerism</a>
+              <span class="writing-list__label">Volume II</span>
+              <p class="writing-list__dek">What AI is already costing us, what it could cost us next, and who gets to decide whether it’s worth it.</p>
+            </li>
+            <li>
+              <a href="https://theepistemiccentury.com/writing/the-epistemic-century/">The Epistemic Century</a>
+              <span class="writing-list__label">Volume I</span>
+              <p class="writing-list__dek">How AI changes the way institutions produce and test knowledge.</p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="writing-index-section" aria-labelledby="technical-blogs-heading">
+          <h2 class="writing-index-section__label" id="technical-blogs-heading">Technical Blogs</h2>
+          <ul class="writing-list" role="list">
+            <li>
+              <a href="steering-the-pareto-frontier">Steering the Pareto Frontier on a Real Language Model</a>
+              <span class="writing-list__label writing-list__label--tb">TB02</span>
+              <p class="writing-list__dek">Adaptive-λ reward steering works on a toy policy, collapses under standard GRPO, and recovers without 1/L length normalization.</p>
+            </li>
+            <li>
+              <a href="a-tiny-gpu-inside-qwen">A Tiny GPU Inside Qwen</a>
+              <span class="writing-list__label writing-list__label--tb">TB01</span>
+              <p class="writing-list__dek">What if a language model’s next token were the clock of a programmable machine?</p>
+            </li>
+          </ul>
+        </section>
       </main>
     </div>
-
   </div>
-
 </body>
 </html>
