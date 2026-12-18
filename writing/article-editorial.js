@@ -442,6 +442,7 @@
   }
 
   var tocScheduled = false;
+  var lastActiveIndex = -1;
   function updateActiveSection() {
     tocScheduled = false;
     if (!tocLinks.length) return;
@@ -473,6 +474,19 @@
         indicator.style.height = h.toFixed(1) + 'px';
         indicator.classList.add('is-ready');
       }
+      // Keep the active TOC item inside the scrollable rail viewport on long essays
+      if (current !== lastActiveIndex && toc && toc.scrollHeight > toc.clientHeight + 2) {
+        var tocRect = toc.getBoundingClientRect();
+        var pad = 52;
+        var itemTop = linkRect.top - tocRect.top + toc.scrollTop;
+        var itemBottom = itemTop + linkRect.height;
+        if (itemTop < toc.scrollTop + pad) {
+          toc.scrollTo({ top: Math.max(0, itemTop - pad), behavior: reduceMotion ? 'auto' : 'smooth' });
+        } else if (itemBottom > toc.scrollTop + toc.clientHeight - pad) {
+          toc.scrollTo({ top: itemBottom - toc.clientHeight + pad, behavior: reduceMotion ? 'auto' : 'smooth' });
+        }
+      }
+      lastActiveIndex = current;
     }
     updateTocMask();
   }

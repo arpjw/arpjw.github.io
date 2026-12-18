@@ -752,6 +752,12 @@ html:has(.writing-editorial) {
 }
 
 /* Responsive adjustments */
+@media screen and (max-width: 71.999rem) {
+  .writing-editorial .writing-post__body :is(h2, h3, [id]) {
+    scroll-margin-top: 4rem;
+  }
+}
+
 @media screen and (min-width: 64rem) and (max-width: 71.999rem) {
   /* Give right sidenotes breathing room when left TOC is collapsed to FAB */
   .writing-editorial .writing-post__content {
