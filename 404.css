@@ -1,6 +1,6 @@
 @font-face {
-  font-family: "Crimson Pro";
-  src: url("/writing/fonts/crimson-pro-latin.woff2") format("woff2");
+  font-family: "Source Serif 4";
+  src: url("/writing/fonts/source-serif-4-latin.woff2") format("woff2");
   font-weight: 200 900;
   font-display: swap;
 }
@@ -15,7 +15,7 @@
 :root {
   --background: #f4f4f1;
   --foreground: #232421;
-  --serif: "Crimson Pro", Georgia, serif;
+  --serif: "Source Serif 4", Georgia, serif;
   --sans: Inter, system-ui, sans-serif;
   scrollbar-gutter: auto;
 }
