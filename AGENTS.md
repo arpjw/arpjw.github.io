@@ -16,10 +16,9 @@ pages, use a single `← Home` link to `/` above the content. Omit site-wide
 navigation bars, footers, and social profile links. Keep useful in-page tables of
 contents and links to sources. Link to the RSS feed from the Writing index.
 
-Display Roman-numeral volume labels instead of publication dates on the Writing
-index and in every article header. Volumes number the published essays
-consecutively in publication order, starting at Volume I. Give a new article
-the next number after the highest volume in the latest index. If an article is
-removed, renumber the remaining ones so the sequence has no gaps. Use the same
-label on both surfaces. Keep actual publication timestamps in RSS and factual dates
-in research text and citations.
+Display Roman-numeral volume labels (`Volume I`, `Volume II`, ...) for essays
+and `TB01`, `TB02`, ... labels for technical blogs instead of publication dates
+on the homepage, Writing index, and every article header. Each series numbers
+its published entries consecutively in publication order with no gaps. Use the
+same label across all surfaces. Keep actual publication timestamps in RSS and
+factual dates in research text and citations.
