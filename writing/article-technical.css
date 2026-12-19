@@ -191,7 +191,8 @@ html:has(.writing-technical) {
 
 /* Hero figure: exhibition plate aligned crisply with the column and spec bar */
 .writing-technical .writing-post__header .pg-hero,
-.writing-technical .writing-post__header .qg-hero {
+.writing-technical .writing-post__header .qg-hero,
+.writing-technical .writing-post__header .tk-hero {
   width: 100%;
   margin: 2.5rem 0 0;
   text-align: left;
@@ -337,7 +338,8 @@ html:has(.writing-technical) {
    ========================================================================== */
 
 /* Publication-grade equations: whisper-soft band, right-aligned number, no heavy box */
-.writing-technical .pg-eq {
+.writing-technical .pg-eq,
+.writing-technical .tk-eq {
   position: relative;
   margin: 1.85rem 0;
   padding: 1.05rem 3.25rem 1.05rem 1.35rem;
@@ -353,7 +355,8 @@ html:has(.writing-technical) {
   font-variant-numeric: tabular-nums;
 }
 
-.writing-technical .pg-eq[data-eq]::after {
+.writing-technical .pg-eq[data-eq]::after,
+.writing-technical .tk-eq[data-eq]::after {
   content: attr(data-eq);
   position: absolute;
   top: 1.05rem;
@@ -369,6 +372,7 @@ html:has(.writing-technical) {
 
 .writing-technical .pg-art,
 .writing-technical .qg-art,
+.writing-technical .tk-art,
 .writing-technical .pg-exp {
   padding: 1.35rem 1.25rem;
   border: 1px solid var(--border);
@@ -414,7 +418,8 @@ html:has(.writing-technical) {
 }
 
 .writing-technical .pg-table table,
-.writing-technical .qg-table table {
+.writing-technical .qg-table table,
+.writing-technical .tk-table table {
   width: 100%;
   border-collapse: collapse;
   border-top: 1.5px solid var(--foreground);
@@ -424,7 +429,8 @@ html:has(.writing-technical) {
 }
 
 .writing-technical .pg-table thead th,
-.writing-technical .qg-table thead th {
+.writing-technical .qg-table thead th,
+.writing-technical .tk-table thead th {
   padding: 0.65rem 0.6rem;
   border-bottom: 1px solid #d4d4ce;
   background: transparent;
@@ -434,14 +440,17 @@ html:has(.writing-technical) {
 }
 
 .writing-technical .pg-table thead th:first-child,
-.writing-technical .qg-table thead th:first-child {
+.writing-technical .qg-table thead th:first-child,
+.writing-technical .tk-table thead th:first-child {
   padding-left: 0.25rem;
 }
 
 .writing-technical .pg-table tbody th,
 .writing-technical .pg-table tbody td,
 .writing-technical .qg-table tbody th,
-.writing-technical .qg-table tbody td {
+.writing-technical .qg-table tbody td,
+.writing-technical .tk-table tbody th,
+.writing-technical .tk-table tbody td {
   padding: 0.6rem 0.6rem;
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -449,27 +458,33 @@ html:has(.writing-technical) {
 .writing-technical .pg-table tbody tr:last-child th,
 .writing-technical .pg-table tbody tr:last-child td,
 .writing-technical .qg-table tbody tr:last-child th,
-.writing-technical .qg-table tbody tr:last-child td {
+.writing-technical .qg-table tbody tr:last-child td,
+.writing-technical .tk-table tbody tr:last-child th,
+.writing-technical .tk-table tbody tr:last-child td {
   border-bottom: 0;
 }
 
 .writing-technical .pg-table tbody th:first-child,
-.writing-technical .qg-table tbody th:first-child {
+.writing-technical .qg-table tbody th:first-child,
+.writing-technical .tk-table tbody th:first-child {
   padding-left: 0.25rem;
   font-weight: 500;
   color: var(--foreground);
 }
 
 .writing-technical .pg-table tbody tr:hover,
-.writing-technical .qg-table tbody tr:hover {
+.writing-technical .qg-table tbody tr:hover,
+.writing-technical .tk-table tbody tr:hover {
   background: #fafaf7;
 }
 
-.writing-technical .pg-table tbody tr.pg-hl {
+.writing-technical .pg-table tbody tr.pg-hl,
+.writing-technical .tk-table tbody tr.tk-hl {
   background: color-mix(in srgb, var(--article-accent, #1e5b52) 6%, #ffffff);
 }
 
-.writing-technical .pg-table tbody tr.pg-hl:hover {
+.writing-technical .pg-table tbody tr.pg-hl:hover,
+.writing-technical .tk-table tbody tr.tk-hl:hover {
   background: color-mix(in srgb, var(--article-accent, #1e5b52) 9%, #ffffff);
 }
 
@@ -927,11 +942,13 @@ html:has(.writing-technical) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .writing-technical .pg-eq {
+  .writing-technical .pg-eq,
+  .writing-technical .tk-eq {
     padding-right: 1.15rem;
   }
 
-  .writing-technical .pg-eq[data-eq]::after {
+  .writing-technical .pg-eq[data-eq]::after,
+  .writing-technical .tk-eq[data-eq]::after {
     position: static;
     display: block;
     margin-top: 0.35rem;

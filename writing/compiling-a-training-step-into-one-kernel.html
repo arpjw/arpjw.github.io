@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../styles.css?v=compact-links">
+  <link rel="stylesheet" href="article.css">
+  <link rel="stylesheet" href="article-technical.css">
+  <link rel="canonical" href="https://aryasomu.com/writing/compiling-a-training-step-into-one-kernel">
+  <link rel="alternate" type="application/rss+xml" title="Arya Somu Writing" href="https://aryasomu.com/writing/feed.xml">
+  <title>Compiling a Training Step Into One CUDA Kernel · Arya Somu</title>
+  <meta name="description" content="TrainKernel compiles a static PyTorch forward pass, loss, backward pass, and SGD update into one cooperative CUDA kernel. It beats Inductor by up to 1.62x on tiny online MLPs, loses by up to 6.26x on medium ones, and shows why Hopper WGMMA alone does not close the gap.">
+  <meta property="og:title" content="Compiling a Training Step Into One CUDA Kernel · Arya Somu">
+  <meta property="og:description" content="Compiling a complete PyTorch training step into a single cooperative CUDA kernel on A100 and H100: where launch fusion wins, where GEMM throughput loses, and why raw SM90a WGMMA regressed.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aryasomu.com/writing/compiling-a-training-step-into-one-kernel">
+  <meta property="og:site_name" content="Arya Somu">
+  <meta name="twitter:card" content="summary">
+  <style>
+    .tk-art { margin: 0; padding: 1.1rem 1rem; border: 1px solid var(--border); border-radius: 6px; background: #fbfbf8; }
+    .tk-art svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .tk-art .tk-narrow { display: none; }
+    .tk-t { font: 500 12px var(--sans); fill: #1b1b1a; letter-spacing: -0.01em; }
+    .tk-s { font: 400 10.5px var(--sans); fill: #686864; }
+    .tk-m { font: 400 9.5px var(--mono); fill: #686864; }
+    .tk-grid { stroke: #eaeae4; stroke-width: 1; }
+    .tk-axis { stroke: #c9c9c1; stroke-width: 1; }
+    .tk-parity { stroke: #6f6f6a; stroke-width: 1.1; stroke-dasharray: 3 3; }
+    .tk-box { fill: #fff; stroke: #c9c9c1; stroke-width: 1; }
+    .tk-box-accent { fill: #f9f2ef; stroke: var(--article-accent); stroke-width: 1.1; }
+    .tk-arrow { fill: none; stroke: #8d8c87; stroke-width: 1.1; }
+    .tk-head { fill: #8d8c87; }
+    .writing-post__header .tk-hero { margin: 2rem 0 0; }
+    .tk-table table { width: 100%; border-collapse: collapse; color: var(--body); }
+    .tk-table th, .tk-table td { padding: 0.5rem 0.55rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    .tk-table th:first-child, .tk-table td:first-child { padding-left: 0; }
+    .tk-table td.num, .tk-table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .tk-table tbody tr.tk-hl { background: #f9f3f1; }
+    .tk-table tbody tr.tk-hl th, .tk-table tbody tr.tk-hl td { color: var(--foreground); }
+    .tk-table tbody th { font-weight: 400; color: var(--foreground); }
+    .tk-win { color: #1e5b52; font-weight: 500; }
+    .tk-loss { color: #8c3a2b; }
+
+    @media (max-width: 44rem) {
+      .tk-art .tk-wide { display: none; }
+      .tk-art .tk-narrow { display: block; max-width: 24rem; margin-inline: auto; }
+    }
+  </style>
+</head>
+<body class="writing-page writing-article-page article-color-rust writing-technical">
+  <div class="site writing-site">
+    <main class="writing-article-main" id="top">
+      <article class="writing-post">
+        <div class="writing-post__content">
+          <aside class="writing-rail">
+            <a class="site-home-link" href="/">← Home</a>
+            <nav class="writing-toc" aria-label="On this page">
+              <ul>
+                <li><a href="#introduction">One kernel for the whole step</a></li>
+                <li><a href="#compiler">How the compiler builds one kernel</a></li>
+                <li><a href="#launch-vs-compute">Where one kernel wins, and where it loses</a></li>
+                <li><a href="#hopper-wgmma">Why Hopper WGMMA did not save medium GEMMs</a></li>
+                <li><a href="#correctness-and-amortization">Correctness gates and the 7.82-million-step bill</a></li>
+                <li><a href="#limits">Where TrainKernel stops</a></li>
+              </ul>
+            </nav>
+          </aside>
+
+          <div class="writing-post__body">
+            <header class="writing-post__header">
+              <div class="writing-post__meta"><span class="writing-post__volume">TB03</span></div>
+              <h1>Compiling a Training Step Into One CUDA Kernel</h1>
+              <p class="writing-post__dek">TrainKernel fuses a static PyTorch forward pass, loss, backward pass, and SGD update into one cooperative CUDA kernel. It beats Inductor by up to 1.62× on tiny online MLPs, loses by up to 6.26× on medium ones, and shows why Hopper WGMMA alone does not close the gap.</p>
+
+              <dl class="tech-spec" aria-label="Benchmark summary">
+                <div class="tech-spec__item"><dt>Hardware</dt><dd>A100 · H100 SXM</dd></div>
+                <div class="tech-spec__item"><dt>Best win</dt><dd>1.62× vs Inductor</dd></div>
+                <div class="tech-spec__item"><dt>Regression</dt><dd>6.26× on medium</dd></div>
+                <div class="tech-spec__item"><dt>GPU tests</dt><dd>116 A100 · 133 H100</dd></div>
+              </dl>
+
+              <figure class="writing-figure tk-hero" aria-describedby="fig-hero-desc">
+                <div class="tk-art" role="img" aria-label="Diverging log-scale ratio chart of TrainKernel in-place latency divided by the fastest measured Inductor variant across five held-out workloads on A100 and H100. Ratios below 1.0x are faster. On A100: tiny-online is 0.669x (1.49x faster), online is 0.838x (1.19x faster), classification head is 0.698x (1.43x faster), small is 2.894x slower, and medium is 6.052x slower. On H100: tiny-online is 0.824x (1.21x faster), online is 0.616x (1.62x faster), classification head is 0.818x (1.22x faster), small is 2.859x slower, and medium is 6.257x slower.">
+                  <!-- Wide 600px side-by-side diverging log2 ratio chart -->
+                  <svg class="tk-wide" viewBox="0 0 600 246" aria-hidden="true" focusable="false">
+                    <!-- Left panel: A100 SXM4 (x: 90..285, log2 from 0.5 to 8.0, parity at 138.75) -->
+                    <text class="tk-t" x="90" y="15">A100 SXM4 80 GB</text>
+                    <text class="tk-m" x="134" y="29" text-anchor="end" style="fill:#1e5b52">← faster</text>
+                    <text class="tk-m" x="144" y="29" style="fill:#8c3a2b">slower →</text>
+
+                    <line class="tk-grid" x1="90" y1="36" x2="90" y2="194"/>
+                    <line class="tk-parity" x1="138.8" y1="34" x2="138.8" y2="196"/>
+                    <line class="tk-grid" x1="187.5" y1="36" x2="187.5" y2="194"/>
+                    <line class="tk-grid" x1="236.3" y1="36" x2="236.3" y2="194"/>
+                    <line class="tk-grid" x1="285" y1="36" x2="285" y2="194"/>
+                    <line class="tk-axis" x1="90" y1="194" x2="285" y2="194"/>
+
+                    <text class="tk-m" x="90" y="207" text-anchor="middle">0.5×</text>
+                    <text class="tk-m" x="138.8" y="207" text-anchor="middle">1.0×</text>
+                    <text class="tk-m" x="187.5" y="207" text-anchor="middle">2×</text>
+                    <text class="tk-m" x="236.3" y="207" text-anchor="middle">4×</text>
+                    <text class="tk-m" x="285" y="207" text-anchor="middle">8×</text>
+
+                    <!-- Row labels (left column) -->
+                    <text class="tk-m" x="82" y="55" text-anchor="end">tiny-online</text>
+                    <text class="tk-m" x="82" y="85" text-anchor="end">online</text>
+                    <text class="tk-m" x="82" y="115" text-anchor="end">class-head</text>
+                    <text class="tk-m" x="82" y="148" text-anchor="end">small</text>
+                    <text class="tk-m" x="82" y="178" text-anchor="end">medium</text>
+
+                    <!-- A100 bars (labels for faster bars placed cleanly to right of 1.0x parity) -->
+                    <rect x="110.5" y="44" width="28.3" height="14" rx="1.5" fill="#286f78"/>
+                    <text class="tk-m" x="145" y="55" style="fill:#1e5b52">0.67× (1.49× faster)</text>
+
+                    <rect x="126.3" y="74" width="12.5" height="14" rx="1.5" fill="#286f78"/>
+                    <text class="tk-m" x="145" y="85" style="fill:#1e5b52">0.84× (1.19× faster)</text>
+
+                    <rect x="113.5" y="104" width="25.3" height="14" rx="1.5" fill="#286f78"/>
+                    <text class="tk-m" x="145" y="115" style="fill:#1e5b52">0.70× (1.43× faster)</text>
+
+                    <line x1="90" y1="128" x2="285" y2="128" stroke="#eaeae4" stroke-width="1" stroke-dasharray="2 2"/>
+
+                    <rect x="138.8" y="137" width="74.7" height="14" rx="1.5" fill="#a4523e"/>
+                    <text class="tk-m" x="218" y="148" style="fill:#8c3a2b">2.89×</text>
+
+                    <rect x="138.8" y="167" width="126.6" height="14" rx="1.5" fill="#a4523e"/>
+                    <text class="tk-m" x="269" y="178" style="fill:#8c3a2b">6.05×</text>
+
+                    <!-- Right panel: H100 SXM (x: 385..580, parity at 433.75) -->
+                    <text class="tk-t" x="385" y="15">H100 SXM 80 GB</text>
+                    <text class="tk-m" x="429" y="29" text-anchor="end" style="fill:#1e5b52">← faster</text>
+                    <text class="tk-m" x="439" y="29" style="fill:#8c3a2b">slower →</text>
+
+                    <line class="tk-grid" x1="385" y1="36" x2="385" y2="194"/>
+                    <line class="tk-parity" x1="433.8" y1="34" x2="433.8" y2="196"/>
+                    <line class="tk-grid" x1="482.5" y1="36" x2="482.5" y2="194"/>
+                    <line class="tk-grid" x1="531.3" y1="36" x2="531.3" y2="194"/>
+                    <line class="tk-grid" x1="580" y1="36" x2="580" y2="194"/>
+                    <line class="tk-axis" x1="385" y1="194" x2="580" y2="194"/>
+
+                    <text class="tk-m" x="385" y="207" text-anchor="middle">0.5×</text>
+                    <text class="tk-m" x="433.8" y="207" text-anchor="middle">1.0×</text>
+                    <text class="tk-m" x="482.5" y="207" text-anchor="middle">2×</text>
+                    <text class="tk-m" x="531.3" y="207" text-anchor="middle">4×</text>
+                    <text class="tk-m" x="580" y="207" text-anchor="middle">8×</text>
+
+                    <!-- Right panel row labels -->
+                    <text class="tk-m" x="377" y="55" text-anchor="end">tiny-online</text>
+                    <text class="tk-m" x="377" y="85" text-anchor="end">online</text>
+                    <text class="tk-m" x="377" y="115" text-anchor="end">class-head</text>
+                    <text class="tk-m" x="377" y="148" text-anchor="end">small</text>
+                    <text class="tk-m" x="377" y="178" text-anchor="end">medium</text>
+
+                    <!-- H100 bars -->
+                    <rect x="420.1" y="44" width="13.7" height="14" rx="1.5" fill="#286f78"/>
+                    <text class="tk-m" x="440" y="55" style="fill:#1e5b52">0.82× (1.21× faster)</text>
+
+                    <rect x="399.7" y="74" width="34.1" height="14" rx="1.5" fill="#286f78"/>
+                    <text class="tk-m" x="440" y="85" style="fill:#1e5b52">0.62× (1.62× faster)</text>
+
+                    <rect x="419.6" y="104" width="14.2" height="14" rx="1.5" fill="#286f78"/>
+                    <text class="tk-m" x="440" y="115" style="fill:#1e5b52">0.82× (1.22× faster)</text>
+
+                    <line x1="385" y1="128" x2="580" y2="128" stroke="#eaeae4" stroke-width="1" stroke-dasharray="2 2"/>
+
+                    <rect x="433.8" y="137" width="73.8" height="14" rx="1.5" fill="#a4523e"/>
+                    <text class="tk-m" x="512" y="148" style="fill:#8c3a2b">2.86×</text>
+
+                    <rect x="433.8" y="167" width="128.9" height="14" rx="1.5" fill="#a4523e"/>
+                    <text class="tk-m" x="567" y="178" style="fill:#8c3a2b">6.26×</text>
+
+                    <!-- Bottom strip -->
+                    <line x1="0" y1="221" x2="600" y2="221" stroke="#eaeae4" stroke-width="1"/>
+                    <text class="tk-s" x="0" y="238">Ratio = TrainKernel in-place / fastest measured Inductor (log2 scale, 3 held-out seeds per workload, 20-step CUDA Graphs).</text>
+                  </svg>
+
+                  <!-- Narrow 340px stacked SVG -->
+                  <svg class="tk-narrow" viewBox="0 0 340 374" aria-hidden="true" focusable="false">
+                    <!-- Top: A100 (x: 82..316, width 234, parity at 140.5) -->
+                    <text class="tk-t" x="82" y="15">A100 SXM4 80 GB</text>
+                    <text class="tk-m" x="136" y="28" text-anchor="end" style="fill:#1e5b52">← faster</text>
+                    <text class="tk-m" x="146" y="28" style="fill:#8c3a2b">slower →</text>
+                    <line class="tk-parity" x1="140.5" y1="34" x2="140.5" y2="168"/>
+                    <line class="tk-axis" x1="82" y1="168" x2="316" y2="168"/>
+
+                    <text class="tk-m" x="76" y="48" text-anchor="end">tiny-online</text>
+                    <rect x="106.6" y="38" width="33.9" height="12" rx="1.5" fill="#286f78"/>
+                    <text class="tk-m" x="146" y="48" style="fill:#1e5b52">0.67× (1.49×)</text>
+
+                    <text class="tk-m" x="76" y="74" text-anchor="end">online</text>
+                    <rect x="125.6" y="64" width="14.9" height="12" rx="1.5" fill="#286f78"/>
+                    <text class="tk-m" x="146" y="74" style="fill:#1e5b52">0.84× (1.19×)</text>
+
+                    <text class="tk-m" x="76" y="100" text-anchor="end">class-head</text>
+                    <rect x="110.2" y="90" width="30.3" height="12" rx="1.5" fill="#286f78"/>
+                    <text class="tk-m" x="146" y="100" style="fill:#1e5b52">0.70× (1.43×)</text>
+
+                    <text class="tk-m" x="76" y="130" text-anchor="end">small</text>
+                    <rect x="140.5" y="120" width="89.7" height="12" rx="1.5" fill="#a4523e"/>
+                    <text class="tk-m" x="234" y="130" style="fill:#8c3a2b">2.89×</text>
+
+                    <text class="tk-m" x="76" y="156" text-anchor="end">medium</text>
+                    <rect x="140.5" y="146" width="152.0" height="12" rx="1.5" fill="#a4523e"/>
+                    <text class="tk-m" x="296" y="156" style="fill:#8c3a2b">6.05×</text>
+
+                    <!-- Bottom: H100 -->
+                    <text class="tk-t" x="82" y="196">H100 SXM 80 GB</text>
+                    <line class="tk-parity" x1="140.5" y1="206" x2="140.5" y2="342"/>
+                    <line class="tk-axis" x1="82" y1="342" x2="316" y2="342"/>
+                    <text class="tk-m" x="82" y="356" text-anchor="middle">0.5×</text>
+                    <text class="tk-m" x="140.5" y="356" text-anchor="middle">1.0×</text>
+                    <text class="tk-m" x="199" y="356" text-anchor="middle">2×</text>
+                    <text class="tk-m" x="257.5" y="356" text-anchor="middle">4×</text>
+                    <text class="tk-m" x="316" y="356" text-anchor="middle">8×</text>
+
+                    <text class="tk-m" x="76" y="222" text-anchor="end">tiny-online</text>
+                    <rect x="124.2" y="212" width="16.3" height="12" rx="1.5" fill="#286f78"/>
+                    <text class="tk-m" x="146" y="222" style="fill:#1e5b52">0.82× (1.21×)</text>
+
+                    <text class="tk-m" x="76" y="248" text-anchor="end">online</text>
+                    <rect x="99.6" y="238" width="40.9" height="12" rx="1.5" fill="#286f78"/>
+                    <text class="tk-m" x="146" y="248" style="fill:#1e5b52">0.62× (1.62×)</text>
+
+                    <text class="tk-m" x="76" y="274" text-anchor="end">class-head</text>
+                    <rect x="123.5" y="264" width="17.0" height="12" rx="1.5" fill="#286f78"/>
+                    <text class="tk-m" x="146" y="274" style="fill:#1e5b52">0.82× (1.22×)</text>
+
+                    <text class="tk-m" x="76" y="304" text-anchor="end">small</text>
+                    <rect x="140.5" y="294" width="88.7" height="12" rx="1.5" fill="#a4523e"/>
+                    <text class="tk-m" x="233" y="304" style="fill:#8c3a2b">2.86×</text>
+
+                    <text class="tk-m" x="76" y="330" text-anchor="end">medium</text>
+                    <rect x="140.5" y="320" width="154.8" height="12" rx="1.5" fill="#a4523e"/>
+                    <text class="tk-m" x="299" y="330" style="fill:#8c3a2b">6.26×</text>
+                  </svg>
+                </div>
+                <figcaption id="fig-hero-desc">Median held-out latency ratios (TrainKernel in-place divided by the fastest measured Inductor configuration) across three seeds (101, 211, 307) on A100 and H100. Above the dashed divider, single-block megakernels eliminate inter-kernel launch overhead and beat Inductor by 1.19× to 1.62×. Below it, multi-block GEMMs expose the cooperative kernel's lower matrix-multiply throughput.</figcaption>
+              </figure>
+            </header>
+
+            <details class="writing-toc-mobile">
+              <summary>In this article</summary>
+              <nav aria-label="On this page">
+                <ul>
+                  <li><a href="#introduction">One kernel for the whole step</a></li>
+                  <li><a href="#compiler">How the compiler builds one kernel</a></li>
+                  <li><a href="#launch-vs-compute">Where one kernel wins, and where it loses</a></li>
+                  <li><a href="#hopper-wgmma">Why Hopper WGMMA did not save medium GEMMs</a></li>
+                  <li><a href="#correctness-and-amortization">Correctness gates and the 7.82-million-step bill</a></li>
+                  <li><a href="#limits">Where TrainKernel stops</a></li>
+                </ul>
+              </nav>
+            </details>
+
+            <p class="writing-post__lead" id="introduction">When you train a small model online, GPU time goes to kernel boundaries rather than arithmetic. Even after <code>torch.compile</code> and CUDA Graphs remove Python dispatch, a tiny two-layer MLP step still runs twelve separate device kernels. I built <a href="https://github.com/arpjw/trainkernel">TrainKernel</a> to test the opposite extreme: compile a static PyTorch forward pass, loss, backward pass, and SGD update into one cooperative CUDA kernel, and measure honestly where that pays off and where it loses.</p>
+
+            <p>Most recent public megakernel compilers focus on inference: HazyResearch Megakernels targets low-latency Llama decoding, MegaBake and AutoMegaKernel compile inference graphs, and Mirage Persistent Kernel targets multi-GPU inference.<span class="writing-citation"><a class="writing-citation__mark" id="note-ref-1" href="#cite-related" aria-label="Citation 1">1</a></span> Training adds a different set of problems. A real training step carries FP32 master weights alongside BF16 forward and backward matrix multiplies, computes gradients explicitly, and writes updated parameters back into state that the next step immediately reads.</p>
+
+            <p>TrainKernel is a scoped research compiler for that stateful training loop on NVIDIA A100 and H100 GPUs.<span class="writing-citation"><a class="writing-citation__mark" id="note-ref-2" href="#cite-repo" aria-label="Citation 2">2</a></span> It is not a general PyTorch compiler, and the measurements do not show universal speedups. They show a clean physical crossover: on tiny single-block online workloads, collapsing twelve kernels into one beats the fastest measured Inductor variant by <strong>1.19× to 1.62×</strong>; once matrix sizes grow enough for cuBLAS and Triton templates to saturate tensor cores, the single cooperative kernel falls behind by <strong>2.86× to 6.26×</strong>.</p>
+
+            <h2 id="compiler">How the compiler builds one kernel<a class="heading-anchor" href="#compiler" aria-label="Link to How the compiler builds one kernel">#</a></h2>
+
+            <p>A user supplies a pure functional PyTorch training step using <code>torch.func.grad_and_value</code> and calls <code>trainkernel.compile_training(train_step, example_args)</code>.<span class="writing-citation"><a class="writing-citation__mark" id="note-ref-3" href="#cite-design" aria-label="Citation 3">3</a></span> Instead of intercepting autograd dynamically, TrainKernel flattens the input pytree and runs functionalization plus fake-mode FX tracing to extract a static ATen graph without mutating the example tensors.</p>
+
+            <pre><code>import torch
+import trainkernel
+
+def train_step(weights, x, target):
+    def loss(w):
+        return ((torch.relu(x @ w) - target) ** 2).mean()
+    gradients, value = torch.func.grad_and_value(loss)(weights)
+    return value, gradients, weights - 1e-3 * gradients
+
+compiled = trainkernel.compile_training(train_step, (weights, x, target))
+loss, gradients, weights = compiled(weights, x, target)</code></pre>
+
+            <p>The capture boundary is strict. It rejects hidden tensors captured in closures, in-place input mutations, dynamic shapes, and unsupported operators. There is no silent eager fallback. Supported operations lower into a small static SSA IR with explicit shape, dtype, root buffer, offset, and strides. Views stay aliases rather than emitting work.</p>
+
+            <p>From that IR, four passes turn the graph into one <code>__global__</code> cooperative CUDA kernel:</p>
+
+            <p><strong>Pointwise inlining with dtype fidelity.</strong> Single-consumer pointwise producers are folded directly into their consumer expressions while keeping explicit <code>__float2bfloat16_rn</code> / <code>__bfloat162float</code> rounding at every logical dtype boundary. On the benchmarked two-layer MLP, this folds <strong>18 operations inline</strong> and leaves <strong>16 materialized operations</strong> in the schedule.</p>
+
+            <p><strong>Interval-based workspace reuse.</strong> Temporary tensors live in an FP32 workspace arena. A lifetime pass keeps each root alive through its last materialized reader, including readers reached through inline expressions and views, and frees its interval afterward. On <code>tiny-online</code>, the entire training step needs only <strong>640 workspace floats</strong> (2.5 KB); on <code>online</code>, <strong>384 floats</strong>; on <code>small</code>, 20,480 floats; on <code>medium</code>, 328,704 floats.</p>
+
+            <p><strong>Stage and hazard scheduling.</strong> All thread blocks stay resident for the whole step and stride over output tiles. The scheduler groups independent operations into stages and inserts a barrier whenever a read-after-write, write-after-read, or write-after-write hazard crosses the current stage, checking both logical dependencies and reused arena intervals so memory reuse cannot create a race. The barrier helper <code>mk_grid_sync</code> calls <code>grid.sync()</code> on multi-block grids, and collapses to <code>__syncthreads()</code> when the whole graph fits in one block.</p>
+
+            <p><strong>Proved direct state commits.</strong> Updating parameters in place inside a single kernel is only safe if no later stage reads the old value of that tensor. TrainKernel checks every parameter update against the schedule. When it can prove no subsequent reader observes the pre-update tensor, it writes the SGD update directly into the caller's parameter buffer; cross-index, transposed, or aliased updates fall back to staged buffers and a final transactional commit. Across all four benchmark MLPs, all four parameter tensors qualify for direct commits.</p>
+
+            <figure class="writing-figure">
+              <div class="writing-figure__head"><span class="writing-figure__label">Figure 2</span><strong>Compiler pipeline and the 1-kernel vs. 12-kernel profile on A100 tiny-online</strong></div>
+              <div class="tk-art" role="img" aria-label="Top: five-stage TrainKernel compiler pipeline from functional PyTorch step through fake-mode FX capture, static SSA IR and pointwise inlining, arena lifetime and hazard scheduling, to one cooperative CUDA kernel. Bottom: separate one-step A100 diagnostic profile on tiny-online (batch 4, input 32, hidden 64, output 16). TrainKernel executes 1 device kernel taking 14.85 microseconds inside 1 block of 512 threads. Stateful Inductor executes 12 device kernels (11 Triton fused kernels and 1 CUTLASS WMMA kernel) ranging from 1.95 to 3.62 microseconds each, summing to 28.93 microseconds of device kernel time.">
+                <svg class="tk-wide" viewBox="0 0 600 228" aria-hidden="true" focusable="false">
+                  <!-- Pipeline row -->
+                  <text class="tk-t" x="0" y="14">Compilation pipeline</text>
+
+                  <rect class="tk-box" x="0" y="26" width="104" height="44" rx="4"/>
+                  <text class="tk-t" x="52" y="45" text-anchor="middle" style="font-size:10.5px">PyTorch step</text>
+                  <text class="tk-m" x="52" y="59" text-anchor="middle">grad_and_value</text>
+
+                  <line class="tk-arrow" x1="104" y1="48" x2="118" y2="48"/>
+                  <polygon class="tk-head" points="118,45 124,48 118,51"/>
+
+                  <rect class="tk-box" x="124" y="26" width="104" height="44" rx="4"/>
+                  <text class="tk-t" x="176" y="45" text-anchor="middle" style="font-size:10.5px">FX fake trace</text>
+                  <text class="tk-m" x="176" y="59" text-anchor="middle">static ATen IR</text>
+
+                  <line class="tk-arrow" x1="228" y1="48" x2="242" y2="48"/>
+                  <polygon class="tk-head" points="242,45 248,48 242,51"/>
+
+                  <rect class="tk-box" x="248" y="26" width="104" height="44" rx="4"/>
+                  <text class="tk-t" x="300" y="45" text-anchor="middle" style="font-size:10.5px">Inline + arena</text>
+                  <text class="tk-m" x="300" y="59" text-anchor="middle">18 inl · 640 f32</text>
+
+                  <line class="tk-arrow" x1="352" y1="48" x2="366" y2="48"/>
+                  <polygon class="tk-head" points="366,45 372,48 366,51"/>
+
+                  <rect class="tk-box" x="372" y="26" width="104" height="44" rx="4"/>
+                  <text class="tk-t" x="424" y="45" text-anchor="middle" style="font-size:10.5px">Stage barriers</text>
+                  <text class="tk-m" x="424" y="59" text-anchor="middle">RAW/WAR/WAW</text>
+
+                  <line class="tk-arrow" x1="476" y1="48" x2="490" y2="48"/>
+                  <polygon class="tk-head" points="490,45 496,48 490,51"/>
+
+                  <rect class="tk-box-accent" x="496" y="26" width="104" height="44" rx="4"/>
+                  <text class="tk-t" x="548" y="45" text-anchor="middle" style="font-size:10.5px;fill:#a4523e">1 CUDA kernel</text>
+                  <text class="tk-m" x="548" y="59" text-anchor="middle" style="fill:#8c3a2b">direct commit</text>
+
+                  <!-- Divider -->
+                  <line x1="0" y1="88" x2="600" y2="88" stroke="#eaeae4" stroke-width="1"/>
+
+                  <!-- Profile comparison: A100 tiny-online one-step diagnostic (scale: 0..32 us -> x: 108..578, 14.6875 px/us) -->
+                  <text class="tk-t" x="0" y="108">One-step A100 diagnostic profile (tiny-online: B=4, 32→64→16)</text>
+
+                  <text class="tk-m" x="0" y="137">TrainKernel</text>
+                  <text class="tk-s" x="0" y="150">1 device kernel</text>
+                  <rect x="108" y="125" width="218.1" height="24" rx="2.5" fill="#286f78"/>
+                  <text class="tk-m" x="217" y="140" text-anchor="middle" style="fill:#fff">megakernel_entry · 1 block × 512 thr</text>
+                  <text class="tk-m" x="333" y="140" style="fill:#1e5b52">14.85 μs</text>
+
+                  <text class="tk-m" x="0" y="182">Inductor</text>
+                  <text class="tk-s" x="0" y="195">12 device kernels</text>
+                  <!-- 12 kernels from profile-tiny-v5.json: 2.27, 2.69, 2.72, 3.62(cutlass), 2.14, 2.37, 2.24, 2.27, 2.02, 2.21, 2.43, 1.95 (sum 28.93 us, scaled 14.6875 px/us minus 1px gap) -->
+                  <rect x="108" y="170" width="32.3" height="24" rx="1.5" fill="#c9c9c1"/>
+                  <rect x="141.3" y="170" width="38.5" height="24" rx="1.5" fill="#b5b5ac"/>
+                  <rect x="180.8" y="170" width="39.0" height="24" rx="1.5" fill="#c9c9c1"/>
+                  <rect x="220.8" y="170" width="52.1" height="24" rx="1.5" fill="#a4523e"/>
+                  <rect x="273.9" y="170" width="30.5" height="24" rx="1.5" fill="#c9c9c1"/>
+                  <rect x="305.4" y="170" width="33.8" height="24" rx="1.5" fill="#b5b5ac"/>
+                  <rect x="340.2" y="170" width="31.9" height="24" rx="1.5" fill="#b5b5ac"/>
+                  <rect x="373.1" y="170" width="32.4" height="24" rx="1.5" fill="#c9c9c1"/>
+                  <rect x="406.5" y="170" width="28.6" height="24" rx="1.5" fill="#c9c9c1"/>
+                  <rect x="436.1" y="170" width="31.4" height="24" rx="1.5" fill="#b5b5ac"/>
+                  <rect x="468.5" y="170" width="34.7" height="24" rx="1.5" fill="#c9c9c1"/>
+                  <rect x="504.2" y="170" width="27.7" height="24" rx="1.5" fill="#c9c9c1"/>
+                  <text class="tk-m" x="247" y="185" text-anchor="middle" style="fill:#fff">cutlass</text>
+                  <text class="tk-m" x="538" y="185">28.93 μs</text>
+
+                  <text class="tk-s" x="0" y="216">Gray: 11 Triton kernels (1.95–2.72 μs each). Rust: 1 CUTLASS WMMA kernel (3.62 μs). Inter-kernel gaps excluded.</text>
+                </svg>
+
+                <!-- Narrow 340px SVG -->
+                <svg class="tk-narrow" viewBox="0 0 340 218" aria-hidden="true" focusable="false">
+                  <text class="tk-t" x="0" y="14">Pipeline: PyTorch → FX → IR → Arena → 1 Kernel</text>
+                  <line x1="0" y1="26" x2="340" y2="26" stroke="#eaeae4" stroke-width="1"/>
+                  <text class="tk-t" x="0" y="46">A100 tiny-online diagnostic profile</text>
+
+                  <text class="tk-m" x="0" y="68">TrainKernel (1 device kernel, 1 blk × 512 thr)</text>
+                  <rect x="0" y="75" width="148.5" height="22" rx="2" fill="#286f78"/>
+                  <text class="tk-m" x="155" y="89" style="fill:#1e5b52">14.85 μs</text>
+
+                  <text class="tk-m" x="0" y="122">Stateful Inductor (12 device kernels)</text>
+                  <rect x="0" y="129" width="21.7" height="22" rx="1" fill="#c9c9c1"/>
+                  <rect x="22.7" y="129" width="25.9" height="22" rx="1" fill="#b5b5ac"/>
+                  <rect x="49.6" y="129" width="26.2" height="22" rx="1" fill="#c9c9c1"/>
+                  <rect x="76.8" y="129" width="35.2" height="22" rx="1" fill="#a4523e"/>
+                  <rect x="113.0" y="129" width="20.4" height="22" rx="1" fill="#c9c9c1"/>
+                  <rect x="134.4" y="129" width="22.7" height="22" rx="1" fill="#b5b5ac"/>
+                  <rect x="158.1" y="129" width="21.4" height="22" rx="1" fill="#b5b5ac"/>
+                  <rect x="180.5" y="129" width="21.7" height="22" rx="1" fill="#c9c9c1"/>
+                  <rect x="203.2" y="129" width="19.2" height="22" rx="1" fill="#c9c9c1"/>
+                  <rect x="223.4" y="129" width="21.1" height="22" rx="1" fill="#b5b5ac"/>
+                  <rect x="245.5" y="129" width="23.3" height="22" rx="1" fill="#c9c9c1"/>
+                  <rect x="269.8" y="129" width="18.5" height="22" rx="1" fill="#c9c9c1"/>
+                  <text class="tk-m" x="294" y="143">28.9 μs</text>
+
+                  <text class="tk-s" x="0" y="174">Sum of device kernel durations from profile-tiny-v5.json.</text>
+                  <text class="tk-s" x="0" y="189">11 Triton kernels + 1 CUTLASS WMMA kernel vs. 1 megakernel.</text>
+                </svg>
+              </div>
+              <figcaption>Separate one-step diagnostic profile on A100 <code>tiny-online</code> (<code>profile-tiny-v5.json</code>).<span class="writing-citation"><a class="writing-citation__mark" id="note-ref-4" href="#cite-profile" aria-label="Citation 4">4</a></span> Even before counting inter-kernel launch gaps, twelve tiny Triton and CUTLASS kernels sum to nearly double the duration of the single generated cooperative kernel.</figcaption>
+            </figure>
+
+            <h2 id="launch-vs-compute">Where one kernel wins, and where it loses<a class="heading-anchor" href="#launch-vs-compute" aria-label="Link to Where one kernel wins, and where it loses">#</a></h2>
+
+            <p>To avoid cherry-picking shapes where megakernels look good, the benchmark suite fixes four two-layer ReLU MLP shapes up front: <code>tiny-online</code> (B=4, 32→64→16), <code>online</code> (B=1, 128→128→16), <code>small</code> (B=32, 128→256→64), and <code>medium</code> (B=128, 512→1024→256), plus a separate one-hot least-squares classification head (B=4, 32→64→16).<span class="writing-citation"><a class="writing-citation__mark" id="note-ref-5" href="#cite-a100" aria-label="Citation 5">5</a></span> Every step uses FP32 master weights, BF16 forward and backward matrix compute, FP32 MSE loss, and FP32 SGD updates.</p>
+
+            <p>Every method is captured as a 20-step stateful CUDA Graph over four GPU-resident batches, with parameter feedback inside the graph. Tuning and Inductor mode selection happen only on seed <code>20261025</code>; all reported latencies come from three independent held-out seeds (<code>101</code>, <code>211</code>, <code>307</code>) using 30 interleaved, alternating-order CUDA-event samples per method. Crucially, the "Fastest Inductor" column includes all four measured Inductor variants (pure, in-place, and two eager-rounding strict variants) even if a fast variant missed the tight 100-step numerical tolerance. That way, numerical filtering never makes the speed target easier.</p>
+
+            <p>The results split cleanly along a single hardware boundary: <strong>single-block launch-bound execution versus multi-block tensor-core GEMMs</strong>.</p>
+
+            <p>On <code>tiny-online</code>, <code>online</code>, and the classification head, the entire training step fits inside one thread block (512 threads using direct SIMT on <code>tiny-online</code> and the classification head; 1,024 threads using split-K GEMV on <code>online</code>). All seven stage barriers become <code>__syncthreads()</code> inside a single SM, and all four parameter updates commit directly in place. On A100, TrainKernel runs <code>tiny-online</code> in <strong>15.28 μs</strong> versus <strong>22.85 μs</strong> for the fastest Inductor variant (1.49× faster), <code>online</code> in <strong>20.32 μs</strong> versus <strong>24.24 μs</strong> (1.19× faster), and the classification head on an independent second A100 pod in <strong>13.07 μs</strong> versus <strong>18.63 μs</strong> (1.43× faster). On H100, <code>tiny-online</code> reaches <strong>12.80 μs</strong> versus <strong>15.58 μs</strong> (1.21× faster), <code>online</code> reaches <strong>13.41 μs</strong> versus <strong>21.76 μs</strong> (1.62× faster), and the classification head reaches <strong>12.77 μs</strong> versus <strong>15.65 μs</strong> (1.22× faster).<span class="writing-citation"><a class="writing-citation__mark" id="note-ref-6" href="#cite-h100" aria-label="Citation 6">6</a></span></p>
+
+            <p>On <code>small</code> and <code>medium</code>, that advantage flips completely. The five matrix multiplications now require multi-block WMMA tensor-core grids (108 and 216 blocks on A100; 132 and 264 blocks on H100) separated by 7 to 9 grid-wide cooperative barriers. Inductor dispatches dedicated cuBLAS, CUTLASS, and autotuned Triton GEMM kernels shaped for each individual product, while TrainKernel's generic cooperative WMMA loop delivers far less matrix-multiply throughput and pays grid-wide syncs between stages. On A100, TrainKernel is <strong>2.89× slower</strong> on <code>small</code> (66.04 vs. 22.92 μs) and <strong>6.05× slower</strong> on <code>medium</code> (255.32 vs. 42.19 μs). On H100, the ratios are almost identical: <strong>2.86× slower</strong> on <code>small</code> (53.86 vs. 18.84 μs) and <strong>6.26× slower</strong> on <code>medium</code> (191.09 vs. 30.58 μs).</p>
+
+            <figure class="writing-figure writing-table tk-table">
+              <div class="writing-figure__head" id="tk-table-1"><span class="writing-figure__label">Table 1</span><strong>Held-out per-step latency across A100 and H100 (median of 3 seeds, μs/step)</strong></div>
+              <div class="writing-table__scroll" tabindex="0" role="region" aria-labelledby="tk-table-1">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">GPU · Workload</th>
+                      <th scope="col">B/I/H/O</th>
+                      <th scope="col" class="num">TrainKernel</th>
+                      <th scope="col" class="num">Fastest Inductor</th>
+                      <th scope="col" class="num">Eager Graph</th>
+                      <th scope="col" class="num">Ratio</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="tk-hl"><th scope="row">A100 · tiny-online</th><td>4/32/64/16</td><td class="num">15.28</td><td class="num">22.85</td><td class="num">92.05</td><td class="num tk-win">0.669× (1.49×)</td></tr>
+                    <tr class="tk-hl"><th scope="row">A100 · online</th><td>1/128/128/16</td><td class="num">20.32</td><td class="num">24.24</td><td class="num">83.68</td><td class="num tk-win">0.838× (1.19×)</td></tr>
+                    <tr class="tk-hl"><th scope="row">A100 · class-head</th><td>4/32/64/16</td><td class="num">13.07</td><td class="num">18.63</td><td class="num">92.51*</td><td class="num tk-win">0.698× (1.43×)</td></tr>
+                    <tr><th scope="row">A100 · small</th><td>32/128/256/64</td><td class="num">66.04</td><td class="num">22.92</td><td class="num">92.47</td><td class="num tk-loss">2.894× slower</td></tr>
+                    <tr><th scope="row">A100 · medium</th><td>128/512/1024/256</td><td class="num">255.32</td><td class="num">42.19</td><td class="num">121.05</td><td class="num tk-loss">6.052× slower</td></tr>
+                    <tr class="tk-hl"><th scope="row">H100 · tiny-online</th><td>4/32/64/16</td><td class="num">12.80</td><td class="num">15.58</td><td class="num">62.33</td><td class="num tk-win">0.824× (1.21×)</td></tr>
+                    <tr class="tk-hl"><th scope="row">H100 · online</th><td>1/128/128/16</td><td class="num">13.41</td><td class="num">21.76</td><td class="num">65.83</td><td class="num tk-win">0.616× (1.62×)</td></tr>
+                    <tr class="tk-hl"><th scope="row">H100 · class-head</th><td>4/32/64/16</td><td class="num">12.77</td><td class="num">15.65</td><td class="num">61.71*</td><td class="num tk-win">0.818× (1.22×)</td></tr>
+                    <tr><th scope="row">H100 · small</th><td>32/128/256/64</td><td class="num">53.86</td><td class="num">18.84</td><td class="num">70.03</td><td class="num tk-loss">2.859× slower</td></tr>
+                    <tr><th scope="row">H100 · medium</th><td>128/512/1024/256</td><td class="num">191.09</td><td class="num">30.58</td><td class="num">93.48</td><td class="num tk-loss">6.257× slower</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <figcaption>All latencies are complete forward, backward, and SGD update steps captured in 20-step CUDA Graphs across held-out seeds 101, 211, and 307. Ratio is TrainKernel in-place divided by the fastest measured Inductor variant. *Classification-head eager reference shown from seed 211, where captured eager was the fastest passing reference.</figcaption>
+            </figure>
+
+            <h2 id="hopper-wgmma">Why Hopper WGMMA did not save medium GEMMs<a class="heading-anchor" href="#hopper-wgmma" aria-label="Link to Why Hopper WGMMA did not save medium GEMMs">#</a></h2>
+
+            <p>The obvious hypothesis after seeing the A100 regressions on <code>small</code> and <code>medium</code> was that Hopper's asynchronous warpgroup matrix multiply instructions (<code>wgmma.mma_async</code>) would close a big chunk of the gap on H100. First, we tuned the existing WMMA launch geometry on calibration seed <code>20261025</code>: using 132 blocks with shared-memory skew 16 for <code>small</code> and 264 blocks (2 blocks per SM) with skew 16 for <code>medium</code> cut held-out <code>medium</code> latency by 8.6%, from 209.03 μs on the unchanged A100 launch down to 191.09 μs.<span class="writing-citation"><a class="writing-citation__mark" id="note-ref-7" href="#cite-cal" aria-label="Citation 7">7</a></span></p>
+
+            <p>Next, I implemented an opt-in SM90a BF16 WGMMA backend (<code>hopper_wgmma=True</code>) following NVIDIA's PTX warpgroup fragment layouts.<span class="writing-citation"><a class="writing-citation__mark" id="note-ref-8" href="#cite-ptx" aria-label="Citation 8">8</a></span> It passed every correctness check: exact tiles, irregular tails, multi-K accumulation, 100-step training trajectories, and CUDA Graph replay. In a standalone 64×16×64 probe, both shared-source and register-source A matched PyTorch within <code>9.54e-7</code> maximum absolute error, and switching A from shared memory to registers cut the isolated probe from 4.08 μs to 3.84 μs (about 6% faster).</p>
+
+            <p>Then we ran the exact same WGMMA schedules inside the full training megakernel on the calibration seed. Every single one of them regressed heavily against the calibrated WMMA path:</p>
+
+            <figure class="writing-figure">
+              <div class="writing-figure__head"><span class="writing-figure__label">Figure 3</span><strong>H100 calibration: calibrated WMMA vs. three correct SM90a WGMMA schedules</strong></div>
+              <div class="tk-art" role="img" aria-label="Horizontal bar chart comparing calibrated WMMA against three correct SM90a WGMMA schedules on H100 calibration seed 20261025. On small (32/128/256/64): WMMA is 56.53 microseconds, WGMMA shared 1K is 93.59 microseconds, WGMMA shared 4K is 92.87 microseconds, and WGMMA register-source A is 104.85 microseconds. On medium (128/512/1024/256): WMMA is 190.88 microseconds, WGMMA shared 1K is 344.73 microseconds, WGMMA shared 4K is 355.29 microseconds, and WGMMA register-source A is 389.76 microseconds.">
+                <!-- Wide 600px side-by-side -->
+                <svg class="tk-wide" viewBox="0 0 600 182" aria-hidden="true" focusable="false">
+                  <!-- Left: small (0..120 us -> x: 112..276, 1.367 px/us) -->
+                  <text class="tk-t" x="112" y="14">small (32/128/256/64)</text>
+                  <text class="tk-m" x="105" y="40" text-anchor="end">WMMA (selected)</text>
+                  <rect x="112" y="29" width="77.3" height="14" rx="1.5" fill="#286f78"/>
+                  <text class="tk-m" x="194" y="40" style="fill:#1e5b52">56.53 μs</text>
+
+                  <text class="tk-m" x="105" y="68" text-anchor="end">WGMMA shared 1K</text>
+                  <rect x="112" y="57" width="127.9" height="14" rx="1.5" fill="#c9c9c1"/>
+                  <text class="tk-m" x="245" y="68">93.59 μs</text>
+
+                  <text class="tk-m" x="105" y="96" text-anchor="end">WGMMA shared 4K</text>
+                  <rect x="112" y="85" width="126.9" height="14" rx="1.5" fill="#c9c9c1"/>
+                  <text class="tk-m" x="244" y="96">92.87 μs</text>
+
+                  <text class="tk-m" x="105" y="124" text-anchor="end">WGMMA reg-A</text>
+                  <rect x="112" y="113" width="143.3" height="14" rx="1.5" fill="#a4523e"/>
+                  <text class="tk-m" x="260" y="124" style="fill:#8c3a2b">104.85 μs</text>
+
+                  <!-- Divider -->
+                  <line x1="312" y1="6" x2="312" y2="140" stroke="#eaeae4" stroke-width="1"/>
+
+                  <!-- Right: medium (0..440 us -> x: 330..550, 0.50 px/us) -->
+                  <text class="tk-t" x="330" y="14">medium (128/512/1024/256)</text>
+
+                  <rect x="330" y="29" width="95.4" height="14" rx="1.5" fill="#286f78"/>
+                  <text class="tk-m" x="431" y="40" style="fill:#1e5b52">190.88 μs</text>
+
+                  <rect x="330" y="57" width="172.4" height="14" rx="1.5" fill="#c9c9c1"/>
+                  <text class="tk-m" x="508" y="68">344.73 μs</text>
+
+                  <rect x="330" y="85" width="177.6" height="14" rx="1.5" fill="#c9c9c1"/>
+                  <text class="tk-m" x="513" y="96">355.29 μs</text>
+
+                  <rect x="330" y="113" width="194.9" height="14" rx="1.5" fill="#a4523e"/>
+                  <text class="tk-m" x="530" y="124" style="fill:#8c3a2b">389.76 μs</text>
+
+                  <!-- Footer note -->
+                  <line x1="0" y1="150" x2="600" y2="150" stroke="#eaeae4" stroke-width="1"/>
+                  <text class="tk-s" x="0" y="168">Seed 20261025. WGMMA reg-A won the 64×16×64 probe (3.84 vs. 4.08 μs) but regressed end-to-end.</text>
+                </svg>
+
+                <!-- Narrow 340px stacked -->
+                <svg class="tk-narrow" viewBox="0 0 340 280" aria-hidden="true" focusable="false">
+                  <text class="tk-t" x="0" y="14">small (32/128/256/64)</text>
+                  <text class="tk-m" x="0" y="34">WMMA (selected)</text>
+                  <rect x="108" y="24" width="90.4" height="12" rx="1.5" fill="#286f78"/>
+                  <text class="tk-m" x="203" y="34" style="fill:#1e5b52">56.53 μs</text>
+
+                  <text class="tk-m" x="0" y="56">WGMMA shared 1K</text>
+                  <rect x="108" y="46" width="149.7" height="12" rx="1.5" fill="#c9c9c1"/>
+                  <text class="tk-m" x="262" y="56">93.59 μs</text>
+
+                  <text class="tk-m" x="0" y="78">WGMMA shared 4K</text>
+                  <rect x="108" y="68" width="148.6" height="12" rx="1.5" fill="#c9c9c1"/>
+                  <text class="tk-m" x="261" y="78">92.87 μs</text>
+
+                  <text class="tk-m" x="0" y="100">WGMMA reg-A</text>
+                  <rect x="108" y="90" width="167.8" height="12" rx="1.5" fill="#a4523e"/>
+                  <text class="tk-m" x="280" y="100" style="fill:#8c3a2b">104.85 μs</text>
+
+                  <line x1="0" y1="118" x2="340" y2="118" stroke="#eaeae4" stroke-width="1"/>
+                  <text class="tk-t" x="0" y="138">medium (128/512/1024/256)</text>
+
+                  <text class="tk-m" x="0" y="158">WMMA (selected)</text>
+                  <rect x="108" y="148" width="84.0" height="12" rx="1.5" fill="#286f78"/>
+                  <text class="tk-m" x="197" y="158" style="fill:#1e5b52">190.88 μs</text>
+
+                  <text class="tk-m" x="0" y="180">WGMMA shared 1K</text>
+                  <rect x="108" y="170" width="151.7" height="12" rx="1.5" fill="#c9c9c1"/>
+                  <text class="tk-m" x="264" y="180">344.73 μs</text>
+
+                  <text class="tk-m" x="0" y="202">WGMMA shared 4K</text>
+                  <rect x="108" y="192" width="156.3" height="12" rx="1.5" fill="#c9c9c1"/>
+                  <text class="tk-m" x="269" y="202">355.29 μs</text>
+
+                  <text class="tk-m" x="0" y="224">WGMMA reg-A</text>
+                  <rect x="108" y="214" width="171.5" height="12" rx="1.5" fill="#a4523e"/>
+                  <text class="tk-m" x="284" y="224" style="fill:#8c3a2b">389.76 μs</text>
+
+                  <text class="tk-s" x="0" y="254">Microprobe wins did not transfer to the full training kernel.</text>
+                </svg>
+              </div>
+              <figcaption>Exploratory Hopper calibration on seed 20261025. Grouping four K slices barely moved <code>small</code> and slowed <code>medium</code>; register-source A regressed both despite winning the isolated microprobe.</figcaption>
+            </figure>
+
+            <p>Instrumented stage profiles confirmed that the WGMMA matrix stages themselves, not the surrounding pointwise operations, caused the slowdown. That is a useful Hopper lesson: issuing <code>wgmma.mma_async</code> inside a synchronous cooperative kernel without TMA bulk async copies, warp specialization, or persistent double-buffered pipelines does not buy Hopper tensor-core speed. It just pays warpgroup staging and register pressure without hiding memory latency. Because the public selection rule requires the fastest validated candidate, <code>hopper_wgmma=True</code> stays opt-in and experimental while WMMA remains the default.</p>
+
+            <h2 id="correctness-and-amortization">Correctness gates and the 7.82-million-step bill<a class="heading-anchor" href="#correctness-and-amortization" aria-label="Link to Correctness gates and the 7.82-million-step bill">#</a></h2>
+
+            <p>Two practical details matter just as much as steady-state microseconds: numerical fidelity over many updates, and how long it takes to compile the kernel in the first place.</p>
+
+            <p><strong>100-step trajectory and sanitizer checks.</strong> Every held-out run on A100 and H100 checked every loss, every parameter gradient, and every updated FP32 weight against eager PyTorch for 100 cyclic steps (<code>rtol=2e-4, atol=2e-5</code> for FP32 loss and parameter updates; <code>rtol=0.04, atol=0.004</code> for BF16-compute gradients), plus an independent 20-step CUDA Graph state-feedback replay. Both pure and in-place megakernels passed every gate on every seed. Across the validation suites, 116 GPU tests passed on A100 (with zero errors on representative <code>compute-sanitizer</code> memcheck and synccheck runs) and 133 GPU tests passed on H100. Strict eager-rounding Inductor passed all <code>small</code> and <code>medium</code> seeds and two of three <code>online</code> seeds, while faster Inductor variants sometimes missed the tight 100-step gate on tiny shapes. Even so, every speed ratio in Table 1 compares TrainKernel against the fastest Inductor variant whether or not it cleared the gate.</p>
+
+            <p><strong>Cold-cache compile amortization.</strong> Because TrainKernel generates CUDA C++ and invokes <code>nvcc</code> through PyTorch's extension builder, cold compilation is expensive. On the independent A100 classification-head validation with a fresh extension cache, TrainKernel compilation plus CUDA Graph capture took <strong>53.62 seconds</strong> versus <strong>4.16 seconds</strong> for strict in-place Inductor.<span class="writing-citation"><a class="writing-citation__mark" id="note-ref-9" href="#cite-release" aria-label="Citation 9">9</a></span> Saving 6.32 μs per step against that strict reference (13.07 vs. 19.39 μs) means you need an estimated <strong>7.82 million updates</strong> to pay back the cold compile time. Once the extension cache is warm, setup dropped to 0.25 to 0.30 seconds (0 to 1,515 steps to break even). On H100, first-observed setup took 29.84 to 34.12 seconds and subsequent runs took 0.21 to 0.24 seconds. That makes TrainKernel strictly a steady-state small-workload result, not a win for short-lived training scripts.</p>
+
+            <h2 id="limits">Where TrainKernel stops<a class="heading-anchor" href="#limits" aria-label="Link to Where TrainKernel stops">#</a></h2>
+
+            <p>This is a v0.2 research compiler with explicit walls around what it supports and what its benchmarks prove:</p>
+
+            <p>First, the supported subset covers static-shape strided FP32, BF16, and FP16 tensors with matrix multiplies, <code>addmm</code>, broadcast arithmetic, ReLU and its backward, scalar powers, sums and means, casts, fills, and storage views, differentiated via <code>torch.func.grad_and_value</code>. Attention, dropout, convolutions, AdamW, dynamic shapes, arbitrary input mutation, and distributed collectives are not implemented.</p>
+
+            <p>Second, the hardware measurements come from one A100 SXM4 pod for optimization, a second A100 SXM4 pod for independent release validation, and one H100 SXM pod, all with unlocked clocks and without hardware performance counters (<code>ERR_NVGPUCTRPERM</code>). The JSON artifacts establish paired CUDA-event step latencies on those pods, not occupancy, memory bandwidth, or energy numbers, and they exclude data loading and host-to-device transfers.</p>
+
+            <p>Third, temporary intermediates still sit in an FP32 workspace arena rather than keeping an entire model on-chip, and the cooperative schedule pays a steep penalty once GEMMs dominate runtime. The clear next engineering step is not trying to out-GEMM cuBLAS inside one static cooperative kernel for every shape. It is a measured shape-aware dispatcher that fuses tiny launch-bound steps into a megakernel and hands GEMM-heavy steps back to Inductor.</p>
+
+            <section class="writing-post__notes" data-writing-endnotes aria-labelledby="article-notes">
+              <h2 id="article-notes">Notes</h2>
+              <ol>
+                <li><span class="writing-citation__note" id="cite-related">Adjacent inference-focused megakernel systems include <a href="https://github.com/HazyResearch/Megakernels">HazyResearch Megakernels</a>, <a href="https://github.com/megabake/megabake">MegaBake</a>, <a href="https://github.com/RightNow-AI/AutoMegaKernel">AutoMegaKernel</a>, and <a href="https://arxiv.org/abs/2512.22219">Mirage Persistent Kernel</a>.</span> <a class="writing-note-return" href="#note-ref-1" aria-label="Return to citation 1">↩</a></li>
+                <li><span class="writing-citation__note" id="cite-repo">Arya Somu, <a href="https://github.com/arpjw/trainkernel">TrainKernel</a> (v0.2.0, Apache 2.0): compiler source, CPU and GPU test suites, and raw JSON benchmark records.</span> <a class="writing-note-return" href="#note-ref-2" aria-label="Return to citation 2">↩</a></li>
+                <li><span class="writing-citation__note" id="cite-design">TrainKernel, <a href="https://github.com/arpjw/trainkernel/blob/main/docs/design.md">compiler design</a>: FX capture, pointwise inlining, interval arena planning, stage barriers, and direct vs. transactional state commits.</span> <a class="writing-note-return" href="#note-ref-3" aria-label="Return to citation 3">↩</a></li>
+                <li><span class="writing-citation__note" id="cite-profile">TrainKernel, <a href="https://github.com/arpjw/trainkernel/blob/main/results/a100-optimization/evidence/profile-tiny-v5.json">one-step A100 diagnostic profile</a> and <a href="https://github.com/arpjw/trainkernel/blob/main/results/a100-optimization/evidence/profile-tiny-v5.cu">generated CUDA source</a> (SHA-256 <code>8d0c118d...dcb8</code>).</span> <a class="writing-note-return" href="#note-ref-4" aria-label="Return to citation 4">↩</a></li>
+                <li><span class="writing-citation__note" id="cite-a100">TrainKernel, <a href="https://github.com/arpjw/trainkernel/blob/main/results/a100-optimization/README.md">A100 held-out report</a> and <a href="https://github.com/arpjw/trainkernel/blob/main/docs/a100-methodology.md">benchmark methodology</a>.</span> <a class="writing-note-return" href="#note-ref-5" aria-label="Return to citation 5">↩</a></li>
+                <li><span class="writing-citation__note" id="cite-h100">TrainKernel, <a href="https://github.com/arpjw/trainkernel/blob/main/results/h100-optimization/README.md">H100 held-out report</a> and <a href="https://github.com/arpjw/trainkernel/blob/main/docs/h100-methodology.md">H100 methodology</a>.</span> <a class="writing-note-return" href="#note-ref-6" aria-label="Return to citation 6">↩</a></li>
+                <li><span class="writing-citation__note" id="cite-cal">TrainKernel, <a href="https://github.com/arpjw/trainkernel/blob/main/results/h100-calibration/README.md">H100 calibration and rejected WGMMA schedules</a> on seed 20261025.</span> <a class="writing-note-return" href="#note-ref-7" aria-label="Return to citation 7">↩</a></li>
+                <li><span class="writing-citation__note" id="cite-ptx">NVIDIA, <a href="https://docs.nvidia.com/cuda/parallel-thread-execution/#asynchronous-warpgroup-level-matrix-instructions">PTX asynchronous warpgroup-level matrix instructions</a> and <a href="https://docs.nvidia.com/cuda/hopper-tuning-guide/">Hopper tuning guide</a>.</span> <a class="writing-note-return" href="#note-ref-8" aria-label="Return to citation 8">↩</a></li>
+                <li><span class="writing-citation__note" id="cite-release">TrainKernel, <a href="https://github.com/arpjw/trainkernel/blob/main/results/release-validation/README.md">independent A100 release validation</a>, including cold-cache setup timing and break-even amortization estimates.</span> <a class="writing-note-return" href="#note-ref-9" aria-label="Return to citation 9">↩</a></li>
+              </ol>
+            </section>
+
+            <p><a href="https://github.com/arpjw/trainkernel">Code and raw benchmark JSONs</a> · <a href="https://github.com/arpjw/trainkernel/blob/main/docs/design.md">Compiler design doc</a></p>
+          </div>
+        </div>
+
+        <section class="writing-post__cite" aria-labelledby="cite-this-essay">
+          <div class="writing-post__cite-header">
+            <h2 id="cite-this-essay">Cite this essay</h2>
+            <button class="writing-post__copy" type="button">Copy BibTeX</button>
+          </div>
+          <pre><code>@misc{somu2026trainkernel,
+  title  = {Compiling a Training Step Into One CUDA Kernel},
+  author = {Somu, Arya},
+  year   = {2026},
+  url    = {https://aryasomu.com/writing/compiling-a-training-step-into-one-kernel}
+}</code></pre>
+        </section>
+      </article>
+    </main>
+  </div>
+
+  <script src="article-technical.js"></script>
+</body>
+</html>
