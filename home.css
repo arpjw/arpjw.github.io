@@ -200,12 +200,6 @@ html:has(.home-page) { background: #f4f4f1; }
 }
 .home-list li a { width: fit-content; }
 .home-list li span { color: var(--home-faint); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.home-list li span.home-tb {
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.04em;
-  color: var(--home-muted);
-}
 
 @media (max-width: 36rem) {
   .home-page { font-size: 1rem; }
