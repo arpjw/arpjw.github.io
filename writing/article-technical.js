@@ -75,7 +75,7 @@
 
   // Move spec strip below the hero figure (Distill-style metadata bar)
   var spec = header.querySelector('.tech-spec');
-  var heroFig = header.querySelector('.pg-hero, .qg-hero');
+  var heroFig = header.querySelector('.pg-hero, .qg-hero, .tk-hero');
   if (spec && heroFig && spec.parentNode === header && heroFig.parentNode === header) {
     heroFig.insertAdjacentElement('afterend', spec);
   }
@@ -112,7 +112,7 @@
     });
   }
 
-  var eqs = Array.from(body.querySelectorAll('.pg-eq'));
+  var eqs = Array.from(body.querySelectorAll('.pg-eq, .tk-eq'));
   eqs.forEach(function (eq, idx) {
     eq.setAttribute('data-eq', '(' + (idx + 1) + ')');
   });
