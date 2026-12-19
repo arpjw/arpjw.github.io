@@ -358,7 +358,7 @@ loss, gradients, weights = compiled(weights, x, target)</code></pre>
                   <text class="tk-m" x="247" y="185" text-anchor="middle" style="fill:#fff">cutlass</text>
                   <text class="tk-m" x="538" y="185">28.93 μs</text>
 
-                  <text class="tk-s" x="108" y="214">Gray blocks: 11 Triton fused kernels (1.95–2.72 μs each). Rust block: 1 CUTLASS WMMA kernel (3.62 μs). Inter-kernel gaps excluded.</text>
+                  <text class="tk-s" x="0" y="216">Gray: 11 Triton kernels (1.95–2.72 μs each). Rust: 1 CUTLASS WMMA kernel (3.62 μs). Inter-kernel gaps excluded.</text>
                 </svg>
 
                 <!-- Narrow 340px SVG -->
@@ -487,7 +487,7 @@ loss, gradients, weights = compiled(weights, x, target)</code></pre>
 
                   <!-- Footer note -->
                   <line x1="0" y1="150" x2="600" y2="150" stroke="#eaeae4" stroke-width="1"/>
-                  <text class="tk-s" x="0" y="168">Calibration seed 20261025 only. WGMMA reg-A won the isolated 64×16×64 microprobe (3.84 vs. 4.08 μs) but doubled end-to-end latency.</text>
+                  <text class="tk-s" x="0" y="168">Seed 20261025. WGMMA reg-A won the 64×16×64 probe (3.84 vs. 4.08 μs) but regressed end-to-end.</text>
                 </svg>
 
                 <!-- Narrow 340px stacked -->
