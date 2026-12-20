@@ -1,0 +1,44 @@
+/* Article-specific apparatus, using the site's shared technical-note palette. */
+.mp-hero, .mp-explorer { width: 100%; border: 1px solid var(--border); border-radius: 6px; padding: 1rem; background: var(--writing-surface); }
+.writing-technical .mp-hero { margin: 2rem 0 0; text-align: left; }
+.mp-hero__grid, .mp-chart-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.15rem; }
+.mp-hero svg, .mp-chart-grid svg { display: block; width: 100%; height: auto; }
+.mp-chart__title { margin: 0 0 .5rem !important; font: 500 .77rem/1.3 var(--sans); color: var(--foreground); }
+.mp-hero svg text, .mp-chart-grid svg text { font: 10.5px var(--sans); fill: var(--body); }
+.mp-hero svg .mp-muted, .mp-chart-grid svg .mp-muted { fill: var(--muted); font-size: 9.5px; }
+.mp-grid { stroke: var(--border); stroke-width: 1; }
+.mp-axis { stroke: #b7b7af; stroke-width: 1; }
+.mp-bar-raw { fill: #a3a7a3; }
+.mp-bar-event { fill: var(--article-accent); }
+.mp-path { fill: none; stroke: var(--article-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.mp-dot { fill: var(--article-accent); }
+.mp-flat-dot { fill: #fff; stroke: var(--article-accent); stroke-width: 1.2; }
+.mp-controls { margin-bottom: 1.2rem; padding-bottom: .95rem; border-bottom: 1px solid var(--border); }
+.mp-controls[hidden] { display: none; }
+.mp-control-row { display: flex; align-items:center; gap:.7rem; margin-top: .5rem; }
+.mp-control-row input { min-width: 0; flex: 1; accent-color: var(--article-accent); }
+.mp-control-row output { min-width: 2ch; text-align: right; font: 500 .83rem var(--mono); color: var(--foreground); }
+.mp-label { font: 500 .8rem/1.35 var(--sans); color: var(--foreground); }
+.mp-reset { padding: .28rem .6rem; border: 1px solid var(--border); border-radius: 4px; background: #fff; font: .74rem var(--sans); color: var(--body); cursor:pointer; }
+.mp-reset:focus-visible, .mp-control-row input:focus-visible { outline: 2px solid var(--article-accent); outline-offset: 3px; }
+.mp-explorer__metrics { margin: 1rem 0 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .7rem; }
+.mp-explorer__metrics > div { border-top: 1px solid var(--border); padding: .6rem .1rem .2rem; }
+.mp-explorer__metrics dt { color: var(--muted); font: .72rem/1.4 var(--sans); margin: 0 0 .25rem; }
+.mp-explorer__metrics dd { font: 500 .88rem/1.4 var(--mono); margin: 0; color: var(--foreground); }
+.mp-explorer__metrics .mp-ratio { color: var(--article-accent); }
+.mp-explorer .mp-small { margin: .8rem 0 0 !important; font: .72rem/1.5 var(--sans); color: var(--muted); }
+.mp-equation { margin: 1.3rem 0; padding: .8rem 1rem; background: var(--writing-surface); border: 1px solid var(--border); border-radius: 6px; font: .94rem/1.9 var(--serif); overflow-x: auto; }
+.mp-equation > div { text-align:center; }
+.mp-equation sub, .mp-equation sup { font-size: 0.75em; }
+.mp-table { overflow-x: auto; margin: 1.2rem 0 .5rem; }
+.mp-table table { width:100%; border-collapse:collapse; font: .79rem/1.45 var(--sans); font-variant-numeric:tabular-nums; }
+.mp-table th, .mp-table td { padding: .55rem .5rem; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+.mp-table th:first-child, .mp-table td:first-child { text-align:left; padding-left:0; }
+.mp-table th { font-weight:500; color:var(--foreground); }
+.mp-table table.mp-trajectory td, .mp-table table.mp-trajectory th { padding:.5rem .35rem; }
+.mp-caption { font: .77rem/1.5 var(--sans) !important; color: var(--muted) !important; margin: .35rem 0 1.5rem !important; }
+.mp-bibtex { margin-top: 2rem; padding:1rem; border:1px solid var(--border); border-radius:6px; }
+.mp-bibtex pre { white-space: pre-wrap; overflow-wrap:anywhere; font: .75rem/1.5 var(--mono); }
+.mp-bibtex button { margin: 0 0 .4rem; }
+@media(max-width: 38rem) { .mp-hero__grid,.mp-chart-grid { grid-template-columns:1fr; } .mp-hero,.mp-explorer { padding:.8rem; } }
+@media(prefers-reduced-motion:reduce) { .mp-explorer * { transition:none !important; animation:none !important; } }
