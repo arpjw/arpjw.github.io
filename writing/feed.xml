@@ -7,6 +7,13 @@
     <language>en-us</language>
     <atom:link href="https://aryasomu.com/writing/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Manufacturing Predictability</title>
+      <link>https://aryasomu.com/writing/manufacturing-predictability</link>
+      <guid isPermaLink="true">https://aryasomu.com/writing/manufacturing-predictability</guid>
+      <pubDate>Sun, 20 Dec 2026 03:37:10 +0000</pubDate>
+      <description>How deduplication changes persistence error in prediction-market forecasting, with measured comparisons across Polymarket and Kalshi.</description>
+    </item>
+    <item>
       <title>Compiling a Training Step Into One CUDA Kernel</title>
       <link>https://aryasomu.com/writing/compiling-a-training-step-into-one-kernel</link>
       <guid isPermaLink="true">https://aryasomu.com/writing/compiling-a-training-step-into-one-kernel</guid>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../styles.css?v=compact-links">
+  <link rel="stylesheet" href="article.css">
+  <link rel="stylesheet" href="article-technical.css">
+  <link rel="stylesheet" href="manufacturing-predictability-assets/article.css">
+  <link rel="canonical" href="https://aryasomu.com/writing/manufacturing-predictability">
+  <link rel="alternate" type="application/rss+xml" title="Arya Somu Writing" href="https://aryasomu.com/writing/feed.xml">
+  <title>Manufacturing Predictability · Arya Somu</title>
+  <meta name="description" content="How deduplication changes persistence error in prediction-market forecasting, with measured comparisons across Polymarket and Kalshi.">
+  <meta property="og:title" content="Manufacturing Predictability · Arya Somu">
+  <meta property="og:description" content="How deduplication changes persistence error in prediction-market forecasting, with measured comparisons across Polymarket and Kalshi.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aryasomu.com/writing/manufacturing-predictability">
+  <meta property="og:site_name" content="Arya Somu">
+  <meta name="twitter:card" content="summary">
+</head>
+
+
+<body class="writing-page writing-article-page writing-technical"><div class="site writing-site"><main class="writing-article-main" id="top"><article class="writing-post"><div class="writing-post__content"><aside class="writing-rail"><a class="site-home-link" href="/">← Home</a><nav class="writing-toc" aria-label="On this page"><ul><li><a href="#introduction">The benchmark result</a></li><li><a href="#two-ways-to-index-the-same-market">Two ways to index the same market</a></li><li><a href="#the-mechanism-in-squared-error">The mechanism in squared error</a></li><li><a href="#trajectory-explorer">Interactive trajectory explorer</a></li><li><a href="#building-parity-u">Building PARITY-U</a></li><li><a href="#when-a-float-becomes-a-false-event">When a float becomes a false event</a></li><li><a href="#what-the-transformer-changes">What the Transformer changes</a></li><li><a href="#where-the-original-experiment-stops">Where the original experiment stops</a></li><li><a href="#revisiting-the-finding">Revisiting the finding</a></li></ul></nav></aside><div class="writing-post__body"><header class="writing-post__header"><div class="writing-post__meta"><span class="writing-post__volume">TB04</span></div><h1>Manufacturing Predictability</h1><p class="writing-post__dek">Removing consecutive duplicate prices changes the forecasting task. On Polymarket and Kalshi, it raised measured persistence RMSE by just over 10% and eliminated the baseline&#x27;s one-step directional accuracy by construction.</p><figure class="writing-figure mp-hero"><div class="mp-hero__grid"><div><p class="mp-chart__title">Polymarket · +10.20%</p><svg viewBox="0 0 320 111" role="img" aria-label="Polymarket: raw-tick RMSE 0.09622, price-change RMSE 0.10604; relative increase 10.20%"><line class="mp-grid" x1="75" y1="10" x2="75" y2="78"/><line class="mp-grid" x1="170" y1="10" x2="170" y2="78"/><line class="mp-grid" x1="265" y1="10" x2="265" y2="78"/><text x="68" y="26" text-anchor="end">Raw tick</text><rect class="mp-bar-raw" x="75" y="14" width="152.35" height="18" rx="2"/><text x="232.35" y="27">0.09622</text><text x="68" y="58" text-anchor="end">Event</text><rect class="mp-bar-event" x="75" y="46" width="167.90" height="18" rx="2"/><text x="247.90" y="59">0.10604</text><line class="mp-axis" x1="75" y1="78" x2="265" y2="78"/><text class="mp-muted" x="75" y="92" text-anchor="middle">0</text><text class="mp-muted" x="170" y="92" text-anchor="middle">0.06</text><text class="mp-muted" x="265" y="92" text-anchor="middle">0.12</text><text class="mp-muted" x="170" y="106" text-anchor="middle">Persistence RMSE</text></svg></div><div><p class="mp-chart__title">Kalshi · +10.76%</p><svg viewBox="0 0 320 111" role="img" aria-label="Kalshi: raw-tick RMSE 0.09928, price-change RMSE 0.10996; relative increase 10.76%"><line class="mp-grid" x1="75" y1="10" x2="75" y2="78"/><line class="mp-grid" x1="170" y1="10" x2="170" y2="78"/><line class="mp-grid" x1="265" y1="10" x2="265" y2="78"/><text x="68" y="26" text-anchor="end">Raw tick</text><rect class="mp-bar-raw" x="75" y="14" width="157.19" height="18" rx="2"/><text x="237.19" y="27">0.09928</text><text x="68" y="58" text-anchor="end">Event</text><rect class="mp-bar-event" x="75" y="46" width="174.10" height="18" rx="2"/><text x="254.10" y="59">0.10996</text><line class="mp-axis" x1="75" y1="78" x2="265" y2="78"/><text class="mp-muted" x="75" y="92" text-anchor="middle">0</text><text class="mp-muted" x="170" y="92" text-anchor="middle">0.06</text><text class="mp-muted" x="265" y="92" text-anchor="middle">0.12</text><text class="mp-muted" x="170" y="106" text-anchor="middle">Persistence RMSE</text></svg></div></div><figcaption data-fig="Overview">Corrected, as-constructed test-set comparisons from Table 2 of the submitted manuscript. Both grids retain different populations and observation horizons; this is an observed contrast, not a causal estimate.</figcaption></figure><dl class="tech-spec" aria-label="Benchmark summary"><div class="tech-spec__item"><dt>Benchmark</dt><dd>PARITY-U · 2 venues</dd></div><div class="tech-spec__item"><dt>Forecast task</dt><dd>30 → 10 observations</dd></div><div class="tech-spec__item"><dt>Polymarket</dt><dd>+10.20% RMSE</dd></div><div class="tech-spec__item"><dt>Kalshi</dt><dd>+10.76% RMSE</dd></div></dl></header><details class="writing-toc-mobile"><summary>In this article</summary><nav aria-label="On this page"><ul><li><a href="#introduction">The benchmark result</a></li><li><a href="#two-ways-to-index-the-same-market">Two ways to index the same market</a></li><li><a href="#the-mechanism-in-squared-error">The mechanism in squared error</a></li><li><a href="#trajectory-explorer">Interactive trajectory explorer</a></li><li><a href="#building-parity-u">Building PARITY-U</a></li><li><a href="#when-a-float-becomes-a-false-event">When a float becomes a false event</a></li><li><a href="#what-the-transformer-changes">What the Transformer changes</a></li><li><a href="#where-the-original-experiment-stops">Where the original experiment stops</a></li><li><a href="#revisiting-the-finding">Revisiting the finding</a></li></ul></nav></details><p class="writing-post__lead" id="introduction">On Polymarket, removing successive unchanged prices increased the RMSE of a persistence baseline from 0.09622 to 0.10604. On Kalshi, the same preprocessing decision moved it from 0.09928 to 0.10996. Neither measurement required training a model. We had changed the time index of the series and, with it, the difficulty of the forecasting task.</p>
+<p>I encountered this while working with <a href="https://brucenh.com/">Bruce Nshuti Hirwa</a> on PARITY-U, a benchmark for forecasting the evolution of prediction-market prices. We submitted the resulting paper, <em><a href="https://aryasomu.com/papers/manufactured-skill-in-prediction-market-forecasting.pdf">Manufactured Skill in Prediction-Market Forecasting</a></em>, to ICAIF 2026. It was not accepted.<span class="writing-citation"><a class="writing-citation__mark" id="note-ref-1" href="#cite-manufactured-skill" aria-label="Citation 1">1</a></span> Some of the reviewers' methodological objections have stayed with me, particularly because of how much our approach to experimental design has changed at Laplace Research since.</p>
+<p>I want to revisit the mechanism here and separate the result I am still confident in from the questions our original experiments left open.</p>
+<h2 id="two-ways-to-index-the-same-market">Two ways to index the same market</h2>
+<p>A resolved prediction market ends with an observable outcome, but the object we studied was its price trajectory before resolution. Given a context of 30 observed prices, PARITY-U asks a model to predict the next 10. The question is whether the previous price history contains useful information about subsequent prices, not whether a model can predict the underlying event better than the market.</p>
+<p>Suppose a feed records the following eight prices:</p>
+<p><strong>Figure 1. One trajectory, two observation grids</strong></p>
+<div aria-label="Illustrative observation grid" class="mp-table" role="region" tabindex="0"><table class="mp-trajectory">
+<thead>
+<tr>
+<th scope="col">Original observation index</th>
+<th scope="col" style="text-align:right">1</th>
+<th scope="col" style="text-align:right">2</th>
+<th scope="col" style="text-align:right">3</th>
+<th scope="col" style="text-align:right">4</th>
+<th scope="col" style="text-align:right">5</th>
+<th scope="col" style="text-align:right">6</th>
+<th scope="col" style="text-align:right">7</th>
+<th scope="col" style="text-align:right">8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Price</th>
+<td style="text-align:right">0.45</td>
+<td style="text-align:right">0.45</td>
+<td style="text-align:right">0.45</td>
+<td style="text-align:right">0.46</td>
+<td style="text-align:right">0.46</td>
+<td style="text-align:right">0.44</td>
+<td style="text-align:right">0.44</td>
+<td style="text-align:right">0.45</td>
+</tr>
+<tr>
+<th scope="row">Retained after deduplication</th>
+<td style="text-align:right">0.45</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">0.46</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">0.44</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">0.45</td>
+</tr>
+<tr>
+<th scope="row">New event index</th>
+<td style="text-align:right">1</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">4</td>
+</tr>
+</tbody>
+</table></div>
+<p class="mp-caption"><em>Illustrative prices, not a sampled market. Removing repeated observations preserves the sequence of price moves but changes which original observations are adjacent.</em></p>
+<p>One way to represent the series is to discard consecutive duplicates. For a one-dimensional NumPy array <code>prices</code>, the simplest implementation is almost trivial:</p>
+<pre><code class="language-python">import numpy as np
+
+keep = np.r_[True, prices[1:] != prices[:-1]]
+events = prices[keep]
+</code></pre>
+<p>The resulting sequence is <code>[0.45, 0.46, 0.44, 0.45]</code>. It is a useful representation if the question concerns subsequent price-change events. It is a different representation from the original feed, and the distinction becomes important when we score a model against persistence.</p>
+<p>Consider a one-step persistence forecast, <span class="mp-inline-math">p̂<sub>t+1</sub> = p<sub>t</sub></span>. Its predicted increment is always zero. On the original grid, its three-way directional accuracy (down, flat, up) is the fraction of observed transitions with no price change. On the deduplicated grid, every adjacent price differs from the previous one. Zero is no longer a possible realized direction, so persistence scores exactly zero.</p>
+<p>No model has learned anything. We have conditioned the evaluation on an event that makes the baseline's prediction incorrect.</p>
+<h2 id="the-mechanism-in-squared-error">The mechanism in squared error</h2>
+<p>The change in one-step RMSE is equally direct. Write <span class="mp-inline-math">Δ<sub>t</sub> = p<sub>t+1</sub> − p<sub>t</sub></span>, let <span class="mp-inline-math">n</span> be the number of original transitions, and let <span class="mp-inline-math">m</span> be the number of nonzero increments. For <span class="mp-inline-math">m &gt; 0</span>, the raw and change-event errors are</p>
+<div aria-label="MSE raw is sum of all squared increments divided by n; MSE event is sum of nonzero squared increments divided by m" class="mp-equation" role="math"><div>MSE<sub>raw</sub> = (1/n) ∑<sub>t=1</sub><sup>n</sup> Δ<sub>t</sub><sup>2</sup></div><div>MSE<sub>event</sub> = (1/m) ∑<sub>t: Δₜ ≠ 0</sub> Δ<sub>t</sub><sup>2</sup></div></div>
+<p>Both sums contain the same squared nonzero price changes. If <span class="mp-inline-math">r = m/n</span>, then</p>
+<div aria-label="RMSE event divided by RMSE raw equals one over square root of r" class="mp-equation" role="math"><div>RMSE<sub>event</sub> / RMSE<sub>raw</sub> = 1/√r</div></div>
+<p>In Figure 1, three of seven transitions move. The sum of squared persistence errors is 0.0006 on either grid, giving the following comparison.</p>
+<div aria-label="Article data table 1" class="mp-table" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">One-step persistence</th>
+<th scope="col" style="text-align:right">Original grid</th>
+<th scope="col" style="text-align:right">Event grid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Scored transitions</th>
+<td style="text-align:right">7</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<th scope="row">Directional accuracy</th>
+<td style="text-align:right">57.1%</td>
+<td style="text-align:right">0.0%</td>
+</tr>
+<tr>
+<th scope="row">RMSE</th>
+<td style="text-align:right">0.00926</td>
+<td style="text-align:right">0.01414</td>
+</tr>
+<tr>
+<th scope="row">Relative RMSE</th>
+<td style="text-align:right">1.000×</td>
+<td style="text-align:right">1.528×</td>
+</tr>
+</tbody>
+</table></div>
+<p class="mp-caption"><em>Table 1. For this fixed sequence of increments, the 52.8% increase is entirely accounted for by the denominator.</em></p>
+<p>This identity is specific to one-step persistence with the same retained increments. A ten-step persistence forecast holds the last context price constant across all ten targets; it does not incur the sum of the ten one-step squared errors. The one-step identity explains the simplest version of the effect without establishing its magnitude for the multi-step task.</p>
+<h2 id="trajectory-explorer">Interactive trajectory explorer</h2>
+<p>Keep the three nonzero increments fixed, and insert unchanged observations into the original grid. Each added flat tick changes the number of predictions scored without changing the sequence of genuine moves.</p>
+<figure aria-describedby="mp-explorer-caption" class="writing-figure"><div class="mp-explorer" data-mp-explorer=""><div class="mp-controls" hidden=""><label class="mp-label" for="mp-flat">Unchanged observations inserted</label><div class="mp-control-row"><input id="mp-flat" max="24" min="0" step="1" type="range" value="4"/><output data-mp="flat" for="mp-flat">4</output><button class="mp-reset" data-mp-reset="" type="button">Reset</button></div></div>
+<div class="mp-chart-grid"><div><p class="mp-chart__title">Original observations</p><svg aria-label="Original observations: 0.45, 0.45, 0.45, 0.46, 0.46, 0.44, 0.44, 0.45" data-mp-chart="raw" role="img" viewbox="0 0 334 155"><title>Original observation grid</title><line class="mp-grid" x1="44" x2="310" y1="125" y2="125"></line><text class="mp-muted" text-anchor="end" x="39" y="129">0.43</text><line class="mp-grid" x1="44" x2="310" y1="100" y2="100"></line><text class="mp-muted" text-anchor="end" x="39" y="104">0.44</text><line class="mp-grid" x1="44" x2="310" y1="75" y2="75"></line><text class="mp-muted" text-anchor="end" x="39" y="79">0.45</text><line class="mp-grid" x1="44" x2="310" y1="50" y2="50"></line><text class="mp-muted" text-anchor="end" x="39" y="54">0.46</text><line class="mp-grid" x1="44" x2="310" y1="25" y2="25"></line><text class="mp-muted" text-anchor="end" x="39" y="29">0.47</text><line class="mp-axis" x1="44" x2="310" y1="125" y2="125"></line><text class="mp-muted" text-anchor="middle" x="44" y="139">1</text><text class="mp-muted" data-end-label="" text-anchor="middle" x="310" y="139">8</text><text class="mp-muted" text-anchor="middle" x="177" y="152">Observation index</text><polyline class="mp-path" data-price-line="" points="44.00,75.00 82.00,75.00 120.00,75.00 158.00,50.00 196.00,50.00 234.00,100.00 272.00,100.00 310.00,75.00"></polyline><g data-price-points=""><circle class="mp-dot" cx="44.00" cy="75.00" r="3.7"></circle><circle class="mp-flat-dot" cx="82.00" cy="75.00" r="3.7"></circle><circle class="mp-flat-dot" cx="120.00" cy="75.00" r="3.7"></circle><circle class="mp-dot" cx="158.00" cy="50.00" r="3.7"></circle><circle class="mp-flat-dot" cx="196.00" cy="50.00" r="3.7"></circle><circle class="mp-dot" cx="234.00" cy="100.00" r="3.7"></circle><circle class="mp-flat-dot" cx="272.00" cy="100.00" r="3.7"></circle><circle class="mp-dot" cx="310.00" cy="75.00" r="3.7"></circle></g></svg></div><div><p class="mp-chart__title">Price-change events</p><svg aria-label="Price-change events: 0.45, 0.46, 0.44, 0.45" data-mp-chart="events" role="img" viewbox="0 0 334 155"><title>Price-change event grid</title><line class="mp-grid" x1="44" x2="310" y1="125" y2="125"></line><text class="mp-muted" text-anchor="end" x="39" y="129">0.43</text><line class="mp-grid" x1="44" x2="310" y1="100" y2="100"></line><text class="mp-muted" text-anchor="end" x="39" y="104">0.44</text><line class="mp-grid" x1="44" x2="310" y1="75" y2="75"></line><text class="mp-muted" text-anchor="end" x="39" y="79">0.45</text><line class="mp-grid" x1="44" x2="310" y1="50" y2="50"></line><text class="mp-muted" text-anchor="end" x="39" y="54">0.46</text><line class="mp-grid" x1="44" x2="310" y1="25" y2="25"></line><text class="mp-muted" text-anchor="end" x="39" y="29">0.47</text><line class="mp-axis" x1="44" x2="310" y1="125" y2="125"></line><text class="mp-muted" text-anchor="middle" x="44" y="139">1</text><text class="mp-muted" data-end-label="" text-anchor="middle" x="310" y="139">4</text><text class="mp-muted" text-anchor="middle" x="177" y="152">Event index</text><polyline class="mp-path" data-price-line="" points="44.00,75.00 132.67,50.00 221.33,100.00 310.00,75.00"></polyline><g data-price-points=""><circle class="mp-dot" cx="44.00" cy="75.00" r="3.7"></circle><circle class="mp-dot" cx="132.67" cy="50.00" r="3.7"></circle><circle class="mp-dot" cx="221.33" cy="100.00" r="3.7"></circle><circle class="mp-dot" cx="310.00" cy="75.00" r="3.7"></circle></g></svg></div></div>
+<dl aria-live="polite" class="mp-explorer__metrics"><div><dt>Raw transitions · events</dt><dd><span data-mp="raw-n">7</span> · <span data-mp="event-n">3</span></dd></div><div><dt>Fraction of nonzero moves</dt><dd data-mp="r">42.9%</dd></div><div><dt>Raw directional accuracy</dt><dd data-mp="raw-dir">57.1%</dd></div><div><dt>Event directional accuracy</dt><dd data-mp="event-dir">0.0%</dd></div><div><dt>Raw one-step RMSE</dt><dd data-mp="raw-rmse">0.00926</dd></div><div><dt>Event one-step RMSE</dt><dd data-mp="event-rmse">0.01414</dd></div><div><dt>RMSE ratio (event / raw)</dt><dd class="mp-ratio" data-mp="ratio">1.528×</dd></div><div><dt>Relative RMSE increase</dt><dd class="mp-ratio" data-mp="delta">+52.8%</dd></div></dl>
+<p class="mp-small">Illustrative prices only; the horizontal axes are sequence indices, not elapsed time. Each move is forecast independently by a one-step persistence baseline. No model training or historical market data is involved.</p><noscript><p class="mp-small">JavaScript is disabled; the plots and metrics show the default four unchanged observations.</p></noscript></div><figcaption data-fig="Figure 2" id="mp-explorer-caption">The event grid retains exactly the same three increments as the raw grid. Add unchanged observations to lower its raw one-step RMSE while event RMSE stays constant.</figcaption></figure><h2 id="building-parity-u">Building PARITY-U</h2>
+<p>We constructed the original benchmark from resolved Polymarket and Kalshi markets. The Polymarket construction sampled 100,000 windows on each grid, with one window per outcome and deterministic hash-based selection. Each window contained <span class="mp-inline-math">C = 30</span> context observations and <span class="mp-inline-math">H = 10</span> target observations; the original model experiments used a 70/15/15 market-ID split.</p>
+<p>Table 2 reproduces the corrected persistence RMSEs from the manuscript. The raw-tick grid retains unchanged observations. The event grid removes them.</p>
+<div aria-label="Article data table 2" class="mp-table" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Venue</th>
+<th scope="col" style="text-align:right">Raw-tick grid</th>
+<th scope="col" style="text-align:right">Price-change grid</th>
+<th scope="col" style="text-align:right">Relative ΔRMSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Polymarket</th>
+<td style="text-align:right">0.09622</td>
+<td style="text-align:right">0.10604</td>
+<td style="text-align:right">+10.20%</td>
+</tr>
+<tr>
+<th scope="row">Kalshi</th>
+<td style="text-align:right">0.09928</td>
+<td style="text-align:right">0.10996</td>
+<td style="text-align:right">+10.76%</td>
+</tr>
+</tbody>
+</table></div>
+<p class="mp-caption"><em>Table 2. Multi-step persistence error on the originally constructed test sets, after the price-normalization correction. The two grids represent different observation horizons and eligible populations. Source: original manuscript, Table 2.</em></p>
+<p>The venue-level increases differ by only 0.56 percentage points. The comparison looked like a useful replication, but it mixed two effects. Deduplication changes the index within a market and reduces the number of observations available to form a window. Requiring 40 observations leaves 245,059 eligible Polymarket outcomes on the event grid against 321,021 on the raw-tick grid. The independently selected sets of 100,000 windows share only 76,387 outcome identities.</p>
+<p>Restricting the comparison to that intersection changed the estimate substantially:</p>
+<div aria-label="Article data table 3" class="mp-table" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Polymarket comparison</th>
+<th scope="col" style="text-align:right">Raw-tick RMSE</th>
+<th scope="col" style="text-align:right">Event RMSE</th>
+<th scope="col" style="text-align:right">Relative ΔRMSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">As constructed</th>
+<td style="text-align:right">0.09622</td>
+<td style="text-align:right">0.10604</td>
+<td style="text-align:right">+10.20%</td>
+</tr>
+<tr>
+<th scope="row">Matched outcomes</th>
+<td style="text-align:right">0.08268</td>
+<td style="text-align:right">0.10530</td>
+<td style="text-align:right">+27.36%</td>
+</tr>
+</tbody>
+</table></div>
+<p class="mp-caption"><em>Table 3. Source: original manuscript, Table 3. Matching the population does not align the windows in physical time.</em></p>
+<p>We made the 27.36% figure a headline result in the original paper. I would not describe it as a causal estimate today. Our window offset was a function of series length, so the two extractions could begin at different points in the same market. Ten observed ticks and ten nonzero price events also need not cover the same amount of elapsed time. Matching the outcome identity fixes neither condition.</p>
+<p>The observation is still useful: it shows how sensitive the measured persistence error was to a plausible alternative benchmark construction. Isolating the contribution of each construction decision requires another experiment.</p>
+<h2 id="when-a-float-becomes-a-false-event">When a float becomes a false event</h2>
+<p>Our first Polymarket run produced a smaller as-built RMSE increase than Kalshi: 6.58% against 10.76%. Inspecting the retained increments exposed a more mundane explanation than a difference in market microstructure.</p>
+<p>A nominal quote at 0.45 could appear in the source as approximately <code>0.449999958</code>. Converting such values to <code>float32</code> could place economically identical prices at adjacent representable values. The equality comparison in the deduplication code would then retain a transition with effectively no price movement.</p>
+<div aria-label="Article data table 4" class="mp-table" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Absolute increment</th>
+<th scope="col" style="text-align:right">Share of retained events (before correction)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">≤ <span class="mp-inline-math">10<sup>−7</sup></span></th>
+<td style="text-align:right">7.58%</td>
+</tr>
+<tr>
+<th scope="row">≤ <span class="mp-inline-math">10<sup>−6</sup></span></th>
+<td style="text-align:right">11.74%</td>
+</tr>
+<tr>
+<th scope="row">≤ <span class="mp-inline-math">10<sup>−3</sup></span></th>
+<td style="text-align:right">16.45%</td>
+</tr>
+</tbody>
+</table></div>
+<p class="mp-caption"><em>Table 4. Cumulative shares on the original Polymarket event-grid test set. The modal genuine price increment was 0.01. Source: original manuscript, Table 4.</em></p>
+<p>Rounding prices to six decimal places before deduplication reduced the residual incidence of these numerical moves. The Polymarket as-built RMSE contrast increased from 6.58% to 10.20%; Kalshi, whose processed feed was already on its quote grid, remained at 10.76%.</p>
+<p>That was a useful debugging exercise. The discrepancy appeared to be a property of the two markets, when at least part of it came from our implementation. Normalizing precision should be a feed-specific choice backed by the distribution of genuine price increments. Applying the same numerical tolerance blindly to both venues would not establish that the resulting events have the same economic meaning.</p>
+<h2 id="what-the-transformer-changes">What the Transformer changes</h2>
+<p>We trained a small residual Transformer to predict departures from persistence rather than treating model architecture as the main contribution. On Polymarket, the reported mean RMSE improvements over persistence were 0.00196 on the event grid and 0.00102 on the raw-tick grid. Kalshi exhibited the same direction of improvement under the original protocol.</p>
+<p>The event-grid model had the larger absolute improvement, but its baseline also faced a different prediction task. A larger gap from persistence on one grid does not establish that the learned model captures more economically useful information on that grid.</p>
+<p>The aggregate results concealed a second distinction. On Polymarket's raw-tick grid, the relative RMSE gain was concentrated in the volatile tercile (−2.25%); on quiescent trajectories the model performed worse than persistence (+7.50%). Gains weakened at longer forecast horizons, contrary to our initial expectation, and did not translate into an appreciable MAE improvement. These are observations conditional on our original evaluation design, not evidence that we found a generalizable trading signal.</p>
+<h2 id="where-the-original-experiment-stops">Where the original experiment stops</h2>
+<p>There are several parts of the experiment I would not leave as they were if we submitted the paper again.</p>
+<p>First, our market-ID split allowed related contracts on the same event to occur in different partitions. We identified that leakage channel and constructed a family-disjoint builder, but the reported model weights were still trained and evaluated on the original market-ID split. We did not measure how the small learned gains would change under the stricter split or on a chronological holdout.</p>
+<p>Second, related instruments are also dependent observations for the purposes of uncertainty estimation. I would cluster the bootstrap at the event-family level. The original trajectory-level intervals do not fully address that dependence.</p>
+<p>Third, I would hold forecast origins fixed when comparing observation grids and separately evaluate fixed elapsed-time and fixed event-count horizons. Those tests answer different questions. Timestamp ties would also need an explicit, reproducible ordering rule; an adjacency-based transformation is only as reliable as the ordering of its input.</p>
+<p>Finally, a stronger model comparison needs simple linear and autoregressive baselines, a single frozen dataset version, and directly measured signed returns for any economic analysis. My confidence in the one-step result does not depend on the Transformer surviving those tests. My confidence in the Transformer result does.</p>
+<h2 id="revisiting-the-finding">Revisiting the finding</h2>
+<p>Since submitting the paper to ICAIF, we've worked on <a href="https://laplaceresearch.org/tarot-draw/">Tarot-Draw</a>, <a href="https://convictionbench.org">ConvictionBench</a>, and other projects at Laplace. Those experiments tackle different questions, but they have made me more attentive to the distance between the behavior a metric measures and the capability we hope to learn from it. A model that does better on one benchmark can simultaneously become worse at another behavior we care about. A poorly chosen comparison can make it difficult to distinguish those possibilities.</p>
+<p>I wish <em>Manufactured Skill</em> had been accepted, and I still think the methodological observation was worth publishing. At the same time, the reviewers identified controls that I now consider essential to the empirical claims. I would rather have the stricter evaluation erase the learned gain than preserve it through a weaker protocol.</p>
+<p>For anyone building an irregularly sampled forecasting benchmark, there is a quick audit worth running before comparing models: measure the frequency of zero increments, evaluate persistence on both candidate grids, and check whether the population, forecast origin, and actual target horizon change together with the representation. Our paper also describes <code>parity-check</code>, a diagnostic for comparing persistence error across observation grids.</p>
+<p>Event-time forecasting is not inherently a flawed task. The danger is assigning a model credit for predictability without first understanding how the representation changed the task itself. The interesting result from PARITY-U is not the amount by which one Transformer improved upon persistence. It is that a substantial change in measured baseline performance can occur before the Transformer ever sees a training example.</p>
+<section class="writing-post__notes" data-writing-endnotes aria-labelledby="article-notes"><h2 id="article-notes">Notes</h2><ol><li><span class="writing-citation__note" id="cite-manufactured-skill"><a href="https://brucenh.com/">Bruce Nshuti Hirwa</a> and Arya Somu, <a href="https://aryasomu.com/papers/manufactured-skill-in-prediction-market-forecasting.pdf"><em>Manufactured Skill in Prediction-Market Forecasting</em></a> (2026), Laplace Research. Submitted manuscript; not an ICAIF proceedings publication. Sections 3–5 cover benchmark construction and the deduplication effect, Sections 6 and 10 discuss the split and reproducibility limitations, and Sections 8–9 report the learned and economic results. The empirical tables in this article reproduce reported values; they are not new experimental runs. Figure 1, Table 1, and the one-step derivation are illustrative analysis added for this article.</span> <a class="writing-note-return" href="#note-ref-1" aria-label="Return to citation 1">↩</a></li></ol></section><p><a href="/papers/manufactured-skill-in-prediction-market-forecasting.pdf">Read the manuscript</a> · <a href="https://laplaceresearch.org/">Laplace Research</a></p></div></div><section class="writing-post__cite" aria-labelledby="cite-this-essay"><div class="writing-post__cite-header"><h2 id="cite-this-essay">Cite this essay</h2><button class="writing-post__copy" type="button">Copy BibTeX</button></div><pre><code>@misc{somu2026manufacturingpredictability,
+  title  = {Manufacturing Predictability},
+  author = {Somu, Arya},
+  year   = {2026},
+  url    = {https://aryasomu.com/writing/manufacturing-predictability}
+}</code></pre></section></article></main></div><script src="article-technical.js"></script><script src="manufacturing-predictability-assets/explorer.js"></script></body></html>
