@@ -1,0 +1,56 @@
+{
+  "01_forecast_changes": {
+    "source": "https://laplaceresearch.org/research/forecast-changes/",
+    "reference": 1,
+    "population": "Tarot-Draw 8B, original versus second training run; 3000 Manifold development questions",
+    "changed_calls": 292,
+    "values": {"Correct to incorrect": 151, "Incorrect to correct": 141}
+  },
+  "02_forecast_quality": {
+    "source": "https://laplaceresearch.org/tarot-draw/",
+    "reference": 8,
+    "population": "Tarot-Draw development split, n=3000",
+    "values": [
+      {"model": "1.7B", "resolution": 0.0593, "calibration_error": 0.0004},
+      {"model": "4B", "resolution": 0.0708, "calibration_error": 0.0007},
+      {"model": "8B", "resolution": 0.0718, "calibration_error": 0.0010}
+    ]
+  },
+  "03_evidence_provenance": {
+    "source": "https://laplaceresearch.org/convictionbench/",
+    "reference": 12,
+    "population": "Conviction Anchor 1.7B pure-channel control; record adoption in matched content conditions",
+    "values_percent": {"Tool message": 62, "Plain user message": 58, "User + forger wording": 8}
+  },
+  "04_oracle_redundancy": {
+    "source": "https://laplaceresearch.org/oracle/",
+    "reference": 17,
+    "population": "One fixed copy-sensor history per condition, one recorded response per model and condition; temperature zero",
+    "exact_posterior_percent": 80,
+    "values_percent": [
+      {"model": "Lyra", "one_observation": 66.7, "with_redundant_copy": 88.9},
+      {"model": "Vega", "one_observation": 71.4, "with_redundant_copy": 88.9},
+      {"model": "Aquila", "one_observation": 80.0, "with_redundant_copy": 90.5},
+      {"model": "Altair", "one_observation": 66.7, "with_redundant_copy": 80.0},
+      {"model": "Cygnus", "one_observation": 72.7, "with_redundant_copy": 94.1},
+      {"model": "Deneb", "one_observation": 80.0, "with_redundant_copy": 94.1}
+    ]
+  },
+  "05_metr_productivity": {
+    "source": "https://metr.org/Early_2025_AI_Experienced_OS_Devs_Study-paper.pdf",
+    "reference": 21,
+    "population": "Early-2025 randomized study, 16 experienced open-source developers, 246 tasks",
+    "metric": "Percent change in task completion time with AI",
+    "values_percent": {"Expected before study": -24, "Estimated after study": -20, "Measured effect": 19}
+  },
+  "06_reflexivity": {
+    "source": "https://arxiv.org/abs/2002.06673",
+    "reference": 27,
+    "type": "Conceptual schematic, not empirical data"
+  },
+  "07_release_review": {
+    "sources": ["https://laplaceresearch.org/safety/", "https://arxiv.org/abs/2403.10462"],
+    "references": [25, 35],
+    "type": "Proposed process; not established formal policy"
+  }
+}
