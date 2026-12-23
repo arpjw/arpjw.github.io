@@ -1,0 +1,48 @@
+/* Article-local additions. The editorial layout and palette remain shared. */
+.lap-article .writing-post__body > p.writing-post__lead {
+  display: flow-root;
+}
+.lap-article .writing-post__body > p.writing-post__lead.editorial-drop-cap::first-letter {
+  font-size: 3.3rem;
+  line-height: 1;
+  margin-top: 0.08rem;
+  margin-right: 0.16em;
+  margin-bottom: 0;
+}
+.lap-figure .wa-art .wa-t { font-size: 13px; }
+.lap-figure .wa-art .wa-s, .lap-figure .wa-art .wa-v { font-size: 12px; }
+.lap-figure .wa-art .wa-m { font-size: 11px; }
+.lap-neutral { fill: #777b79; }
+.lap-dot { fill: var(--article-accent); stroke: var(--article-accent); stroke-width: 1.5; }
+.lap-dot--initial { fill: #fafafa; }
+.lap-pair { stroke: #8caaa9; stroke-width: 1.5; }
+.lap-reference { stroke: var(--article-accent); stroke-width: 1; stroke-dasharray: 3 4; }
+.lap-arrow { stroke: #8a9695; stroke-width: 1; fill: none; }
+.lap-figure .writing-figure__head { align-items: baseline; }
+.lap-figure .wa-art { background: #fafafa; }
+.lap-data { margin-top: 0.65rem; color: var(--muted); font: 0.8rem/1.5 var(--sans); }
+.lap-data summary { width: fit-content; cursor: pointer; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+.lap-data table { width: 100%; margin-block: 0.75rem; border-collapse: collapse; font: inherit; font-variant-numeric: tabular-nums; }
+.lap-data caption { text-align: left; margin-bottom: 0.5rem; }
+.lap-data th, .lap-data td { padding: 0.45rem 0.3rem; text-align: right; border-bottom: 1px solid var(--border); font-weight: 400; }
+.lap-data th:first-child { text-align: left; }
+.lap-data thead th { font-weight: 500; }
+.lap-data p { margin: 0.65rem 0; }
+.lap-note-returns { white-space: normal; }
+.lap-article .writing-note-return { color: var(--article-accent); }
+.lap-cite-status { color: var(--muted); font-size: 0.875rem; }
+.lap-article:not(.lap-has-js) .writing-toc-mobile { display: block !important; }
+.lap-article :focus-visible { outline: 2px solid var(--article-accent); outline-offset: 4px; }
+@media (max-width: 30rem) {
+  .lap-figure .writing-figure__head { display: block; }
+  .lap-figure .writing-figure__label { display: block; margin-bottom: 0.25rem; }
+  .lap-figure .wa-art { padding: 1rem 0.65rem; }
+}
+@media print {
+  .lap-article .writing-toc-mobile { display: none !important; }
+  .lap-data { display: none; }
+  .lap-figure .wa-art .wa-wide { display: block; }
+  .lap-figure .wa-art .wa-narrow { display: none; }
+  .lap-figure .wa-art { border: 0; padding: 0; background: white; }
+  .lap-article .writing-citation__note { break-inside: avoid; }
+}
