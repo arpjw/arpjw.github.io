@@ -1,2 +1,8 @@
 .claude/
 .DS_Store
+
+node_modules/
+dist/
+.preview-dist/
+.astro/
+review/

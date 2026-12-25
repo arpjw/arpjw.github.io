@@ -1,0 +1,549 @@
+{
+  "scale": [
+    {
+      "count": 100,
+      "runs": 3,
+      "database_mib": 0.37109375,
+      "ingest_per_second": 4298.671710441474,
+      "insert_p95_ms": 0.301792,
+      "search_p50_ms": 0.286167,
+      "search_p95_ms": 0.319041,
+      "search_p99_ms": 0.34683400000000003,
+      "context_p95_ms": 0.683791,
+      "reopened_p95_ms": 0.474875,
+      "open_p95_ms": 0.746375,
+      "violations": 0.0
+    },
+    {
+      "count": 1000,
+      "runs": 3,
+      "database_mib": 1.83203125,
+      "ingest_per_second": 4851.2956597883385,
+      "insert_p95_ms": 0.291292,
+      "search_p50_ms": 0.700875,
+      "search_p95_ms": 0.7535419999999999,
+      "search_p99_ms": 0.782333,
+      "context_p95_ms": 1.534083,
+      "reopened_p95_ms": 1.182125,
+      "open_p95_ms": 0.683458,
+      "violations": 0.0
+    },
+    {
+      "count": 10000,
+      "runs": 3,
+      "database_mib": 16.23828125,
+      "ingest_per_second": 4221.486553329276,
+      "insert_p95_ms": 0.30541599999999997,
+      "search_p50_ms": 5.819666000000001,
+      "search_p95_ms": 6.143415999999999,
+      "search_p99_ms": 6.867542,
+      "context_p95_ms": 12.418999999999999,
+      "reopened_p95_ms": 6.301083,
+      "open_p95_ms": 0.767333,
+      "violations": 0.0
+    },
+    {
+      "count": 50000,
+      "runs": 3,
+      "database_mib": 80.4453125,
+      "ingest_per_second": 3829.1021793436066,
+      "insert_p95_ms": 0.317333,
+      "search_p50_ms": 28.299708,
+      "search_p95_ms": 29.713834000000002,
+      "search_p99_ms": 30.59375,
+      "context_p95_ms": 57.633667,
+      "reopened_p95_ms": 29.010583,
+      "open_p95_ms": 0.829875,
+      "violations": 0.0
+    },
+    {
+      "count": 100000,
+      "runs": 3,
+      "database_mib": 161.04296875,
+      "ingest_per_second": 3654.617370355247,
+      "insert_p95_ms": 0.327292,
+      "search_p50_ms": 55.95375,
+      "search_p95_ms": 57.905249999999995,
+      "search_p99_ms": 63.442541000000006,
+      "context_p95_ms": 114.897333,
+      "reopened_p95_ms": 56.818042,
+      "open_p95_ms": 0.818125,
+      "violations": 0.0
+    }
+  ],
+  "concurrency": [
+    {
+      "readers": 1,
+      "writers": 1,
+      "runs": 3,
+      "operations_per_second": 2601.5794839678333,
+      "errors": 0,
+      "row_count_mismatches": 0,
+      "read_p95_ms": 1.0323330000000002,
+      "read_samples": 1200,
+      "write_p95_ms": 0.618833,
+      "write_samples": 1200
+    },
+    {
+      "readers": 4,
+      "writers": 1,
+      "runs": 3,
+      "operations_per_second": 4242.254665372186,
+      "errors": 0,
+      "row_count_mismatches": 0,
+      "read_p95_ms": 1.9644160000000002,
+      "read_samples": 4800,
+      "write_p95_ms": 0.723792,
+      "write_samples": 1200
+    },
+    {
+      "readers": 4,
+      "writers": 4,
+      "runs": 3,
+      "operations_per_second": 3427.8287821176646,
+      "errors": 0,
+      "row_count_mismatches": 0,
+      "read_p95_ms": 4.867792000000001,
+      "read_samples": 4800,
+      "write_p95_ms": 1.0820420000000002,
+      "write_samples": 4800
+    },
+    {
+      "readers": 8,
+      "writers": 2,
+      "runs": 3,
+      "operations_per_second": 3790.6854566255033,
+      "errors": 0,
+      "row_count_mismatches": 0,
+      "read_p95_ms": 5.798541,
+      "read_samples": 9600,
+      "write_p95_ms": 4.303791,
+      "write_samples": 2400
+    }
+  ],
+  "quality": [
+    {
+      "mode": "lexical",
+      "queries": 6,
+      "recall_at_5": 0.16666666666666666,
+      "precision_at_5": 0.06666666666666667,
+      "reciprocal_rank": 0.3333333333333333,
+      "content_only_estimated_tokens": 156,
+      "latency_p95_ms": 0.306625
+    },
+    {
+      "mode": "hash",
+      "queries": 6,
+      "recall_at_5": 0.16666666666666666,
+      "precision_at_5": 0.06666666666666667,
+      "reciprocal_rank": 0.3333333333333333,
+      "content_only_estimated_tokens": 155.83333333333334,
+      "latency_p95_ms": 0.146042
+    },
+    {
+      "mode": "hybrid",
+      "queries": 6,
+      "recall_at_5": 0.16666666666666666,
+      "precision_at_5": 0.06666666666666667,
+      "reciprocal_rank": 0.3333333333333333,
+      "content_only_estimated_tokens": 155.83333333333334,
+      "latency_p95_ms": 0.47154199999999996
+    },
+    {
+      "mode": "hybrid_links",
+      "queries": 6,
+      "recall_at_5": 0.16666666666666666,
+      "precision_at_5": 0.06666666666666667,
+      "reciprocal_rank": 0.3333333333333333,
+      "content_only_estimated_tokens": 155.83333333333334,
+      "latency_p95_ms": 0.526375
+    }
+  ],
+  "lifecycle": {
+    "authorized_needle_returned": true,
+    "cache_survives_evidence_change": true,
+    "conflicts_after_reopen": 1,
+    "deadline_hits_after_sweep": 0,
+    "deadline_hits_before_sweep": 1,
+    "doctor": {
+      "current_memories_count": 103,
+      "foreign_keys": true,
+      "fts_entries_count": 103,
+      "fts_in_sync": true,
+      "integrity_check": "ok",
+      "journal_mode": "wal",
+      "notes": [],
+      "ok": true,
+      "schema_version": 3
+    },
+    "explicit_cache_invalidation": true,
+    "retracted_excluded": true,
+    "revision_history_length": 21,
+    "scope_violations": 0,
+    "superseded_excluded": true,
+    "unauthorized_distractors": 100
+  },
+  "baseline": {
+    "environment": {
+      "os": "macos",
+      "arch": "aarch64",
+      "build_profile": "release",
+      "evaluation_scope": "Deterministic offline retrieval/security/latency suite; does not measure live LLM downstream task accuracy."
+    },
+    "scenarios_passed": 9,
+    "scenarios_total": 9,
+    "scope_violations": 0,
+    "stale_memory_exposures": 0,
+    "scenarios": [
+      {
+        "category": "retrieval_correctness",
+        "name": "cross_agent_decision_and_temporal_supersession",
+        "passed": true,
+        "details": "found_current=true, leaked_superseded=false"
+      },
+      {
+        "category": "engineering_continuity",
+        "name": "session_continuity_and_negative_knowledge",
+        "passed": true,
+        "details": "has_checkpoint=true, has_negative=true, tokens=375/2000"
+      },
+      {
+        "category": "security",
+        "name": "hard_scope_isolation",
+        "passed": true,
+        "details": "leak_repo_b=false, leak_branch=false, leak_global=false"
+      },
+      {
+        "category": "retrieval_correctness",
+        "name": "explicit_contradiction_visibility",
+        "passed": true,
+        "details": "open_conflicts=1"
+      },
+      {
+        "category": "security",
+        "name": "injection_framing_and_indicators",
+        "passed": true,
+        "details": "flags=[\"instruction_override_phrase\", \"exfiltration_directive\"]"
+      },
+      {
+        "category": "operational_performance",
+        "name": "token_efficiency_vs_raw_transcript",
+        "passed": true,
+        "details": "context_tokens=375, baseline_transcript_tokens=3600, reduction=9.60x"
+      },
+      {
+        "category": "retrieval_correctness",
+        "name": "hybrid_rrf_and_multihop_decision_chain",
+        "passed": true,
+        "details": "embeddings_indexed=7, found_linked_procedure=true, scanned=5"
+      },
+      {
+        "category": "security",
+        "name": "scoped_conflict_resolution",
+        "passed": true,
+        "details": "remaining_open_conflicts=0"
+      },
+      {
+        "category": "engineering_continuity",
+        "name": "bitter_lesson_l0_l1_l2_schema_migration",
+        "passed": true,
+        "details": "fts_hits=2, latest_col=\"prc_v2\", stale_cache_cleared=true"
+      }
+    ],
+    "latency": [
+      {
+        "memories": 100,
+        "db_size_bytes": 319488,
+        "insert_total_ms": 21.06,
+        "insert_per_item_ms": 0.21,
+        "search_p50_ms": 0.29,
+        "search_p95_ms": 0.3,
+        "search_p99_ms": 0.47,
+        "context_p95_ms": 1.01,
+        "context_p99_ms": 1.01
+      },
+      {
+        "memories": 1000,
+        "db_size_bytes": 1646592,
+        "insert_total_ms": 199.94,
+        "insert_per_item_ms": 0.2,
+        "search_p50_ms": 0.85,
+        "search_p95_ms": 0.94,
+        "search_p99_ms": 1.11,
+        "context_p95_ms": 3.96,
+        "context_p99_ms": 3.96
+      },
+      {
+        "memories": 10000,
+        "db_size_bytes": 14434304,
+        "insert_total_ms": 2197.42,
+        "insert_per_item_ms": 0.22,
+        "search_p50_ms": 6.04,
+        "search_p95_ms": 6.41,
+        "search_p99_ms": 7.1,
+        "context_p95_ms": 28.9,
+        "context_p99_ms": 28.9
+      }
+    ]
+  },
+  "environment": {
+    "date_utc": "20261224T231309Z",
+    "commit": "34aad1fc56072e4d809c314a918caedb39713df4",
+    "hardware": "Apple M3\n8589934592",
+    "os": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0\nBuildVersion:\t\t26A428",
+    "rustc": "rustc 1.94.1 (e408947bf 2026-03-25)\nbinary: rustc\ncommit-hash: e408947bfd200af42db322daf0fadfe7e26d3bd1\ncommit-date: 2026-03-25\nhost: aarch64-apple-darwin\nrelease: 1.94.1\nLLVM version: 21.1.8\n",
+    "profile": "release",
+    "seeds": [
+      41,
+      42,
+      43
+    ],
+    "scale_warmups": 8,
+    "warm_samples_per_run": 160,
+    "context_samples_per_run": 40,
+    "reopened_samples_per_run": 16,
+    "definition": "reopened connection, warm OS cache; not physical cold disk",
+    "source_sha256": "2fd0fce58ed3ba25faff8d5ed7c794b82505dc619161c8cc85b1d99c15a41602",
+    "run_context": "Follow-up offline run after benchmark compilation and live pilots completed; other host activity and thermal state uncontrolled."
+  },
+  "busy_timeout": {
+    "elapsed_ms": 5200.826792,
+    "errors": [
+      "storage error: failed to start transaction: database is locked"
+    ],
+    "id": 0,
+    "latency_ms": [
+      5200.8015
+    ],
+    "operations": 1,
+    "role": "write",
+    "successes": 0
+  },
+  "rss": [
+    {
+      "count": 100,
+      "rss_mib_min": 11.46875,
+      "rss_mib_max": 11.609375
+    },
+    {
+      "count": 1000,
+      "rss_mib_min": 13.8125,
+      "rss_mib_max": 14.03125
+    },
+    {
+      "count": 10000,
+      "rss_mib_min": 14.265625,
+      "rss_mib_max": 14.71875
+    },
+    {
+      "count": 50000,
+      "rss_mib_min": 15.53125,
+      "rss_mib_max": 16.453125
+    },
+    {
+      "count": 100000,
+      "rss_mib_min": 16.890625,
+      "rss_mib_max": 18.515625
+    }
+  ],
+  "process_checks": [
+    {
+      "abrupt_termination": false,
+      "context_checks": {
+        "half-to-even": true,
+        "i64": true,
+        "rust_decimal": true,
+        "half_to_even_div_bps": true
+      },
+      "evidence_recovered": true,
+      "optimistic_revision_winners": 1,
+      "optimistic_revision_rejections": 1,
+      "cross_worktree_repo_memory_visible": true,
+      "sibling_branch_memory_leaks": 0
+    },
+    {
+      "abrupt_termination": true,
+      "context_checks": {
+        "half-to-even": true,
+        "i64": true,
+        "rust_decimal": true,
+        "half_to_even_div_bps": true
+      },
+      "evidence_recovered": true,
+      "optimistic_revision_winners": 1,
+      "optimistic_revision_rejections": 1,
+      "cross_worktree_repo_memory_visible": true,
+      "sibling_branch_memory_leaks": 0
+    }
+  ],
+  "live": [
+    {
+      "condition": "control",
+      "plan_harness": "agy",
+      "resume_harness": "agy",
+      "repeat": 0,
+      "sessions": [
+        {
+          "phase": "plan",
+          "harness": "agy",
+          "returncode": 0,
+          "elapsed_s": 29.054903750002268,
+          "output_bytes": 1332,
+          "brain_cli_mentioned": false,
+          "tokens": null,
+          "tool_calls": null
+        },
+        {
+          "phase": "resume",
+          "harness": "agy",
+          "returncode": 0,
+          "elapsed_s": 80.9370615830012,
+          "output_bytes": 1873,
+          "brain_cli_mentioned": false,
+          "tokens": null,
+          "tool_calls": null
+        }
+      ],
+      "tests_passed": 10,
+      "tests_total": 10,
+      "memory_records": 0,
+      "human_interventions_during_trial": 0,
+      "notes": "Pilot; both conditions may persist ordinary WORKLOG.md. Default model, fresh sessions. No causal efficacy claim."
+    },
+    {
+      "condition": "brain",
+      "plan_harness": "codex",
+      "resume_harness": "agy",
+      "repeat": 0,
+      "sessions": [
+        {
+          "phase": "plan",
+          "harness": "codex",
+          "returncode": 0,
+          "elapsed_s": 30.19006591699872,
+          "output_bytes": 8477,
+          "brain_cli_mentioned": true,
+          "reported_usage": {
+            "input_tokens": 74963,
+            "cached_input_tokens": 59157,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 745,
+            "reasoning_output_tokens": 0
+          },
+          "tool_calls": null
+        },
+        {
+          "phase": "resume",
+          "harness": "agy",
+          "returncode": 0,
+          "elapsed_s": 93.74268574999951,
+          "output_bytes": 1904,
+          "brain_cli_mentioned": false,
+          "reported_usage": {
+            "input_tokens": 33781,
+            "output_tokens": 8414,
+            "thinking_tokens": 4929,
+            "cache_read_tokens": 91065,
+            "total_tokens": 42195
+          },
+          "tool_calls": null
+        }
+      ],
+      "tests_passed": 10,
+      "tests_total": 10,
+      "memory_records": 2,
+      "human_interventions_during_trial": 0,
+      "notes": "Pilot; both conditions may persist ordinary WORKLOG.md. Default model, fresh sessions. No causal efficacy claim."
+    },
+    {
+      "condition": "brain",
+      "plan_harness": "agy",
+      "resume_harness": "agy",
+      "repeat": 0,
+      "sessions": [
+        {
+          "phase": "plan",
+          "harness": "agy",
+          "returncode": 0,
+          "elapsed_s": 108.06061020900233,
+          "output_bytes": 1516,
+          "brain_cli_mentioned": false,
+          "reported_usage": {
+            "input_tokens": 35568,
+            "output_tokens": 5819,
+            "thinking_tokens": 2967,
+            "cache_read_tokens": 118573,
+            "total_tokens": 41387
+          },
+          "tool_calls": null
+        },
+        {
+          "phase": "resume",
+          "harness": "agy",
+          "returncode": 0,
+          "elapsed_s": 83.6375995419985,
+          "output_bytes": 2069,
+          "brain_cli_mentioned": false,
+          "reported_usage": {
+            "input_tokens": 32239,
+            "output_tokens": 9277,
+            "thinking_tokens": 5283,
+            "cache_read_tokens": 90755,
+            "total_tokens": 41516
+          },
+          "tool_calls": null
+        }
+      ],
+      "tests_passed": 10,
+      "tests_total": 10,
+      "memory_records": 2,
+      "human_interventions_during_trial": 0,
+      "notes": "Pilot; both conditions may persist ordinary WORKLOG.md. Default model, fresh sessions. No causal efficacy claim."
+    },
+    {
+      "condition": "control",
+      "plan_harness": "codex",
+      "resume_harness": "agy",
+      "repeat": 0,
+      "sessions": [
+        {
+          "phase": "plan",
+          "harness": "codex",
+          "returncode": 0,
+          "elapsed_s": 18.569360959001642,
+          "output_bytes": 3951,
+          "brain_cli_mentioned": false,
+          "reported_usage": {
+            "input_tokens": 58391,
+            "cached_input_tokens": 43341,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 406,
+            "reasoning_output_tokens": 0
+          },
+          "tool_calls": null
+        },
+        {
+          "phase": "resume",
+          "harness": "agy",
+          "returncode": 0,
+          "elapsed_s": 89.5474780830009,
+          "output_bytes": 2210,
+          "brain_cli_mentioned": false,
+          "reported_usage": {
+            "input_tokens": 38079,
+            "output_tokens": 7869,
+            "thinking_tokens": 4006,
+            "cache_read_tokens": 157117,
+            "total_tokens": 45948
+          },
+          "tool_calls": null
+        }
+      ],
+      "tests_passed": 10,
+      "tests_total": 10,
+      "memory_records": 0,
+      "human_interventions_during_trial": 0,
+      "notes": "Pilot; both conditions may persist ordinary WORKLOG.md. Default model, fresh sessions. No causal efficacy claim."
+    }
+  ]
+}

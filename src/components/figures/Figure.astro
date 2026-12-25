@@ -1,0 +1,9 @@
+---
+interface Props { number: number; title: string; caption: string; hero?: boolean }
+const { number, title, caption, hero = false } = Astro.props;
+---
+<figure id={`figure-${number}`} class:list={['writing-figure', 'bf', { 'bf-hero': hero }]} aria-labelledby={`figure-title-${number}`}>
+  <div class="bf-heading"><span class="bf-kicker">{String(number).padStart(2, '0')} /</span><strong id={`figure-title-${number}`}>{title}</strong></div>
+  <div class="bf-surface"><slot /></div>
+  <figcaption data-fig={`Figure ${number}`}>{caption}</figcaption>
+</figure>

@@ -1,0 +1,13 @@
+---
+/** A shared document boundary. Each page retains its own head, styles and DOM. */
+interface Props {
+  htmlAttributes?: Record<string, string | boolean>;
+  bodyAttributes?: Record<string, string | boolean>;
+}
+const {htmlAttributes = {lang:'en'}, bodyAttributes = {}} = Astro.props;
+---
+<!doctype html>
+<html {...htmlAttributes}>
+  <head><slot name="head" /></head>
+  <body {...bodyAttributes}><slot /></body>
+</html>

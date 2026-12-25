@@ -1,0 +1,2 @@
+# Preserve legacy public assets byte-for-byte, including CSV line endings.
+public/** -text

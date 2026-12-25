@@ -1,0 +1,35 @@
+---
+import Figure from './Figure.astro';
+const rows=[['other','Other repository','Exact match'],['experiment','Branch: experiment','Strong match'],['main','Branch: main','Direct match'],['repo','Repository','Relevant'],['workspace','Workspace','Relevant'],['global','Global','General']];
+---
+<Figure number={4} title="Scope is a gate, not a ranking signal" caption="Illustrative candidates and relevance labels. Both branches share a repository and workspace. The selected scope inherits its ancestors, never a sibling branch. This models application policy, not an operating-system boundary.">
+ <brain-scope>
+  <div class="bf-toolbar" data-controls hidden><label for="scope-query">Retrieve for</label><select id="scope-query"><option value="main">Branch: main</option><option value="experiment">Branch: experiment</option><option value="repo">Repository</option></select></div>
+  <div class="scope-stages"><span><b>01</b> Candidate pool</span><span><b>02</b> Authorization</span><span><b>03</b> Ranking</span></div>
+  <div class="scope-pool">{rows.map(([key,label,relevance])=><div class:list={['scope-row',{'is-denied':['other','experiment'].includes(key)}]} data-scope={key}><span class="scope-record"><span class="scope-square" aria-hidden="true"></span><b>{label}</b><small>{relevance}</small></span><span class="scope-track" aria-hidden="true"></span><span class="scope-outcome">{['other','experiment'].includes(key)?'Excluded':'Eligible →'}</span></div>)}</div>
+  <div class="scope-result"><strong aria-live="polite">4 of 6 candidates may proceed to ranking.</strong><p>The exact match from another repository stays outside the eligible set.</p></div>
+ </brain-scope>
+</Figure>
+<script>
+import {FigureMotion} from '../../scripts/figure-motion';
+class BrainScope extends HTMLElement {
+ private motion!: FigureMotion;
+ disconnectedCallback(){this.motion.dispose();}
+ connectedCallback(){
+  this.motion=new FigureMotion(this);
+  this.querySelector<HTMLElement>('[data-controls]')!.hidden=false;
+  const select=this.querySelector('select')!;
+  select.addEventListener('change',()=>{
+   this.motion.cancel();let count=0;
+   this.querySelectorAll<HTMLElement>('[data-scope]').forEach(row=>{
+    const allowed=['repo','workspace','global',select.value].includes(row.dataset.scope!);
+    row.classList.toggle('is-denied',!allowed);row.querySelector('.scope-outcome')!.textContent=allowed?'Eligible →':'Excluded';if(allowed)count++;
+    const target=allowed?row.querySelector('.scope-outcome')!:row.querySelector('.scope-track')!;
+    this.motion.fly(row.querySelector('.scope-square')!,target,allowed?'→':'×');
+   });
+   this.querySelector('.scope-result strong')!.textContent=`${count} of 6 candidates may proceed to ranking.`;
+  });
+ }
+}
+customElements.define('brain-scope',BrainScope);
+</script>

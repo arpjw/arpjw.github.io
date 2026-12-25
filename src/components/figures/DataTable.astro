@@ -1,0 +1,5 @@
+---
+interface Props { headers: string[]; rows: (string | number)[][]; caption: string }
+const { headers, rows, caption } = Astro.props;
+---
+<details class="bf-data"><summary>Data & measurement notes</summary><div class="bf-table-scroll" tabindex="0" role="region" aria-label={caption}><table><caption>{caption}</caption><thead><tr>{headers.map(h => <th scope="col">{h}</th>)}</tr></thead><tbody>{rows.map(row => <tr>{row.map((v,i) => i===0 ? <th scope="row">{v}</th> : <td>{v}</td>)}</tr>)}</tbody></table></div></details>

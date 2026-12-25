@@ -1,0 +1,144 @@
+---
+import SiteDocument from '../../layouts/SiteDocument.astro';
+const htmlAttributes = {"lang": "en"};
+const bodyAttributes = {"class": "work-page"};
+---
+<SiteDocument {htmlAttributes} {bodyAttributes}>
+<Fragment slot="head">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f4f1">
+  <link rel="icon" href="../favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../styles.css?v=laplace-work">
+  <link rel="stylesheet" href="work.css?v=organizations">
+  <link rel="canonical" href="https://aryasomu.com/work/">
+  <title>Work · Arya Somu</title>
+  <meta name="description" content="Selected work by Arya Somu.">
+  <meta property="og:title" content="Work">
+  <meta property="og:description" content="Selected work by Arya Somu.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aryasomu.com/work/">
+  <meta property="og:site_name" content="Arya Somu">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Work">
+  <meta name="twitter:description" content="Selected work by Arya Somu.">
+</Fragment>
+
+  <div class="work-overview">
+    <a class="home" href="/">← Home</a>
+    <main>
+      <h1>Work</h1>
+      <article class="laplace" aria-labelledby="laplace-research">
+        <header>
+          <img src="../laplace-mark.png" alt="">
+          <h2 id="laplace-research">Laplace Research</h2>
+          <span>Co-founder &amp; Chief Scientist</span>
+        </header>
+        <p>We build forecasting models and study how they weigh new evidence and whether their confidence matches how often they’re right.</p>
+        <div class="resources">
+          <a href="https://laplaceresearch.org/" target="_blank" rel="noopener noreferrer" aria-label="Laplace Research website">Website</a>
+          <a href="https://laplaceresearch.org/research/" target="_blank" rel="noopener noreferrer">Research</a>
+          <a href="https://laplaceresearch.org/models/" target="_blank" rel="noopener noreferrer">Models</a>
+          <a href="https://github.com/Laplace-AI-Research" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://huggingface.co/Laplace-AI-Research" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+        </div>
+        <h3>Models &amp; benchmarks</h3>
+        <div class="release-list">
+          <div class="release-row">
+            <span>Oracle <small>6 models</small></span>
+            <span><a href="https://laplaceresearch.org/oracle/" target="_blank" rel="noopener noreferrer" aria-label="Release for Oracle">Release</a> <a href="https://huggingface.co/collections/Laplace-AI-Research/oracle-family-6b0f3bba5a162ae012e37510" target="_blank" rel="noopener noreferrer" aria-label="Weights for Oracle">Weights</a> <a href="https://github.com/Laplace-AI-Research/oracle" target="_blank" rel="noopener noreferrer" aria-label="Code for Oracle">Code</a></span>
+          </div>
+          <div class="release-row">
+            <span>Signet <small>3 models</small></span>
+            <span><a href="https://laplaceresearch.org/signet/" target="_blank" rel="noopener noreferrer" aria-label="Release for Signet">Release</a> <a href="https://huggingface.co/collections/Laplace-AI-Research/signet-family-6b04b5e6cf91b352fc34654a" target="_blank" rel="noopener noreferrer" aria-label="Weights for Signet">Weights</a> <a href="https://github.com/Laplace-AI-Research/signet" target="_blank" rel="noopener noreferrer" aria-label="Code for Signet">Code</a></span>
+          </div>
+          <div class="release-row">
+            <span>Conviction <small>3 models</small></span>
+            <span><a href="https://huggingface.co/collections/Laplace-AI-Research/conviction-models-and-benchmark-6aff86d2ffe859af7052eafd" target="_blank" rel="noopener noreferrer" aria-label="Weights for Conviction">Weights</a> <a href="https://github.com/Laplace-AI-Research/conviction" target="_blank" rel="noopener noreferrer" aria-label="Code for Conviction">Code</a></span>
+          </div>
+          <div class="release-row">
+            <span>Tarot-Draw <small>3 models</small></span>
+            <span><a href="https://laplaceresearch.org/tarot-draw/" target="_blank" rel="noopener noreferrer" aria-label="Release for Tarot-Draw">Release</a> <a href="https://huggingface.co/collections/Laplace-AI-Research/tarot-draw-family" target="_blank" rel="noopener noreferrer" aria-label="Weights for Tarot-Draw">Weights</a> <a href="https://laplaceresearch.org/tarot-draw/#artifacts" target="_blank" rel="noopener noreferrer" aria-label="Code for Tarot-Draw">Code</a></span>
+          </div>
+          <div class="release-row" id="convictionbench">
+            <span>ConvictionBench</span>
+            <span><a href="/papers/convictionbench.pdf" target="_blank" rel="noopener noreferrer" aria-label="Paper for ConvictionBench">Paper</a> <a href="https://convictionbench.org/" target="_blank" rel="noopener noreferrer" aria-label="Results for ConvictionBench">Results</a> <a href="https://huggingface.co/datasets/Laplace-AI-Research/ConvictionBench" target="_blank" rel="noopener noreferrer" aria-label="Data for ConvictionBench">Data</a> <a href="https://github.com/Laplace-AI-Research/conviction" target="_blank" rel="noopener noreferrer" aria-label="Code for ConvictionBench">Code</a></span>
+          </div>
+        </div>
+        <details>
+          <summary>Research publications <small>7</small></summary>
+          <p class="release-byline">By Arya Somu and <a href="https://brucenh.com/" target="_blank" rel="noopener noreferrer">Bruce Nshuti Hirwa</a></p>
+          <div class="release-list">
+            <div class="release-row">
+              <span><a href="https://laplaceresearch.org/oracle/" target="_blank" rel="noopener noreferrer">Introducing Laplace Oracle</a></span>
+              <span><a href="https://laplaceresearch.org/oracle/" target="_blank" rel="noopener noreferrer" aria-label="Report for Introducing Laplace Oracle">Report</a> <a href="https://github.com/Laplace-AI-Research/oracle" target="_blank" rel="noopener noreferrer" aria-label="Code for Introducing Laplace Oracle">Code</a></span>
+            </div>
+            <div class="release-row">
+              <span><a href="https://laplaceresearch.org/research/thinking-and-forged-records/" target="_blank" rel="noopener noreferrer">When thinking helps models believe forged records</a></span>
+              <span><a href="https://laplaceresearch.org/research/thinking-and-forged-records/" target="_blank" rel="noopener noreferrer" aria-label="Report for When thinking helps models believe forged records">Report</a> <a href="https://laplaceresearch.org/research/thinking-and-forged-records/data/thinking-paired.csv" target="_blank" rel="noopener noreferrer" aria-label="Data for When thinking helps models believe forged records">Data</a></span>
+            </div>
+            <div class="release-row">
+              <span><a href="https://laplaceresearch.org/signet/" target="_blank" rel="noopener noreferrer">Signet: Evidence Provenance in Language Models</a></span>
+              <span><a href="https://laplaceresearch.org/signet/" target="_blank" rel="noopener noreferrer" aria-label="Report for Signet: Evidence Provenance in Language Models">Report</a> <a href="https://github.com/Laplace-AI-Research/signet" target="_blank" rel="noopener noreferrer" aria-label="Code for Signet: Evidence Provenance in Language Models">Code</a></span>
+            </div>
+            <div class="release-row">
+              <span><a href="/research/#convictionbench">Evidence-Sensitive Belief Revision in Language Models</a></span>
+              <span><a href="/papers/convictionbench.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF for Evidence-Sensitive Belief Revision in Language Models">PDF</a></span>
+            </div>
+            <div class="release-row">
+              <span><a href="/research/#tarot-draw-report">Tarot-Draw Technical Report</a></span>
+              <span><a href="/papers/tarot-draw-technical-report.pdf" target="_blank" rel="noopener noreferrer" aria-label="Read Tarot-Draw Technical Report (PDF)">PDF</a></span>
+            </div>
+            <div class="release-row">
+              <span><a href="/research/#manufactured-skill">Manufactured Skill in Prediction-Market Forecasting</a></span>
+              <span><a href="/papers/manufactured-skill-in-prediction-market-forecasting.pdf" target="_blank" rel="noopener noreferrer" aria-label="Read Manufactured Skill in Prediction-Market Forecasting (PDF)">PDF</a> <a href="/papers/parity-playground/#manufactured" aria-label="Try the Manufactured Skill experiment">Experiment</a></span>
+            </div>
+            <div class="release-row">
+              <span><a href="/research/#coherent-forecasts">Coherent, Not Merely Accurate</a></span>
+              <span><a href="/papers/coherent-not-merely-accurate.pdf" target="_blank" rel="noopener noreferrer" aria-label="Read Coherent, Not Merely Accurate (PDF)">PDF</a> <a href="/papers/parity-playground/#coherence" aria-label="Try the Coherent Forecasts experiment">Experiment</a></span>
+            </div>
+          </div>
+        </details>
+      </article>
+      <article class="tec">
+        <header>
+          <img src="tec-mark.svg" alt="">
+          <h2>The Epistemic Century</h2>
+          <span>Founder · Since November 2026</span>
+        </header>
+        <p>A private investment and research firm. We study how AI changes the way institutions produce and test knowledge, and what that means for investors.</p>
+        <div class="resources">
+          <a href="https://theepistemiccentury.com/" target="_blank" rel="noopener noreferrer">Website</a>
+          <a href="https://theepistemiccentury.com/research/" target="_blank" rel="noopener noreferrer">Research agenda</a>
+          <a href="https://theepistemiccentury.com/writing/the-epistemic-century/" target="_blank" rel="noopener noreferrer">Founding essay</a>
+        </div>
+      </article>
+      <article class="vela">
+        <header>
+          <img src="../vela-loop-mark.svg" alt="">
+          <h2>Vela Exchange</h2>
+          <span>Testnet research · Concluded</span>
+        </header>
+        <p>A testnet exchange built in Rust to study how signed orders move through a matching engine and how to verify the resulting ledger updates.</p>
+        <div class="resources">
+          <a href="https://velalaboratories.com/" target="_blank" rel="noopener noreferrer">Vela Laboratories</a>
+          <a href="https://github.com/Vela-Laboratories/vela" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </article>
+      <article class="independent">
+        <header>
+          <img src="profile.png" alt="">
+          <h2>Independent research</h2>
+        </header>
+        <p>My own papers, proofs, and experiments in machine learning, mathematics, computer systems, and markets.</p>
+        <div class="resources">
+          <a href="/research/">Research archive</a>
+          <a href="/math/">Mathematics</a>
+          <a href="/projects/">Projects</a>
+        </div>
+      </article>
+    </main>
+  </div>
+
+</SiteDocument>

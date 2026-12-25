@@ -1,0 +1,21 @@
+{
+  "name": "aryasomu-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1 --port 4324",
+    "check": "astro check",
+    "build": "node scripts/build.mjs",
+    "build:preview": "node scripts/build.mjs --drafts",
+    "preview": "python3 scripts/preview.py",
+    "verify": "node scripts/verify-build.mjs"
+  },
+  "dependencies": {
+    "astro": "7.5.3"
+  },
+  "devDependencies": {
+    "node": "22.23.4",
+    "typescript": "~5.9.3",
+    "@astrojs/check": "^0.9.9"
+  }
+}

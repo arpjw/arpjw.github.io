@@ -1,0 +1,723 @@
+{
+  "source_commit": "b0c662dfd8a99558462de684db28f5ded2123c0b",
+  "pages": [
+    {
+      "url": "/404",
+      "file": "404.html",
+      "source": "src/pages/404.astro",
+      "sha256": "3d7c9126953394baf370ebcf7ce25515e3fd5c938345460b32312162fe85ed41"
+    },
+    {
+      "url": "/conviction/blog/",
+      "file": "conviction/blog/index.html",
+      "source": "src/pages/conviction/blog/index.astro",
+      "sha256": "a0a93675c4c7692a5eebecdb3c46f493a1c3d4b648ffa57d79f135a552cdd467"
+    },
+    {
+      "url": "/conviction/",
+      "file": "conviction/index.html",
+      "source": "src/pages/conviction/index.astro",
+      "sha256": "72965a79d4c1fcedee942028dd8bb6d1ef6107c3d130b4a6d014cf9799bd05de"
+    },
+    {
+      "url": "/genevieve/",
+      "file": "genevieve/index.html",
+      "source": "src/pages/genevieve/index.astro",
+      "sha256": "09c463adbbd06d3608dc712404d0008514a1a9efa8c19b4088673527b9997e8e"
+    },
+    {
+      "url": "/",
+      "file": "index.html",
+      "source": "src/pages/index.astro",
+      "sha256": "30e6560d206c10bc6df99a7900a7ed21c6ea96118ea12e92a50248a6320be643"
+    },
+    {
+      "url": "/math/",
+      "file": "math/index.html",
+      "source": "src/pages/math/index.astro",
+      "sha256": "8b42db0352d1c957e4fbc77e041fbfce6aed1e7c84c3895718c978ad132a8d75"
+    },
+    {
+      "url": "/papers/parity-playground/",
+      "file": "papers/parity-playground/index.html",
+      "source": "src/pages/papers/parity-playground/index.astro",
+      "sha256": "7bdb5ee3ad1fa6cc716f2ab4518f5d6769bb5ea006614cbbd1bf63b7112563ea"
+    },
+    {
+      "url": "/papers/reward-contrast/",
+      "file": "papers/reward-contrast/index.html",
+      "source": "src/pages/papers/reward-contrast/index.astro",
+      "sha256": "e169acd8cf417ec9c96fd8f0f9dcbeeb833a1fe9f1359a0ebaf182a5ad2705a0"
+    },
+    {
+      "url": "/projects/",
+      "file": "projects/index.html",
+      "source": "src/pages/projects/index.astro",
+      "sha256": "6976410d73b3d007891364e24553a451c5fc0027759a8ad6ccada30fbcdaed0b"
+    },
+    {
+      "url": "/research/",
+      "file": "research/index.html",
+      "source": "src/pages/research/index.astro",
+      "sha256": "a40cb4615fd648684270a7c018cff93fa0fcae42862abd299a64a062a9b842ee"
+    },
+    {
+      "url": "/semantic-collapse/",
+      "file": "semantic-collapse/index.html",
+      "source": "src/pages/semantic-collapse/index.astro",
+      "sha256": "f44e638994e85d7845ebf9a1a5e2a8b885863a8eba5c0d7249022600b0f0ed84"
+    },
+    {
+      "url": "/vela/",
+      "file": "vela/index.html",
+      "source": "src/pages/vela/index.astro",
+      "sha256": "66e35c471ad7f3eec174fb2ab2fa174ce29ce5634f42252fcd46b26a6f1a59fe"
+    },
+    {
+      "url": "/work/",
+      "file": "work/index.html",
+      "source": "src/pages/work/index.astro",
+      "sha256": "fc8355b047fc2fa9a524645fcce439a0181bd16747905f19ad551e23233d6268"
+    },
+    {
+      "url": "/writing/a-tiny-gpu-inside-qwen",
+      "file": "writing/a-tiny-gpu-inside-qwen.html",
+      "source": "src/pages/writing/a-tiny-gpu-inside-qwen.astro",
+      "sha256": "351eb824031ed632de36be250e59d57bdd02a95d3938101ea20e660ea349bd0a"
+    },
+    {
+      "url": "/writing/alignment-at-laplace-research",
+      "file": "writing/alignment-at-laplace-research.html",
+      "source": "src/pages/writing/alignment-at-laplace-research.astro",
+      "sha256": "8d5a72deb8d5f8d3458d92376fec8af3025ccd2cf7355f1f84de9e3246392188"
+    },
+    {
+      "url": "/writing/compiling-a-training-step-into-one-kernel",
+      "file": "writing/compiling-a-training-step-into-one-kernel.html",
+      "source": "src/pages/writing/compiling-a-training-step-into-one-kernel.astro",
+      "sha256": "0bda980679e87f05f39048abd8ff352a4f531e44a1735be4603a0c15e4d87e62"
+    },
+    {
+      "url": "/writing/in-response-to-leopold-aschenbrenner",
+      "file": "writing/in-response-to-leopold-aschenbrenner.html",
+      "source": "src/pages/writing/in-response-to-leopold-aschenbrenner.astro",
+      "sha256": "535afee9ecb4bc4e25977c8fcec882e75c93fbd43ea69b685d8d2aaa7b6c7c6c"
+    },
+    {
+      "url": "/writing/",
+      "file": "writing/index.html",
+      "source": "src/pages/writing/index.astro",
+      "sha256": "a31e3c9a08c025741ad1207a579f1a4ff0d416a1bd047fc14e9130400193d99e"
+    },
+    {
+      "url": "/writing/manufacturing-predictability",
+      "file": "writing/manufacturing-predictability.html",
+      "source": "src/pages/writing/manufacturing-predictability.astro",
+      "sha256": "70734aa78d4e23c9ba0b6f747a5bb3ec594b3b81674ab756bcea0e79028f18c8"
+    },
+    {
+      "url": "/writing/steering-the-pareto-frontier",
+      "file": "writing/steering-the-pareto-frontier.html",
+      "source": "src/pages/writing/steering-the-pareto-frontier.astro",
+      "sha256": "9c2432acece5eb31f9999e71d1a3d4a1d64fe6aa2fa4f4e3e7162194f8c4b88a"
+    },
+    {
+      "url": "/writing/the-epistemic-century",
+      "file": "writing/the-epistemic-century.html",
+      "source": "src/pages/writing/the-epistemic-century.astro",
+      "sha256": "0e9443491535cf07b13f82c259b3bd7377e9a368f1466f5e452ff58c67af7af2"
+    },
+    {
+      "url": "/writing/the-grid-is-the-limit-atlas",
+      "file": "writing/the-grid-is-the-limit-atlas.html",
+      "source": "src/pages/writing/the-grid-is-the-limit-atlas.astro",
+      "sha256": "64dea96a7ba8cce1c078a8906dde909afad77bf926010bb4271dcd7a9c01de2a"
+    },
+    {
+      "url": "/writing/the-grid-is-the-limit-forecast",
+      "file": "writing/the-grid-is-the-limit-forecast.html",
+      "source": "src/pages/writing/the-grid-is-the-limit-forecast.astro",
+      "sha256": "9ef8ad0d7744f142f42069409476deb54b6475e26dbf6208f762541775b05f19"
+    },
+    {
+      "url": "/writing/the-grid-is-the-limit-methods",
+      "file": "writing/the-grid-is-the-limit-methods.html",
+      "source": "src/pages/writing/the-grid-is-the-limit-methods.astro",
+      "sha256": "defb2426bfef5e42b2087a43bd3ef593f4dd761d670bfd2a7216e70554ad1db1"
+    },
+    {
+      "url": "/writing/the-grid-is-the-limit",
+      "file": "writing/the-grid-is-the-limit.html",
+      "source": "src/pages/writing/the-grid-is-the-limit.astro",
+      "sha256": "633be34c128760ca12ad61bac8f88ebfcf7b35560b773425caeaabf9f6abfb46"
+    },
+    {
+      "url": "/writing/the-handshake-moat",
+      "file": "writing/the-handshake-moat.html",
+      "source": "src/pages/writing/the-handshake-moat.astro",
+      "sha256": "807c4ac6cf5e0aad05c4547f54a0bd8f4fb445e044007019ee2b4620efad28d6"
+    },
+    {
+      "url": "/writing/the-truth-behind-ai-doomerism",
+      "file": "writing/the-truth-behind-ai-doomerism.html",
+      "source": "src/pages/writing/the-truth-behind-ai-doomerism.astro",
+      "sha256": "1bc02f960f2b99fcf7b4fd6f56378299d479023f2a35f4b497d90a659f8a4ba5"
+    },
+    {
+      "url": "/writing/traffic/",
+      "file": "writing/traffic/index.html",
+      "source": "src/pages/writing/traffic/index.astro",
+      "sha256": "57c1b2a2dc15e7f3c897853d0421882523b58a896f1d2459ee7ff7bd29f8c2fc"
+    }
+  ],
+  "assets": [
+    {
+      "file": "404.css",
+      "sha256": "93d20b36ec347fca2196011187e705ca71309bc73d77123a7b582dd2c13265e9"
+    },
+    {
+      "file": "CNAME",
+      "sha256": "6cac5869671ace13ab9e0b05872a53aaad0d7d5dbd032f4c51103672995c4673"
+    },
+    {
+      "file": "apple-touch-icon.png",
+      "sha256": "6d3f819f60f8c99cf29d58d47d92ca316cf849c3479a4ba66bbd12a0641ead48"
+    },
+    {
+      "file": "conviction-mark.svg",
+      "sha256": "c3e7feb02a104574917ba2558c57013789d300595b9c67c27bb462307ebe8654"
+    },
+    {
+      "file": "favicon.ico",
+      "sha256": "9d523a1848af4264ad1926096855f91adc2633c6cb8417af6b33719a612cb8e0"
+    },
+    {
+      "file": "favicon.png",
+      "sha256": "d445bcdd937a8641e847c49c64264423692093616e0a853696656b8cb84c48bf"
+    },
+    {
+      "file": "genevieve/assets/card-a-DhAEctHH.webp",
+      "sha256": "7e01954340eaa83d14f0405d1bfca1066e27e89a045098a05dbc81dada0c0020"
+    },
+    {
+      "file": "genevieve/assets/card-b-BeyadY5C.webp",
+      "sha256": "d6f41ec1752d074a6bbf6be8a049abca71c4cbb9f389565d3db3eabb81667f80"
+    },
+    {
+      "file": "genevieve/assets/footer-DNOUs1X4.webp",
+      "sha256": "94783443a260c6dba78800ff843325a40991732545bb3a2edcfc7fa9c63a2bc2"
+    },
+    {
+      "file": "genevieve/assets/fraunces-latin-full-italic-D2JnYqd-.woff2",
+      "sha256": "04a14ea380db53a35a3ec651934b21061234685bb604d30aac82663b5d9e539b"
+    },
+    {
+      "file": "genevieve/assets/fraunces-latin-full-normal-CFFu7zhK.woff2",
+      "sha256": "7e744849028e2219e2aa1bc467dc4032980dc4487c9c3da3010081cd72d3b103"
+    },
+    {
+      "file": "genevieve/assets/hero-D_-emXdU.webp",
+      "sha256": "43f8269e3e95489c64ab6b2c65e777e15656237789d80ad76bcb5e41ae899cfb"
+    },
+    {
+      "file": "genevieve/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+      "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+    },
+    {
+      "file": "genevieve/assets/logo-b_c2IRaf.svg",
+      "sha256": "117e00d12a90d51f5689bf9e8f63dfaffc5e622da31751b90de9de6c75fd7c2e"
+    },
+    {
+      "file": "genevieve/assets/welcome-Cb00BhS2.js",
+      "sha256": "8185d55f9da908d86f27b6ad327823efcb2927dc14b468c07c156d9f4cb1b086"
+    },
+    {
+      "file": "genevieve/assets/welcome-CrGYv-7Y.css",
+      "sha256": "6815721fc444fbb33ea02c7746aca79f84343f6b18237ec859a5b8e123863407"
+    },
+    {
+      "file": "genevieve/favicon.svg",
+      "sha256": "402ea517ab8c5b86332f15f86c78f125c119caa6d594abc1cd0100b5b38414c4"
+    },
+    {
+      "file": "home.css",
+      "sha256": "5af91f54b5728245a86d035afec23be6e4b683381e2850e2790916578f462545"
+    },
+    {
+      "file": "home.js",
+      "sha256": "78fe09b772003463c730bc413191d9ee5699d58e4a2db2c09e0f0639c5e94f72"
+    },
+    {
+      "file": "images/blue-peaks.jpg",
+      "sha256": "151778181910cb3e4f71ad886a7a79d0a2153f97c2aa64df2cc106eb2709d3f2"
+    },
+    {
+      "file": "images/himachal.jpg",
+      "sha256": "ce5b8c644d0a0f712f77fa7bea3391a65d164371937d85eb7460eedec662d89b"
+    },
+    {
+      "file": "images/home-social.svg",
+      "sha256": "186cec34907badd8355291952c60fe027170651d01bfdd0746aaad32cd2e913b"
+    },
+    {
+      "file": "images/horses.jpg",
+      "sha256": "b10c18034e1599def72eeaaa1b228c560cd14a4ed1600bd346b53addcf7a7b68"
+    },
+    {
+      "file": "images/laad-bazaar-pixelated.png",
+      "sha256": "b7b295fb70217ec9abffd4cf87ee7bbde8c702e21fb746c805fa932e600acc65"
+    },
+    {
+      "file": "images/nan-shan.jpg",
+      "sha256": "1cb853a96f556a75c7366fbd3a3f07ef6f39e966305168d3e290a1eee6912a0e"
+    },
+    {
+      "file": "laplace-mark.png",
+      "sha256": "9d6fab647f27634630b066ebaedcd0d26dd826170fec1faf21361e6d31bc7fae"
+    },
+    {
+      "file": "math/math.css",
+      "sha256": "a782f77a1412ffbba18b0709d1cffc602ad5c857c97a013fa041a22dfde791ee"
+    },
+    {
+      "file": "papers/choosing-experiments-causal-prediction.pdf",
+      "sha256": "a3b3031909aa9a7445f55a3be1cc84b4ef0316adfeba2ee92a701186b641f2a7"
+    },
+    {
+      "file": "papers/climate-informed-trading-signals-global-wheat-market.pdf",
+      "sha256": "a893ea78efb259dee7f602ee83a5a644f2db825240294922fd11851fd2c08e96"
+    },
+    {
+      "file": "papers/coherent-not-merely-accurate.pdf",
+      "sha256": "40fdf5ae6d3365e72563cf47066092289a7d809c2347adc41d86ec969ca74b31"
+    },
+    {
+      "file": "papers/convictionbench-laplace.pdf",
+      "sha256": "977aa9f961afa1129a4eed7633a25f7922cd33528c58ffbe864e27f2ab105c98"
+    },
+    {
+      "file": "papers/convictionbench.pdf",
+      "sha256": "977aa9f961afa1129a4eed7633a25f7922cd33528c58ffbe864e27f2ab105c98"
+    },
+    {
+      "file": "papers/five-days-are-enough-bundle.zip",
+      "sha256": "97ed49a6c7e13c3d5038179656ddde73e70b7f175338c708ddf78abc7c074f16"
+    },
+    {
+      "file": "papers/five-days-are-enough.pdf",
+      "sha256": "fee512199facfdc41bd9fab2584eae65d8afa3fd1b1c7144217ccc3d1aa4d166"
+    },
+    {
+      "file": "papers/greedy-variance-bundle.zip",
+      "sha256": "1e4ed2be40db1599fb5ebe8fc57f5ecb3f67e309ef7df19c09a54d31fcdf7aa2"
+    },
+    {
+      "file": "papers/greedy-variance.pdf",
+      "sha256": "81c6cffbc5e7afa1ff381317ef7dd835ecc0174cd67c22c1bb6dfac950231f38"
+    },
+    {
+      "file": "papers/hidden-arrow-40-60-transition.pdf",
+      "sha256": "b9e40f67fe239f4b941246f09a51a3aa276c434dec952478a385a4586eac18f0"
+    },
+    {
+      "file": "papers/hidden-arrow-of-time-bundle.zip",
+      "sha256": "1284b3b9d0e4641e8689cf2888e06946c169f756e2fbafb95faa5657a806e838"
+    },
+    {
+      "file": "papers/hidden-arrow-of-time.pdf",
+      "sha256": "b4aec3a7e7ca05304a4aaee1e69e37b5505bd4bfaae1f567af5fd6aacfe85f22"
+    },
+    {
+      "file": "papers/manufactured-skill-in-prediction-market-forecasting.pdf",
+      "sha256": "9489fc13865f091897c6ba1434bc623a43580cc0d300fb9cf1bc511db37ca895"
+    },
+    {
+      "file": "papers/marchenko-pastur-bundle.zip",
+      "sha256": "5be47c6d5f90efe5a0f5f83ad5ac2bb3a195c5adf4fa45e9090dd6d96e58d76d"
+    },
+    {
+      "file": "papers/marchenko-pastur.pdf",
+      "sha256": "474ba3e96541a733e96cd5eaf4cdcaf68d5dc17b69b22741abeeee7c41e72c89"
+    },
+    {
+      "file": "papers/parity-playground/script.js",
+      "sha256": "be8b027c0f0c62eb8baa476c79fcc0e1046f24e652ede6b5f3cb902aee40ed58"
+    },
+    {
+      "file": "papers/parity-playground/styles.css",
+      "sha256": "dbe9778d89b3e457eb0ebbe92405e282b43708df627d5a8dfd580bec3ba4dd55"
+    },
+    {
+      "file": "papers/reward-contrast/LICENSE.md",
+      "sha256": "c743ccc4962f34b09a7b606e7fd1d8ebfbdc7d50f2d75b11189c32380643e3c4"
+    },
+    {
+      "file": "papers/reward-contrast/PAPER_DRAFT.pdf",
+      "sha256": "9d7d50e80e44ef7fc007c4b21b6128a403587fde19ef2eacb925ff8fd7876376"
+    },
+    {
+      "file": "papers/reward-contrast/PAPER_DRAFT.tex",
+      "sha256": "2e3e2917d8032c3f95a83cdf898e9683667263aa6aa6a86976b314b1cf3a714c"
+    },
+    {
+      "file": "papers/reward-contrast/clipping-and-ceilings.png",
+      "sha256": "424f0295449d4655f20fa837e69d349ed7f8d76bb47a5126cffa9f66cf625b23"
+    },
+    {
+      "file": "papers/reward-contrast/clipping-and-ceilings.svg",
+      "sha256": "8e1abf06d608956f2fb14069170a5352d86e99d14f38eb6822d94cb9012b7c30"
+    },
+    {
+      "file": "papers/reward-contrast/diagnostics.md",
+      "sha256": "759e2724705d4f086a6b3972ec2496dd67afa5841e02926f65cd23ecb796af57"
+    },
+    {
+      "file": "papers/reward-contrast/explore.js",
+      "sha256": "e91d71a35e153551a07d0aa16ab8642efccc004858ff5973848836caa1604614"
+    },
+    {
+      "file": "papers/reward-contrast/final-outcomes.png",
+      "sha256": "87fdd3c958e9665153b4897f2a8c18970580b257a2744110d9ef56d2c8f4df5c"
+    },
+    {
+      "file": "papers/reward-contrast/final-outcomes.svg",
+      "sha256": "014ade2432e3e00b82c0e8709308d97abf992cc5ffb3890890733f13370ddfe7"
+    },
+    {
+      "file": "papers/reward-contrast/mechanism-analysis.json",
+      "sha256": "c6a97b64b14cd6d55fd020e681181d7e4b7b3fafda8383cd69d14a6330c3b946"
+    },
+    {
+      "file": "papers/reward-contrast/mechanism-contrasts.svg",
+      "sha256": "72aa92cf1ea0c9f263cc3f99f2fa020ef98192fdc9fe03d8bb5d747a1977fd10"
+    },
+    {
+      "file": "papers/reward-contrast/mechanism-explore.js",
+      "sha256": "0659878577f3c4d3869e680679f49fe6ceccf66c0b65be800a8418e8c8873009"
+    },
+    {
+      "file": "papers/reward-contrast/mechanism-seeds.svg",
+      "sha256": "0324679718a419c0d8cb66062e91f340ef6add6c8a2475e37f0941f39af7f953"
+    },
+    {
+      "file": "papers/reward-contrast/mechanism-support-endpoints.svg",
+      "sha256": "9e2dd85c74e56c17de3e01fa4bf6f638c30cde34c45eafb0c0f4ce0889848c26"
+    },
+    {
+      "file": "papers/reward-contrast/reward-continuation-analysis.json",
+      "sha256": "934112c01b2d641ebd5500dcb9db41a75c106685513d616ce8b1cdc2a33c0c21"
+    },
+    {
+      "file": "papers/reward-contrast/styles.css",
+      "sha256": "386d06d317328a4fc663f156f99942386dd477cdd77017c8d3d76603456b6b5c"
+    },
+    {
+      "file": "papers/reward-contrast/update-support.png",
+      "sha256": "3634f47ae799196c743e2801992a6232596d111c219d15e44919e9a76fe8a347"
+    },
+    {
+      "file": "papers/reward-contrast/update-support.svg",
+      "sha256": "4410b71470d90afa1d89d389c5496631cb899a1a4e5f986db039a3cb8df4e5aa"
+    },
+    {
+      "file": "papers/tarot-draw-technical-report.pdf",
+      "sha256": "52c80bec085d0d2d8e04ef5d8d8c77e973795551dee22a656c8c259f49f2b40f"
+    },
+    {
+      "file": "papers/two-plus-two-bundle.zip",
+      "sha256": "a058db77f9f4abccbdeb16c423e7fdc1c7b31f9cd214cb69768a79a19f798f3b"
+    },
+    {
+      "file": "papers/two-plus-two.pdf",
+      "sha256": "98a47cea43a8a9840350f7af429e8afd4e42358f48536fb2c0e0a9b6bb70860b"
+    },
+    {
+      "file": "papers/xor-shifting-prng.pdf",
+      "sha256": "2315ef9c9e1ce4e551b34d1f09fce5e745b4b651dc5e06f398fd5724015195ec"
+    },
+    {
+      "file": "projects/projects.css",
+      "sha256": "ade0facbcb9d5122d9d3fa6efa9d29ac578f9e1577c06dbb545439d6162ee3f2"
+    },
+    {
+      "file": "robots.txt",
+      "sha256": "6210ed0d43a497d4f047c434c99a5453bb5f0762f2ac0d4d7367a06458d1f5dd"
+    },
+    {
+      "file": "semantic-collapse/app.js",
+      "sha256": "9b656ee917239d34b571c145a4cbb2976e53316c54c3593c2ef8e3967873a228"
+    },
+    {
+      "file": "semantic-collapse/data/explorer_data.json",
+      "sha256": "992a268cfc006441c5e84c70b5067f9df13780633e4d4e0fb2f5c242e1e25f54"
+    },
+    {
+      "file": "semantic-collapse/og-image.png",
+      "sha256": "9f86add975ea2009a4c9c9719e7fe49ec1202b23ef08dd8ff0557de53797956c"
+    },
+    {
+      "file": "semantic-collapse/styles.css",
+      "sha256": "b17acc3c1a5f249e63744631c71ad7cb777dd55f00d7e439106337058c819961"
+    },
+    {
+      "file": "sitemap.xml",
+      "sha256": "8c3efd545c722057ce10cd772f91b33dc4857ae2e6bb2c6e03733c23b165ba4e"
+    },
+    {
+      "file": "styles.css",
+      "sha256": "55492a3c9e449a5085b14279be8c9dda5f73dd7c2700ae800d634558bcb953c0"
+    },
+    {
+      "file": "vela-loop-mark.svg",
+      "sha256": "f2e625886e1eac7e5e269d8cc8f17303a428b9c612973d15eadf08df45cd3fdd"
+    },
+    {
+      "file": "work/profile.png",
+      "sha256": "7bb02d2a394281db71d2b7e6a18b03e28cb72f56e3b6c33d4adac702c12a33aa"
+    },
+    {
+      "file": "work/tec-mark.svg",
+      "sha256": "1d526b6ff571ed84ae24643c58b2f98a7566b2021292efeec2ddd186fbe294b4"
+    },
+    {
+      "file": "work/work.css",
+      "sha256": "b1e44a2144094a4cf3aacd109a1cfccae6a0e91df984231b828e2b77d109047c"
+    },
+    {
+      "file": "writing/alignment-at-laplace-research-assets/article.css",
+      "sha256": "1c35062e71fc7852c628e2e07e6b2f00dbc493578ca396fd18649ca0442addcd"
+    },
+    {
+      "file": "writing/alignment-at-laplace-research-assets/article.js",
+      "sha256": "5a0aff5e0c634626c5a8be9da6338b5547b4d3c24863b54b0d8a352fb8b20b29"
+    },
+    {
+      "file": "writing/alignment-at-laplace-research-assets/build_figures.py",
+      "sha256": "6e7787452eb8a84a5296ebdcb03408026d6e3fa1e91ff9cae9e6a11e4c5cc89f"
+    },
+    {
+      "file": "writing/alignment-at-laplace-research-assets/figure-data.json",
+      "sha256": "99762dfa7f1bc4c132436c9c8dcf78cf8591c238571b1310371aae7d9dbec234"
+    },
+    {
+      "file": "writing/article-editorial.css",
+      "sha256": "aff2a9b0279f70d72f845d2072dec5f3bf8884cab10275429c4a591a76cd79ba"
+    },
+    {
+      "file": "writing/article-editorial.js",
+      "sha256": "6bbe64904bbe2c622de9877b5d1e015494ad7d0193e5072e35e5f05d40701c35"
+    },
+    {
+      "file": "writing/article-technical.css",
+      "sha256": "ab9c022ea6ae1af369010abee5726ce87cdcccd7dabcb80b035919489c1cf6c2"
+    },
+    {
+      "file": "writing/article-technical.js",
+      "sha256": "a9c8fe4209150b665c8ffbb984b73a22206e4f4a7a38e2ed5fa4004cc6e575d9"
+    },
+    {
+      "file": "writing/article.css",
+      "sha256": "c1f4de2c6f19a9bcca3538fe8f1db00aa78313fa0bc352369946bd695716fb32"
+    },
+    {
+      "file": "writing/citations.js",
+      "sha256": "7b9572dc9d0a1a73e5962e3276645f13bebac4deb1ae0c95f0e61781b43f82be"
+    },
+    {
+      "file": "writing/feed.xml",
+      "sha256": "ad926b55c48d3c1de06277d19482154e6947e4a467198e3668cf133d9922e37d"
+    },
+    {
+      "file": "writing/fonts/OFL-Crimson-Pro.txt",
+      "sha256": "26ae6512b25169c40623a60dd119d8aff45e2ed551ec4e94e097f8d47f9748be"
+    },
+    {
+      "file": "writing/fonts/OFL-Inter.txt",
+      "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+    },
+    {
+      "file": "writing/fonts/crimson-pro-latin-italic.woff2",
+      "sha256": "b3faa8f9ce36db53253e11fb107d77b983150c5c21dc8fcf3906234530ab69f2"
+    },
+    {
+      "file": "writing/fonts/crimson-pro-latin.woff2",
+      "sha256": "20ce4189b9e41b3439a2a36dd63deff44b6d91182532202cb96b65521b4a3c23"
+    },
+    {
+      "file": "writing/fonts/eb-garamond-initials.woff2",
+      "sha256": "35c1844c268cef600251649e927963f13c7d40dcd4794d16dfdaa6d097292493"
+    },
+    {
+      "file": "writing/fonts/inter-variable-italic.woff2",
+      "sha256": "d5dc2e9697370c4da68b0a7dcb07d6ee6dd7a1e3e23ba23e9e4d2dedae732eb4"
+    },
+    {
+      "file": "writing/fonts/inter-variable.woff2",
+      "sha256": "b8ff40aa1813567824faa17af661c4bf8219b1ebefe668a23d2bdfb0b5d0a899"
+    },
+    {
+      "file": "writing/fonts/source-serif-4-latin-italic.woff2",
+      "sha256": "96e6393209728ab93c334ae739af8a040cd2006c82e8614d6465a8084db88f89"
+    },
+    {
+      "file": "writing/fonts/source-serif-4-latin.woff2",
+      "sha256": "f2ea9c12d2fe9bd3a9589b02ad2c0909da88f30938c91adc838c4f4098f9f9e0"
+    },
+    {
+      "file": "writing/in-response-to-leopold-aschenbrenner-assets/calcs.mjs",
+      "sha256": "fe7ef4a4c5048c3e3ab653e250ae08798d46a8c3d8bd12c8ffb40607d8d4e78f"
+    },
+    {
+      "file": "writing/in-response-to-leopold-aschenbrenner-assets/charts.mjs",
+      "sha256": "f7560a261528e1fc8de71ae9ab56b5ed35b6b12e81c3085ce97a13e1567b2f6f"
+    },
+    {
+      "file": "writing/in-response-to-leopold-aschenbrenner-assets/leopold.css",
+      "sha256": "5eb2ffb00b6ecca7747a62e9a1cdb55a60d6dfa86c4120b45be31e8d91df0993"
+    },
+    {
+      "file": "writing/in-response-to-leopold-aschenbrenner-assets/leopold.js",
+      "sha256": "8a4a72ca53e7aa8483a3a4cd01857a5c8a5aa3a20ecd72fbe0221ac6de5a5061"
+    },
+    {
+      "file": "writing/in-response-to-leopold-aschenbrenner-assets/models.mjs",
+      "sha256": "812abfd370946fb2869352b8cdc81f9b894c7e8773ccf031f7eab004d0d25d95"
+    },
+    {
+      "file": "writing/manufacturing-predictability-assets/article.css",
+      "sha256": "3e5bc29971391ae8d5d2abd0fa4dd524359f1fc5d04e0f9b06da1b7237cc432c"
+    },
+    {
+      "file": "writing/manufacturing-predictability-assets/explorer.js",
+      "sha256": "416e3a28212ccbedb133966f034bbf3d788bdd7807daf9943de1fe5b53839c33"
+    },
+    {
+      "file": "writing/manufacturing-predictability-assets/explorer.test.js",
+      "sha256": "6233d58c43bdb5201e2735d7f58fc7dca395810f68e7abbc91c3e6514173c394"
+    },
+    {
+      "file": "writing/post-template.txt",
+      "sha256": "24aea95934b7376d82e23b559b17b67216b4e2d076cff6cdd14d20c1cc675438"
+    },
+    {
+      "file": "writing/reading-layout.css",
+      "sha256": "a10b98120dd7f7e9f89229c452e0da1d94b1e491ea1360260db6baf8c264cc6f"
+    },
+    {
+      "file": "writing/steering-the-pareto-frontier-assets/data.json",
+      "sha256": "3aebcf8a9e47bbdd8e5869b1ba5affcddbf827360d48e59432d28068eb4ed3b4"
+    },
+    {
+      "file": "writing/the-grid-is-the-limit-assets/atlas-campus-cases.csv",
+      "sha256": "3478df098f0eba632a3d935790218522d996ca8f4bbaab6a4b023f82dcab0823"
+    },
+    {
+      "file": "writing/the-grid-is-the-limit-assets/atlas-data.csv",
+      "sha256": "848485e9f999b9076ab584c4ff2840bcbc28dc0b733c1d4e4ded0432af770cce"
+    },
+    {
+      "file": "writing/the-grid-is-the-limit-assets/atlas_model.py",
+      "sha256": "cec03a9c3cce6650ec772ae3bca6f1f3f96645be0f03d1152bb5d8809d8c8e7c"
+    },
+    {
+      "file": "writing/the-grid-is-the-limit-assets/forecast-bridge.csv",
+      "sha256": "b207234308651b73a07d653d450c95a2f431338e757b20426a41c48a713cb100"
+    },
+    {
+      "file": "writing/the-grid-is-the-limit-assets/forecast_bridge.py",
+      "sha256": "31d217c0b639b7dc325ecff0ec2fc9a5bf69e9fc9847babd0824918d95f264a2"
+    },
+    {
+      "file": "writing/the-grid-is-the-limit-assets/grid-figures.css",
+      "sha256": "f30efc0c466395fb5784c8a066f0802ce97ffbe34d31cc657ac4f4b95fe6db67"
+    },
+    {
+      "file": "writing/the-grid-is-the-limit-assets/grid-figures.js",
+      "sha256": "78650bff482caa5bfb778a851ca239fa9e655c89f4de668cf853567e1e344a39"
+    },
+    {
+      "file": "writing/the-grid-is-the-limit-assets/math-results.csv",
+      "sha256": "6b1b7a58558b8dd013d847624ded059b7ddd5d0e92416244cddd728555e934b7"
+    },
+    {
+      "file": "writing/the-grid-is-the-limit-assets/math_model.py",
+      "sha256": "6a273ed6cddd4e1d84927370d0949c4b8eb26682628ac38bbda4a692a62cdbc0"
+    },
+    {
+      "file": "writing/the-grid-is-the-limit-assets/operator-source-audit.md",
+      "sha256": "4df7889ee36b4f3a34cd928d5bb3745542d914d4cd23031831340e7685eb4074"
+    },
+    {
+      "file": "writing/the-grid-is-the-limit-assets/source-log.csv",
+      "sha256": "343556f85eec537a306f745ad82c56038692141d9372b8aa81efb3c7d3700c20"
+    },
+    {
+      "file": "writing/the-truth-behind-ai-doomerism-assets/figures.css",
+      "sha256": "1d785e90c658d1f8fbc703f3bf98f0306f81f4eb4e9cc9d6b9b02baf211002fb"
+    },
+    {
+      "file": "writing/the-truth-behind-ai-doomerism-assets/figures.js",
+      "sha256": "cf19f613a21dc6b40f596a2d23de5ceb0bffc7509a99c07fbdb08ac3e40a6703"
+    },
+    {
+      "file": "writing/the-truth-behind-ai-doomerism-assets/source-data.json",
+      "sha256": "c224023176b98a0f4b8ab2bdd9447f719bff3fad584539036b2d7b8feb84f737"
+    },
+    {
+      "file": "writing/traffic/app.mjs",
+      "sha256": "2c2dd33c0ca6c987537d0ade0c386966e25816c14ebda1376fb1d5efab102a69"
+    },
+    {
+      "file": "writing/traffic/article.css",
+      "sha256": "8e3b7661da7afe0289e93c756cf9364b39c80437b9b2543406a1191bf150c114"
+    },
+    {
+      "file": "writing/traffic/article.js",
+      "sha256": "b9a346b00c2f0b83b43adb3f30b87fe01b6d4edb74a3f4d4767f2c0ae707af71"
+    },
+    {
+      "file": "writing/traffic/cycle.svg",
+      "sha256": "06040a03c1350d431a8d50d63a0eb861d3b60cd1c3a2a136ac1cce27501f953e"
+    },
+    {
+      "file": "writing/traffic/demo.css",
+      "sha256": "9f8ed7c15d723056107450f0daf29b1432715ab671adfb672489229ec6f81640"
+    },
+    {
+      "file": "writing/traffic/experiment-poster.png",
+      "sha256": "95cbc1471f148e680330274f107ec90e2d1eaaccb6d1cb74d8ed4392756f0819"
+    },
+    {
+      "file": "writing/traffic/experiment.mp4",
+      "sha256": "e109dd1dcfcf4109b744189d0cfc8411d3073c55821d849a9babde4045d6a62d"
+    },
+    {
+      "file": "writing/traffic/experiment.vtt",
+      "sha256": "a8a6b86fdea5c77156dc65df461fe489db6f05e76797e6772401ca527515579c"
+    },
+    {
+      "file": "writing/traffic/experiment.webm",
+      "sha256": "cde2e6263ef5a1b6a307e4de0e46513e9382b2245a25c1626fc8dd2282154119"
+    },
+    {
+      "file": "writing/traffic/src/checker.mjs",
+      "sha256": "8daa71702a7d8ea2815fa789cd7449d7971f2c73646a778c40d8084e968cd8c0"
+    },
+    {
+      "file": "writing/traffic/src/controller.mjs",
+      "sha256": "a1cd9813c6d31bba5579f35ee378fa2e2e5f096f282566e8728eb82462ee242c"
+    },
+    {
+      "file": "writing/traffic/verification.json",
+      "sha256": "4de05135e8ffe7cb8120e198a25cd5dab8e58a080648cc4fc77da51036957517"
+    },
+    {
+      "file": "writing/writing-index.css",
+      "sha256": "b07bcd34edf3a1061b0f80602acf40cb47b28d07ee35235990c1644888c1a23e"
+    },
+    {
+      "file": "writing/writing.js",
+      "sha256": "28a3e78aa005f597f7113b8cd29bcec947eeb4e3382900a4aa6ce0438b447315"
+    }
+  ]
+}

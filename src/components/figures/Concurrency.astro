@@ -1,0 +1,12 @@
+---
+import Figure from './Figure.astro';
+import DataTable from './DataTable.astro';
+import data from '../../data/measurements.json';
+---
+<Figure number={7} title="Readers overlap. Writers still contend." caption="Three finite bursts per configuration, 400 operations per process. Latency pools the three trials; throughput is the median trial rate. All twelve normal bursts finished without API errors or row-count mismatches. Processes need not finish together.">
+ <div class="concurrency-head"><span class="bf-kicker">READ / WRITE p95</span><span class="bf-kicker">MEDIAN THROUGHPUT</span></div>
+ <div class="concurrency-rows">{data.concurrency.map(r=><div class="concurrency-row"><div class="workload"><b>{r.readers}<small>readers</small><span>/</span>{r.writers}<small>writers</small></b><span>{r.operations_per_second.toLocaleString('en-US',{maximumFractionDigits:0})} <small>ops/s</small></span></div><div class="concurrency-bars"><div class="latency-bar"><span>Read</span><div><i style={`width:${r.read_p95_ms/6*100}%`}></i></div><b>{r.read_p95_ms.toFixed(2)} <small>ms</small></b></div><div class="latency-bar write"><span>Write</span><div><i style={`width:${r.write_p95_ms/6*100}%`}></i></div><b>{r.write_p95_ms.toFixed(2)} <small>ms</small></b></div></div></div>)}</div>
+ <div class="bar-axis"><span>0</span><span>3</span><span>6 ms</span></div>
+ <div class="lock-probe"><span class="lock-mark" aria-hidden="true">⊣</span><div><span class="bf-kicker">SEPARATE HELD-LOCK PROBE</span><p><strong>5.20 s</strong> before the blocked insert failed.</p><small>WAL permits overlap. It does not remove writer contention.</small></div></div>
+ <DataTable headers={['Readers / writers','Read p95 ms','Write p95 ms','Ops/s']} rows={data.concurrency.map(r=>[`${r.readers} / ${r.writers}`,r.read_p95_ms.toFixed(3),r.write_p95_ms.toFixed(3),r.operations_per_second.toFixed(0)])} caption="Three trials per workload; pooled operation latencies and median trial throughput. The held-lock probe is a separate experiment."/>
+</Figure>

@@ -1,0 +1,124 @@
+---
+import SiteDocument from '../layouts/SiteDocument.astro';
+const htmlAttributes = {"lang": "en"};
+const bodyAttributes = {};
+---
+<SiteDocument {htmlAttributes} {bodyAttributes}>
+<Fragment slot="head">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f4f1">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/404.css">
+  <title>404 · Page not found · Arya Somu</title>
+</Fragment>
+
+  <a class="site-home-link" href="/">← Home</a>
+
+  <template id="compass">
+    <svg class="dial" viewBox="-210 -210 420 420" aria-hidden="true">
+      <clipPath id="lens"><circle r="158"/></clipPath>
+      <g clip-path="url(#lens)">
+        <image id="mountain" href="/images/blue-peaks.jpg" width="563" height="381" x="-370" y="-192"/>
+      </g>
+      <g stroke="#53667b" fill="none">
+        <circle r="164" stroke-width="0.65"/>
+        <circle r="174" stroke-width="7" stroke-dasharray="0.1 0.9" pathLength="180"/>
+        <circle r="178" stroke-width="15" stroke-dasharray="0.04 0.96" pathLength="36"/>
+      </g>
+      <text y="-194" class="north">N</text>
+      <text x="201" y="4">E</text>
+      <text y="203">S</text>
+      <text x="-201" y="4">W</text>
+      <g id="bearing" transform="rotate(28)">
+        <path fill="#b44026" d="M0 -186l-7 19 7-4 7 4Z"/>
+        <path fill="#3c5172" d="M0 186l-6-18 6 4 6-4Z"/>
+      </g>
+    </svg>
+    <p class="error" aria-hidden="true">404</p>
+  </template>
+
+  <template id="triptych">
+    <svg viewBox="0 0 390 295" aria-hidden="true">
+      <clipPath id="arches">
+        <path d="M0 271V94a61 61 0 0 1 122 0v177z M134 295V61a61 61 0 0 1 122 0v234z M268 271V94a61 61 0 0 1 122 0v177z"/>
+      </clipPath>
+      <image href="/images/himachal.jpg" x="-26" width="442" height="295" clip-path="url(#arches)"/>
+      <g text-anchor="middle">
+        <text x="61" y="121">4</text>
+        <text x="195" y="88">0</text>
+        <text x="329" y="121">4</text>
+      </g>
+    </svg>
+  </template>
+
+  <main class="ridgeline">
+    <div class="painting" aria-hidden="true">
+      <svg viewBox="0 0 736 489">
+        <!-- Clip the numerals at the snowy horizon in Nan Shan. -->
+        <clipPath id="sky">
+          <path d="M0 0H736V312L698 306 684 313 662 308 631 295 609 302 594 299 580 295
+                   557 284 540 290 532 289 507 296 500 292 480 302 462 298 443 291 420 281
+                   410 287 392 282 386 278 379 277 366 273 353 270 345 268 333 262 328 262
+                   312 273 298 278 287 271 272 280 266 280 247 289 229 295 211 288 191 294
+                   176 300 163 306 137 298 122 304 111 299 89 292 80 297 49 279 32 280 0 264Z"/>
+        </clipPath>
+        <g clip-path="url(#sky)">
+          <text x="360" y="316" text-anchor="middle">404</text>
+        </g>
+      </svg>
+    </div>
+    <div class="caption">
+      <h1>Page not found</h1>
+      <span aria-hidden="true">Volume CDIV</span>
+    </div>
+  </main>
+
+  <script is:inline>
+    function chooseDesign() {
+      const designs = ['ridgeline', 'compass', 'triptych'];
+      const key = '404-design';
+      const choice = designs[Math.floor(Math.random() * designs.length)];
+      try {
+        const saved = localStorage.getItem(key);
+        if (designs.includes(saved)) return saved;
+        localStorage.setItem(key, choice);
+      } catch {
+        // Storage may be disabled. Keep the random choice for this visit.
+      }
+      return choice;
+    }
+
+    const design = chooseDesign();
+    if (design !== 'ridgeline') {
+      document.querySelector('main').className = design;
+      document.querySelector('.painting').replaceWith(document.getElementById(design).content);
+    }
+
+    if (design === 'compass') {
+      const dial = document.querySelector('.dial');
+      const bearing = document.getElementById('bearing');
+      const mountain = document.getElementById('mountain');
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+      function explore(event) {
+        if (reducedMotion.matches) return;
+        const box = dial.getBoundingClientRect();
+        const dx = (event.clientX - box.left) / box.width * 2 - 1;
+        const dy = (event.clientY - box.top) / box.height * 2 - 1;
+        if (Math.hypot(dx, dy) < 0.05) return;
+
+        const angle = Math.atan2(dx, -dy) * 180 / Math.PI;
+        bearing.setAttribute('transform', `rotate(${angle})`);
+        mountain.setAttribute('x', -370 - Math.max(-1, Math.min(1, dx)) * 30);
+        mountain.setAttribute('y', -192 - Math.max(-1, Math.min(1, dy)) * 22);
+      }
+
+      dial.addEventListener('pointermove', explore);
+      dial.addEventListener('pointerdown', explore);
+    }
+  </script>
+
+</SiteDocument>

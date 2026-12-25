@@ -1,0 +1,18 @@
+---
+import SiteDocument from '../../../layouts/SiteDocument.astro';
+const htmlAttributes = {"lang": "en"};
+const bodyAttributes = {};
+---
+<SiteDocument {htmlAttributes} {bodyAttributes}>
+<Fragment slot="head">
+<meta charset="utf-8">
+<title>ConvictionBench has moved</title>
+<link rel="canonical" href="https://convictionbench.org/blog/">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=https://convictionbench.org/blog/">
+<script is:inline>location.replace("https://convictionbench.org/blog/" + location.hash);</script>
+</Fragment>
+
+<p>ConvictionBench has moved to <a href="https://convictionbench.org/blog/">https://convictionbench.org/blog/</a>.</p>
+
+</SiteDocument>

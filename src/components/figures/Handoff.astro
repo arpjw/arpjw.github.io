@@ -1,0 +1,71 @@
+---
+import Figure from './Figure.astro';
+import {records,steps} from '../../data/handoff';
+---
+<Figure number={5} title="The process ends. The ledger stays." caption="Synthetic MCP acceptance scenario, not a live model execution. Both graceful and forced exit recovered the four structured facts and recorded evidence after acknowledged writes. Process-restart recovery does not establish power-loss durability.">
+ <brain-handoff data-step="7">
+  <div class="handoff-top"><span class="bf-kicker">INDEPENDENT MCP PROCESSES</span><span class="handoff-counter">08 / 08</span></div>
+  <div class="handoff-play-row" data-controls hidden><span>Illustrative sequence · 8 steps</span><button data-play aria-pressed="false">Play sequence</button></div><div class="handoff-sessions"><div class="handoff-session" data-process="a"><div class="process-label"><span class="process-light"></span><b>Session A</b><small data-a-state>Closed</small></div><div class="process-content"><span class="bf-kicker">LOCAL CONVERSATION</span><div class="transcript-lines" aria-hidden="true"><i></i><i></i><i></i></div><p data-a-copy>Process terminated.<br/>No transcript transferred.</p></div></div><div class="handoff-session" data-process="b"><div class="process-label"><span class="process-light"></span><b>Session B</b><small data-b-state>Reading</small></div><div class="process-content"><span class="bf-kicker">RECONSTRUCTED CONTEXT</span><p data-b-copy>Four structured facts<br/>+ underlying evidence</p><code data-b-evidence>test.executed → 410 / 1,560 ns</code></div></div></div>
+  <div class="handoff-arrows" aria-hidden="true"><span data-write-arrow>↓ acknowledged writes</span><span data-read-arrow>↑ scoped retrieval</span></div>
+  <div class="handoff-ledger"><div class="ledger-title"><span class="disk-symbol" aria-hidden="true">▤</span><b>Shared SQLite</b><small>Persists across processes</small></div><div class="ledger-records">{records.map((r,i)=><div class="ledger-row" data-record={i}><span class="record-number">0{i+1}</span><span><small>{r.kind}</small><b>{r.value}</b></span><span class="record-check" aria-label="Recorded">✓</span></div>)}</div><div class="ledger-evidence"><span>EVENT LOG</span><code>test.executed · explicitly ingested</code></div></div>
+  <div class="handoff-step" aria-live="polite" aria-atomic="true"><span class="bf-kicker" data-event>{steps[7].event}</span><h3>{steps[7].title}</h3><p>{steps[7].copy}</p></div>
+  <div class="handoff-controls" data-controls hidden><div class="handoff-step-buttons" aria-label="Handoff steps">{steps.map((s,i)=><button data-step-button={i} aria-label={`Step ${i+1}: ${s.title}`} aria-pressed={i===7}>{i+1}</button>)}</div><div class="bf-toolbar"><button data-prev>← Previous</button><button data-next disabled>Next →</button></div></div>
+ </brain-handoff>
+ <details class="bf-data"><summary>Read the complete sequence</summary><ol>{steps.map(s=><li><strong>{s.title}.</strong> {s.copy}</li>)}</ol></details>
+</Figure>
+<script>
+import {steps} from '../../data/handoff';
+import {FigureMotion} from '../../scripts/figure-motion';
+class BrainHandoff extends HTMLElement {
+ private index=7;
+ private effects!: FigureMotion;
+ private animateStep(){
+  this.effects.cancel();
+  const i=this.index,a=this.querySelector('[data-process="a"] .process-content')!,b=this.querySelector('[data-process="b"] .process-content')!;
+  if(i<4){
+   const row=this.querySelector(`[data-record="${i}"]`)!;
+   this.effects.fly(a,row,['constraint','decision','negative','checkpoint'][i]);this.effects.pulse(row,500);
+  }else if(i===4){
+   this.effects.animate(this.querySelector('.transcript-lines')!,[{opacity:.8,transform:'translateY(0)'},{opacity:.15,transform:'translateY(-5px)'}],{duration:700});
+   this.effects.pulse(this.querySelector('.handoff-ledger'));
+  }else if(i===5){this.effects.pulse(b);}
+  else if(i===6){this.querySelectorAll('[data-record]').forEach((row,n)=>this.effects.fly(row,b,String(n+1).padStart(2,'0'),n*140));this.effects.pulse(b,650);}
+  else{this.effects.fly(this.querySelector('.ledger-evidence')!,b,'evidence');this.effects.pulse(this.querySelector('[data-b-evidence]'),500);}
+ }
+ private timer:ReturnType<typeof setInterval>|undefined;
+ private motion=matchMedia('(prefers-reduced-motion: reduce)');
+ private stop=()=>{this.effects?.cancel();clearInterval(this.timer);this.timer=undefined;const b=this.querySelector('[data-play]')!;b.textContent='Play sequence';b.setAttribute('aria-pressed','false');};
+ private visibility=()=>{if(document.hidden)this.stop();};
+ private motionChanged=()=>{this.stop();this.querySelector<HTMLButtonElement>('[data-play]')!.hidden=this.motion.matches;};
+ private print=()=>{this.stop();this.index=7;this.render(false);};
+ connectedCallback(){
+  this.effects=new FigureMotion(this,this.stop);
+  this.querySelectorAll<HTMLElement>('[data-controls]').forEach(n=>n.hidden=false);
+  this.querySelectorAll<HTMLButtonElement>('[data-step-button]').forEach(b=>b.addEventListener('click',()=>{this.stop();this.index=Number(b.dataset.stepButton);this.render();}));
+  this.querySelector('[data-prev]')!.addEventListener('click',()=>{this.stop();this.index=Math.max(0,this.index-1);this.render();});
+  this.querySelector('[data-next]')!.addEventListener('click',()=>{this.stop();this.index=Math.min(7,this.index+1);this.render();});
+  this.querySelector('[data-play]')!.addEventListener('click',()=>{
+   if(this.timer){this.stop();return;}if(this.motion.matches)return;
+   this.index=0;this.render();this.querySelector('[data-play]')!.textContent='Pause';this.querySelector('[data-play]')!.setAttribute('aria-pressed','true');
+   this.timer=setInterval(()=>{this.index++;this.render();if(this.index===7){clearInterval(this.timer);this.timer=undefined;this.querySelector('[data-play]')!.textContent='Play sequence';this.querySelector('[data-play]')!.setAttribute('aria-pressed','false');}},2600);
+  });
+  document.addEventListener('visibilitychange',this.visibility);this.motion.addEventListener('change',this.motionChanged);window.addEventListener('beforeprint',this.print);this.motionChanged();this.render(false);
+ }
+ disconnectedCallback(){this.effects.dispose();this.stop();document.removeEventListener('visibilitychange',this.visibility);this.motion.removeEventListener('change',this.motionChanged);window.removeEventListener('beforeprint',this.print);}
+ private render(animate=true){
+  const i=this.index,s=steps[i];this.dataset.step=String(i);
+  const set=(selector:string,text:string)=>{this.querySelector(selector)!.textContent=text;};
+  set('.handoff-counter',`${String(i+1).padStart(2,'0')} / 08`);set('[data-event]',s.event);set('.handoff-step h3',s.title);set('.handoff-step p',s.copy);
+  set('[data-a-state]',i<4?'Recording':'Closed');set('[data-b-state]',i<5?'Not started':i===5?'Fresh process':'Reading');
+  set('[data-a-copy]',i<4?s.event:'Process terminated. No transcript transferred.');
+  set('[data-b-copy]',i<5?'No process yet.':i===5?'Empty conversation. Same store and scope.':i===6?'Constraint · decision · rejected path · next action':'Four structured facts + underlying evidence');
+  this.querySelector<HTMLElement>('[data-b-evidence]')!.style.visibility=i===7?'visible':'hidden';
+  this.querySelectorAll<HTMLElement>('[data-record]').forEach((row,n)=>{row.classList.toggle('is-pending',n>=s.count);row.querySelector('.record-check')!.textContent=n<s.count?'✓':'·';row.querySelector('.record-check')!.setAttribute('aria-label',n<s.count?'Recorded':'Not yet recorded');});
+  this.querySelector('.ledger-evidence')!.classList.toggle('is-pending',i<4);
+  this.querySelectorAll<HTMLButtonElement>('[data-step-button]').forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
+  this.querySelector<HTMLButtonElement>('[data-prev]')!.disabled=i===0;this.querySelector<HTMLButtonElement>('[data-next]')!.disabled=i===7;
+  if(animate)this.animateStep();
+ }
+}
+customElements.define('brain-handoff',BrainHandoff);
+</script>

@@ -1,0 +1,37 @@
+---
+import Figure from './Figure.astro';
+---
+<Figure number={2} title="One runtime, three entry points" caption="Responsibility view, not a complete crate dependency graph. CLI and SDK also expose store operations directly. Core types support every layer; they do not depend on SQLite. The optional Unix daemon wraps the same runtime.">
+ <brain-architecture data-route="read">
+  <div class="bf-toolbar" data-controls hidden><div class="bf-segment" aria-label="Trace an operation"><button data-route="read" aria-pressed="true">Recall a decision</button><button data-route="write" aria-pressed="false">Record a decision</button></div><button data-replay-motion class="bf-replay" aria-label="Replay the operation path">↻ Replay</button></div>
+  <div class="arch-interfaces">{[['MCP','Agent harness'],['CLI','Local command'],['SDK','Embedded Rust']].map(([name,sub]) => <div><span class="arch-port" aria-hidden="true"></span><b>{name}</b><small>{sub}</small></div>)}</div>
+  <div class="arch-runtime"><div class="arch-core"><span>CORE TYPES</span><small>Scopes · identity · provenance</small></div><div class="arch-stack"><div class="arch-layer" data-layer="retrieval"><span class="arch-index">01</span><div><b>Retrieval</b><small>Authorized candidates → ranked context</small></div><span class="arch-status">read</span></div><div class="arch-connector" aria-hidden="true">↓</div><div class="arch-layer" data-layer="store"><span class="arch-index">02</span><div><b>Store</b><small>Transactions · revisions · event log</small></div><span class="arch-status">read / write</span></div></div></div>
+  <div class="arch-disk"><div class="disk-rings" aria-hidden="true"><i></i><i></i><i></i></div><div><b>Shared SQLite file</b><small>WAL · FTS5 · versioned schema</small></div><span class="bf-kicker">PERSISTENT</span></div>
+  <p class="bf-explanation" aria-live="polite">Recall reads authorized records through retrieval, then returns ranked context to the caller.</p>
+ </brain-architecture>
+</Figure>
+<script>
+import {FigureMotion} from '../../scripts/figure-motion';
+class BrainArchitecture extends HTMLElement {
+ private motion!: FigureMotion;
+ private replay = () => {
+  this.motion.cancel();
+  const write=this.dataset.route==='write';
+  const path=write?['.arch-interfaces','.arch-core','[data-layer="store"]','.arch-disk']:['.arch-interfaces','[data-layer="retrieval"]','[data-layer="store"]','.arch-disk','[data-layer="retrieval"]'];
+  path.forEach((selector,i)=>this.motion.pulse(this.querySelector(selector),i*340));
+ };
+ disconnectedCallback(){this.motion.dispose();}
+ connectedCallback() {
+  this.motion=new FigureMotion(this);this.motion.onceVisible(this.replay);
+  this.querySelector('[data-replay-motion]')!.addEventListener('click',this.replay);
+  this.querySelector<HTMLElement>('[data-controls]')!.hidden=false;
+  this.querySelectorAll<HTMLButtonElement>('button[data-route]').forEach(button=>button.addEventListener('click',()=>{
+   this.dataset.route=button.dataset.route;
+   this.querySelectorAll('button[data-route]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+   this.querySelector('.bf-explanation')!.textContent=button.dataset.route==='write'?'A direct record operation validates core types and writes through the store. It does not need retrieval ranking.':'Recall reads authorized records through retrieval, then returns ranked context to the caller.';
+   this.replay();
+  }));
+ }
+}
+customElements.define('brain-architecture',BrainArchitecture);
+</script>

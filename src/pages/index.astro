@@ -1,0 +1,134 @@
+---
+import SiteDocument from '../layouts/SiteDocument.astro';
+const htmlAttributes = {"lang": "en"};
+const bodyAttributes = {"class": "home-page"};
+---
+<SiteDocument {htmlAttributes} {bodyAttributes}>
+<Fragment slot="head">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f4f1">
+  <link rel="icon" href="favicon.png?v=nan-shan" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=nan-shan">
+  <link rel="stylesheet" href="styles.css?v=footer-alignment">
+  <link rel="stylesheet" href="home.css?v=nan-shan">
+  <link rel="canonical" href="https://aryasomu.com/">
+  <link rel="alternate" type="application/rss+xml" title="Arya Somu Writing" href="https://aryasomu.com/writing/feed.xml">
+  <title>Arya Somu</title>
+  <meta name="description" content="Research, work, and notes by Arya Somu.">
+  <meta property="og:title" content="Arya Somu">
+  <meta property="og:description" content="Research, work, and notes by Arya Somu.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aryasomu.com/">
+  <meta property="og:site_name" content="Arya Somu">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Arya Somu">
+  <meta name="twitter:description" content="Research, work, and notes by Arya Somu.">
+  <script is:inline type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://aryasomu.com/#website",
+          "url": "https://aryasomu.com/",
+          "name": "Arya Somu",
+          "creator": {
+            "@id": "https://aryasomu.com/#person"
+          }
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": "https://aryasomu.com/#profilepage",
+          "url": "https://aryasomu.com/",
+          "name": "Arya Somu",
+          "isPartOf": {
+            "@id": "https://aryasomu.com/#website"
+          },
+          "mainEntity": {
+            "@id": "https://aryasomu.com/#person"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://aryasomu.com/#person",
+          "name": "Arya Somu",
+          "url": "https://aryasomu.com/",
+          "sameAs": [
+            "https://github.com/arpjw",
+            "https://www.linkedin.com/in/aryasomu/"
+          ]
+        }
+      ]
+    }
+  </script>
+</Fragment>
+
+  <main class="home-column" aria-labelledby="homepage-title">
+    <h1 class="sr-only" id="homepage-title">Arya Somu</h1>
+
+    <figure class="home-photo">
+      <img src="images/nan-shan.jpg" alt="Roerich’s Nan Shan, Tibetan Frontier, showing a small herd below snowcapped mountains under a deep blue sky" width="736" height="489" fetchpriority="high">
+    </figure>
+
+    <div class="home-contact">
+      <div class="home-profiles" role="group" aria-label="Social profiles">
+        <a href="https://x.com/0xarpjw" target="_blank" rel="noopener noreferrer" aria-label="X" title="X"><svg aria-hidden="true"><use href="images/home-social.svg#x"/></svg></a>
+        <a href="https://www.linkedin.com/in/aryasomu/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="images/home-social.svg#linkedin"/></svg></a>
+        <a href="https://github.com/arpjw" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg aria-hidden="true"><use href="images/home-social.svg#github"/></svg></a>
+        <a href="https://huggingface.co/arpjw" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face" title="Hugging Face"><svg aria-hidden="true"><use href="images/home-social.svg#huggingface"/></svg></a>
+      </div>
+      <details class="home-email">
+        <summary aria-label="Choose an email address: asomu@ucsd.edu or arya@laplaceresearch.org">
+          <span class="home-email-ucsd" aria-hidden="true">asomu@ucsd.edu</span>
+          <span class="home-email-laplace" aria-hidden="true">arya@laplaceresearch.org</span>
+        </summary>
+        <ul class="home-email-options">
+          <li><a href="mailto:asomu@ucsd.edu"><span>asomu@ucsd.edu</span> <span class="home-email-label">Personal</span></a></li>
+          <li><a href="mailto:arya@laplaceresearch.org"><span>arya@laplaceresearch.org</span> <span class="home-email-label">Business</span></a></li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="home-intro">
+      <p>Hi, I'm Arya Somu. I co-founded <a href="https://laplaceresearch.org/" target="_blank" rel="noopener noreferrer">Laplace Research</a>, an independent lab building models that reason about uncertain futures.</p>
+      <p>I study mathematics at <a href="https://math.ucsd.edu/" target="_blank" rel="noopener noreferrer">UC San Diego</a> and write at <a href="https://theepistemiccentury.com/" target="_blank" rel="noopener noreferrer">The Epistemic Century</a>. I’m also interested in high-performance computing and how markets aggregate information.</p>
+      <p>Elsewhere, you can find my <a href="/work/">work</a>, independent <a href="/projects/">projects</a>, and <a href="https://arpjw.com/" target="_blank" rel="noopener noreferrer">this</a>.</p>
+    </div>
+
+    <section class="home-research home-list" aria-labelledby="home-research-title">
+      <h2 id="home-research-title">Selected Research</h2>
+      <ol>
+        <li><a href="/papers/manufactured-skill-in-prediction-market-forecasting.pdf">Manufactured Skill in Prediction-Market Forecasting</a><span>Hirwa, Somu</span></li>
+        <li><a href="/papers/coherent-not-merely-accurate.pdf">Coherent, Not Merely Accurate</a><span>Hirwa, Somu</span></li>
+        <li><a href="/papers/tarot-draw-technical-report.pdf">Tarot-Draw Technical Report</a><span>Hirwa, Somu</span></li>
+        <li><a href="/papers/convictionbench.pdf">ConvictionBench Technical Report</a><span>Hirwa, Somu</span></li>
+      </ol>
+    </section>
+
+    <section class="home-writings home-list" aria-labelledby="home-writings-title">
+      <h2 id="home-writings-title">Writings</h2>
+      <ol>
+        <li><a href="writing/alignment-at-laplace-research">Alignment at Laplace Research</a><span>Volume VI</span></li>
+        <li><a href="writing/in-response-to-leopold-aschenbrenner">In Response to Leopold Aschenbrenner</a><span>Volume V</span></li>
+        <li><a href="writing/the-grid-is-the-limit">The Grid Is the Limit</a><span>Volume IV</span></li>
+        <li><a href="writing/the-handshake-moat">The Handshake Moat</a><span>Volume III</span></li>
+        <li><a href="writing/the-truth-behind-ai-doomerism">The Truth Behind AI Doomerism</a><span>Volume II</span></li>
+        <li><a href="https://theepistemiccentury.com/writing/the-epistemic-century/">The Epistemic Century</a><span>Volume I</span></li>
+      </ol>
+    </section>
+
+    <section class="home-technical-blogs home-list" aria-labelledby="home-technical-blogs-title">
+      <h2 id="home-technical-blogs-title">Technical Blogs</h2>
+      <ol>
+        <li><a href="writing/building-persistent-memory-for-coding-agents">Building Persistent Memory for Coding Agents in Rust</a><span>TB05</span></li>
+        <li><a href="writing/manufacturing-predictability">Manufacturing Predictability</a><span>TB04</span></li>
+        <li><a href="writing/compiling-a-training-step-into-one-kernel">Compiling a Training Step Into One CUDA Kernel</a><span>TB03</span></li>
+        <li><a href="writing/steering-the-pareto-frontier">Steering the Pareto Frontier</a><span>TB02</span></li>
+        <li><a href="writing/a-tiny-gpu-inside-qwen">A Tiny GPU Inside Qwen</a><span>TB01</span></li>
+      </ol>
+    </section>
+  </main>
+  <script is:inline src="home.js?v=email-rotation"></script>
+
+</SiteDocument>

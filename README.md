@@ -1,109 +1,119 @@
-aryasomu.com
+# aryasomu.com · Astro
 
-The homepage links to each section and carries the social profiles. Interior
-pages use one `← Home` link above the content, without a site navigation bar
-or footer. A table of contents can help readers move within a long page.
+The website is now authored in Astro and built as static HTML. Existing URLs,
+page designs, prose, interactive demos, papers, CSS, fonts, and redirects are
+preserved. The published site is built by GitHub Actions.
 
-## Projects
+## Local development
 
-`projects/index.html` lists public repositories and deployed projects by project
-type. Each entry links directly to its repository, or to its deployed site when
-it has no repository, and has a short description based on its README, source,
-or interface. Keep research, prototypes, and testnet work described at their
-actual scope. Profile READMEs, organization websites, and documentation
-repositories are omitted.
-
-The catalog puts project names and descriptions side by side on desktop and
-stacks them on phones. Keep the category jump links in the same order as the
-sections, and distinguish links to code, model weights, sites, apps, and demos.
-The catalog and its jump links work without JavaScript.
-
-## Research
-
-The homepage's Research heading is a plain title. Its `.home-research`
-list highlights selected Laplace papers and independent experiments, with links
-directly to their PDFs in `papers/`. Add papers and supporting
-links to the Research page, then update the homepage selection as needed.
-Research and Writings share the `.home-list` styles in `home.css`.
-
-## Writing
-
-The homepage's Writings heading is a plain title. Posts are plain HTML files in
-`writing/`, so they can be edited locally or in GitHub without a separate service.
-The Writing index links to its RSS feed. It and the article pages share
-`writing/reading-layout.css`, which loads Inter for navigation and labels.
-`writing/article.css` sets the 36rem reading column and loads Crimson Pro for
-titles, summaries and prose. Figures, controls and notes keep their own type.
-
-To publish a post:
-
-1. Copy `writing/post-template.txt` to `writing/your-post-slug.html`.
-2. Replace the title, one-line summary, metadata description, volume label,
-   canonical URL, and article text. Keep the shared `writing/article.css`
-   stylesheet and put the title block inside the reading column. Keep the
-   Home link and desktop table of contents together in `.writing-rail`. Give each
-   section a stable ID and add it to both tables of contents.
-   `writing/writing.js` marks the current section in the desktop guide and adds
-   a back-to-top button that appears near the end of each article. Put
-   a `.writing-citation__mark` beside the sentence it supports and link it to
-   a `.writing-citation__note` in the numbered Notes list. On wide screens the
-   script moves the note beside its marker. Give the marker its own ID so the
-   endnote can link back. `writing.js` numbers each `<h2>` (01, 02) and `<h3>`
-   (1.1, 1.2) in the body and in both tables of contents; add `data-unnumbered`
-   to a heading to skip it. Keep `<strong>` for a few key phrases; the shared
-   CSS renders it in semibold within the prose.
-   Draw charts as inline SVG with the shared `.wa-art` classes in
-   `writing/article.css`: one `.wa-wide` (600 wide) and one `.wa-narrow`
-   (340 wide) variant, direct labels instead of legends, an `aria-label` that
-   states the plotted values, and `data-wa-animate` for a one-time draw-in that
-   is skipped with reduced motion.
-   Use `.writing-figure` for figures, with a numbered
-   `.writing-figure__head` and a caption where needed.
-   Keep `writing-page writing-article-page` on `<body>`, and optionally add
-   `article-color-blue` or `article-color-rust` to choose an accent. The default
-   is teal.
-3. Add matching entries to the homepage's `.home-writings` list and
-   `.writing-list` in `writing/index.html`, an item to `writing/feed.xml`, and
-   the canonical URL to `sitemap.xml`. Keep each RSS
-   `<guid>` equal to the article's canonical URL, and set `<pubDate>` to its
-   actual publication time on this site in RFC 822 format. Visible publication
-   labels use Roman-numeral volumes instead of dates. Keep the same volume on
-   the Writing index and the article header. Volumes number the published essays
-   consecutively in publication order, starting at Volume I: give each new
-   article the next number after the highest volume in the latest index, and
-   when an article is removed, renumber the remaining ones so there are no gaps.
-   Keep the index newest-first. RSS dates
-   still record when the article became available, and research/citation dates
-   retain their factual meaning. Remove the "No posts yet" paragraph when publishing the
-   first post. Add a `Cite this essay` block at the end of the article with a
-   unique BibTeX key, its title, author, year, and canonical URL.
-4. Preview the site locally, then commit and push when ready. The post will appear
-   at `https://aryasomu.com/writing/your-post-slug` after GitHub Pages updates.
-   Link to articles without the `.html` extension everywhere: in site links,
-   canonical and Open Graph URLs, RSS links and GUIDs, the sitemap, and BibTeX.
-   GitHub Pages serves `writing/your-post-slug.html` at that clean URL. Do not
-   give an asset folder the same name as an article; use `your-post-slug-assets/`.
-   A plain `python3 -m http.server` preview will not resolve extensionless links.
-
-The template stays a `.txt` file so it is not published as a post.
-`writing/_article-preview.html` shows the reading layout with sample copy and
-lets you compare the three accent colors locally. GitHub Pages excludes the
-underscore file from the published site, and it must not be added to the
-Writing index.
-For another color, keep `<body class="writing-page">` and add this after the shared
-stylesheet in that post's `<head>`:
-
-```html
-<style>
-  .writing-page { --article-accent: #286f78; }
-</style>
+```sh
+npm ci
+npm run check
+npm run build:preview
+npm run preview
 ```
 
-Choose an accent with enough contrast against the light article background.
-The shared CSS continues to control typography and layout.
+Open **http://127.0.0.1:4323/**. This serves the complete Astro build, with no
+fallback to the old checkout. It includes Brain (TB05) at
+`/writing/building-persistent-memory-for-coding-agents` and its underscore alias.
+The canonical article is indexed; the old underscore URL redirects to it.
 
-Example index entry:
+For hot reload, run `npm run dev` (port 4324). To include drafts in hot reload:
+`INCLUDE_DRAFTS=1 npm run dev`. No-JavaScript fallbacks and the existing per-page
+scripts continue to work; this migration does not add a client-side router.
 
-```html
-<li><a href="your-post-slug">Your post title</a><span>Volume I</span></li>
+For the published set only:
+
+```sh
+npm run build
+npm run preview -- --release
 ```
+
+Astro 7.5.3 and the dependency tree are pinned. npm scripts use the locally pinned
+Node 22.23.4 without replacing the computer's global Node. An older host Node may
+print an engine warning while bootstrapping npm ci; the installed project runtime
+satisfies Astro's requirement.
+
+## Where to edit
+
+- `src/pages/index.astro`: homepage.
+- `src/pages/{work,projects,research,math}/index.astro`: section pages.
+- `src/pages/writing/`: published essays, technical blogs, index, and companions.
+- Other directories in `src/pages/`: existing interactive research pages, project
+  pages, the Genevieve entry point, and ConvictionBench redirects.
+- `src/layouts/SiteDocument.astro`: shared document shell. Each migrated page
+  retains its own head, body classes, CSS and scripts, preserving its visual style.
+- `src/components/BrainArticle.astro`, `src/components/figures/`,
+  `src/layouts/TechnicalArticle.astro`: component-based Brain article and animation.
+- `public/`: existing asset paths, PDFs, data, CSS, fonts, scripts, feed, sitemap,
+  robots.txt, and CNAME. There are no published HTML page copies here.
+- `src/drafts/`: local-only routes, injected by the Astro config for preview builds.
+
+Published pages are editable Astro markup, not HTML fetched from another server.
+Legacy scripts and embedded styles use `is:inline` to retain their existing
+execution order and global scope. Literal braces in article text are HTML
+entities so Astro does not interpret equations or code as template expressions.
+
+The previously compiled Genevieve application remains an unchanged static JS
+bundle, loaded by an Astro page at its existing URL. Its separate application
+source is not reconstructed here. Other pre-existing interactive scripts retain
+their existing implementations.
+
+## URL contract
+
+Articles remain `/writing/article-slug`, backed by `writing/article-slug.html`.
+Section and demo URLs such as `/research/`, `/writing/traffic/`, and
+`/papers/parity-playground/` remain backed by `index.html` in their directories.
+Explicit `.html` URLs still work. `scripts/build.mjs` restores this mixed file
+layout after Astro builds; the Astro server integration mirrors aliases during development.
+
+`docs/migration-manifest.json` records the 28 published pages and 137 original
+assets. Update its page entries when adding a section with a directory index.
+The existing canonical URLs, social metadata, RSS dates, sitemap, redirects,
+custom 404, domain file, and download paths are preserved.
+
+## Publishing articles
+
+Follow AGENTS.md. Keep essay volumes and technical-blog numbering separate. Use
+a matching existing Astro article as the template. Only after publication is
+approved, update the homepage and Writing index sources, public/writing/feed.xml,
+and public/sitemap.xml. Keep article links extensionless.
+
+Drafts are excluded from standard builds at route registration time, including
+their JS bundles and data download. A preview build is a separate output directory;
+it must never be uploaded as the published site. The workflow builds only dist/.
+
+For the Alignment article's existing generated figures, run
+`python3 scripts/build-alignment-figures.py`. The adapter targets the Astro source;
+the historical downloadable builder remains unchanged. The other existing model
+scripts still sit beside their CSV inputs and outputs under public/.
+
+## Validation
+
+- `npm run check`: Astro/TypeScript source checks; static vendor bundles are excluded.
+- `npm run build`: published routes, faithful copying of current public assets, and draft exclusion checks.
+- `npm run build:preview`: published set plus local preview routes.
+- `python3 scripts/verify-migration.py`: semantic comparison against the pre-migration
+  git revision (original asset hashes, elements, attributes, text, inline scripts/styles). Whitespace and
+  equivalent SVG self-closing syntax are normalized. This is a migration audit,
+  not a restriction against future intentional content edits.
+- `scripts/check_site.py`: Chromium comparison with the old server on port 8765
+  and the built migration on port 4323. Uses the existing Playwright environment
+  at `/opt/miniconda3/bin/python` on this Mac; adjust its browser path elsewhere.
+
+Browser reports and screenshots go into ignored review/. The completed comparison covered 52 desktop/mobile page loads with no measured differences or new runtime errors; the static audit found all 111 same-site targets resolvable. Additional checks covered 320, 430, 768 and 1280px, directory redirects, explicit HTML URLs, the 404, disclosures, and Brain controls. The old checkout at
+`/Users/aryasomu/Developer/arpjw.github.io` and the standalone Brain pilot are
+untouched, so both remain available for comparison.
+
+## Deployment
+
+`.github/workflows/pages.yml` is **manual-only**, with no push or pull-request
+trigger. It checks and builds the published set, then deploys dist/ through
+GitHub Pages. After explicit publication approval, commit/push the reviewed changes to main
+and manually run the workflow. GitHub Pages uses GitHub Actions as its source. Never upload .preview-dist/.
+
+The workflow follows the [Astro GitHub Pages guide](https://docs.astro.build/en/guides/deploy/github/),
+with automatic publishing deliberately disabled. `public/CNAME` retains the
+existing custom domain; no base-path change is needed.
+
+`docs/pre-astro-readme.md` preserves the former authoring documentation for reference.

@@ -1,0 +1,13 @@
+---
+import Figure from './Figure.astro';
+const tiers=[
+ {id:'L0',title:'The compact answer',hint:'A materialized value',code:'price_repr = "i64_bps"\nsource_event_seqs: [1]',copy:'A cached answer keeps a reference to its source event. It must be explicitly invalidated when the evidence changes.'},
+ {id:'L1',title:'The engineering decision',hint:'A typed, revisable claim',code:'kind: decision\nstatus: active\ncontent: "Use fixed-point basis points"',copy:'The decision records the selected representation. Constraints, rejected paths, and checkpoints remain separately inspectable.'},
+ {id:'L2',title:'The underlying event',hint:'Explicitly ingested evidence',code:'seq: 1\nkind: test.executed\npayload: { i64_bps_p99_ns: 410 }',copy:'Follow the source reference to the recorded event. The 410 ns payload is authored acceptance-test data, not a real pricing benchmark.'}
+];
+---
+<Figure number={3} title="An answer with a trail back to its evidence" caption="Illustrative projection onto actual fields. L0 is not automatically populated by the handoff fixture, and these tiers are not an automatic retrieval pipeline. Open each layer to inspect its different job.">
+ <div class="evidence-question"><span class="bf-kicker">QUESTION</span><p>Why are prices stored as integers?</p></div>
+ <div class="evidence-stack">{tiers.map((t,i)=><details class="evidence-tier" open={i===1}><summary><span class="tier-index">{t.id}</span><span><b>{t.title}</b><small>{t.hint}</small></span><span class="tier-expand" aria-hidden="true">+</span></summary><div class="tier-content"><pre><code>{t.code}</code></pre><p>{t.copy}</p></div></details>)}</div>
+ <div class="evidence-foot"><span aria-hidden="true">↳</span> Preserve the source. Expand only when the question needs it.</div>
+</Figure>

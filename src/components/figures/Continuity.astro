@@ -1,0 +1,70 @@
+---
+import Figure from './Figure.astro';
+const records = ['Decision', 'Rejected path', 'Constraint', 'Next action'];
+---
+<Figure number={1} title="What crosses a session boundary?" hero caption="Source and history already persist in Git. Brain carries additional engineering state only when it is explicitly recorded. The repository-only view omits unrecorded session facts; ordinary project documents can also preserve rationale.">
+  <brain-continuity data-connected="true">
+    <div class="bf-toolbar" data-controls hidden><div class="bf-segment" aria-label="Continuity mode"><button data-mode="false" aria-pressed="false">Repository only</button><button data-mode="true" aria-pressed="true">With Brain</button></div><button data-replay-motion class="bf-replay" aria-label="Replay the record transfer">↻ Replay</button></div>
+    <div class="continuity-head"><span>01 / Session A<br/><b>Work produces a trail</b></span><span>02 / Session B<br/><b>Work resumes here</b></span></div>
+    <svg viewBox="0 0 600 300" class="bf-svg continuity-wide" role="img" aria-label="Git preserves code and history. Four explicitly recorded engineering facts travel through SQLite to a new session.">
+      <defs><pattern id="ledger-lines" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6L6 0" stroke="#d7e2dd" stroke-width=".5"/></pattern></defs>
+      <path d="M300 8V286" class="boundary"/>
+      <text x="300" y="20" text-anchor="middle" class="svg-small">PROCESS BOUNDARY</text>
+      <path d="M30 62H570" class="neutral-line"/><circle cx="30" cy="62" r="4" class="neutral-dot"/><circle cx="570" cy="62" r="4" class="neutral-dot"/>
+      <text x="30" y="49" class="svg-label">Source · tests · Git history</text><text x="570" y="49" text-anchor="end" class="svg-small">ALREADY DURABLE</text>
+      <rect x="252" y="101" width="96" height="179" rx="4" fill="url(#ledger-lines)" stroke="#b1cbc4"/>
+      <text x="300" y="123" text-anchor="middle" class="svg-small ink" data-store-label>SQLITE</text>
+      {records.map((label,i) => <g class="engineering-thread">
+        <text x="30" y={151+i*33} class="svg-label">{label}</text>
+        <path d={`M155 ${147+i*33}H246 M354 ${147+i*33}H570`} class="thread"/>
+        <rect x="268" y={138+i*33} width="64" height="18" rx="2" class="record-slip"/>
+        <path d={`M277 ${147+i*33}H321`} class="thread"/>
+        <circle cx="570" cy={147+i*33} r="4" class="end-dot"/><rect x="0" y={143+i*33} width="10" height="8" rx="1.5" class="continuity-packet" aria-hidden="true"/>
+      </g>)}
+    </svg>
+    <div class="continuity-mobile" aria-label="What the next session receives"><div class="continuity-mobile-row"><span>Source + history</span><span>Git →</span><b>Available</b></div>{records.map((r,i) => <div class="continuity-mobile-row engineering-thread"><span>{r}</span><span class="record-slip">0{i+1} →</span><b class="recovery-state">Recorded</b></div>)}</div>
+    <p class="continuity-verdict" aria-live="polite">A new process. The same recorded engineering state.</p>
+  </brain-continuity>
+</Figure>
+<script>
+import {FigureMotion} from '../../scripts/figure-motion';
+class BrainContinuity extends HTMLElement {
+ private motion!: FigureMotion;
+ private replay = () => {
+  this.motion.cancel();
+  if (this.dataset.connected !== 'true') return;
+  this.querySelectorAll<SVGElement>('.continuity-packet').forEach((packet,i) => {
+   this.motion.animate(packet, [
+    {transform:'translateX(155px)',opacity:0},
+    {transform:'translateX(155px)',opacity:1,offset:.08},
+    {transform:'translateX(295px)',opacity:1,offset:.38},
+    {transform:'translateX(295px)',opacity:1,offset:.56},
+    {transform:'translateX(565px)',opacity:1,offset:.94},
+    {transform:'translateX(565px)',opacity:0},
+   ], {duration:1900,delay:i*150});
+  });
+  this.querySelectorAll('.continuity-mobile .engineering-thread').forEach((row,i) => {
+   this.motion.fly(row.children[0],row.children[1],String(i+1).padStart(2,'0'),i*160);
+   this.motion.fly(row.children[1],row.children[2],String(i+1).padStart(2,'0'),650+i*160);
+   this.motion.pulse(row.children[1],300+i*160);
+  });
+ };
+ disconnectedCallback(){this.motion.dispose();}
+ connectedCallback() {
+  this.motion=new FigureMotion(this);
+  this.motion.onceVisible(this.replay);
+  this.querySelector('[data-replay-motion]')!.addEventListener('click',this.replay);
+  this.querySelector<HTMLElement>('[data-controls]')!.hidden = false;
+  this.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach(button => button.addEventListener('click', () => {
+   const connected = button.dataset.mode === 'true'; this.dataset.connected = String(connected);
+   this.querySelector('[data-store-label]')!.textContent = connected ? 'SQLITE' : 'NO RECORD';
+   this.querySelector('svg')!.setAttribute('aria-label', connected ? 'Git preserves code and history. Four explicitly recorded engineering facts travel through SQLite to a new session.' : 'Git preserves code and history. Unrecorded decisions, rejected paths, constraints, and next actions have no durable path to a new session.');
+   this.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+   this.querySelector('.continuity-verdict')!.textContent = connected ? 'A new process. The same recorded engineering state.' : 'Unrecorded rationale has no durable path to the next session.';
+   this.querySelectorAll('.recovery-state').forEach(n => n.textContent = connected ? 'Recorded' : 'Missing');
+   this.replay();
+  }));
+ }
+}
+customElements.define('brain-continuity', BrainContinuity);
+</script>

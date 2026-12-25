@@ -1,0 +1,62 @@
+---
+import Figure from './Figure.astro';
+import DataTable from './DataTable.astro';
+import data from '../../data/measurements.json';
+const rows=data.scale;
+const fields=['search_p50_ms','search_p95_ms','search_p99_ms'] as const;
+const fmt=(v:number)=>v.toFixed(2);
+---
+<Figure number={6} title="How much context can a local runtime carry?" caption="Warm in-process APIs on Apple M3, Rust release build. Medians of three per-run statistics at each size; eight search warmups, 160 measured searches and 40 contexts per run. Count uses a logarithmic axis; latency starts at zero. Background activity was uncontrolled.">
+ <brain-latency data-series={JSON.stringify(rows)}>
+  <div class="bf-toolbar" data-controls hidden><label for="latency-percentile">Search percentile</label><div class="bf-segment" id="latency-percentile" role="group" aria-label="Search percentile">{['p50','p95','p99'].map(p=><button data-percentile={p} aria-pressed={p==='p95'}>{p}</button>)}</div></div>
+  <div class="chart-legend"><span class="series-search">Search <b data-percentile-label>p95</b></span><span class="series-context">Context p95</span></div>
+  {[{w:600,h:330,left:43,right:495,bottom:275},{w:320,h:290,left:34,right:244,bottom:235}].map(({w,h,left,right,bottom})=>{
+   const x=(n:number)=>left+(Math.log10(n)-2)/3*(right-left),y=(n:number)=>bottom-n/125*(bottom-35);
+   const path=(f:typeof fields[number]|'context_p95_ms')=>rows.map((r,i)=>`${i?'L':'M'}${x(r.count)},${y(r[f])}`).join(' ');
+   return <svg class:list={['bf-svg',w===600?'chart-wide':'chart-narrow']} viewBox={`0 0 ${w} ${h}`} role="img" aria-label="Search and context latency versus memory count. At 100,000 records search p95 is 57.91 ms and context p95 is 114.90 ms. Full values in the data table.">
+    <text x={left} y="17" class="svg-small">LATENCY / ms</text>
+    {[0,25,50,75,100,125].map(t=><g><line x1={left} y1={y(t)} x2={right} y2={y(t)} class="grid"/><text x={left-9} y={y(t)+4} text-anchor="end" class="svg-tick">{t}</text></g>)}
+    {[100,1000,10000,100000].map(n=><text x={x(n)} y={bottom+22} text-anchor="middle" class="svg-tick">{n===100?'100':n/1000+'k'}</text>)}
+    <text x={left} y={bottom+45} class="svg-small">MEMORIES / log scale</text>
+    <path d={path('context_p95_ms')} class="chart-line context"/>
+    {fields.map(f=><g data-search-series={f} style={f==='search_p95_ms'?'':'display:none'}><path d={path(f)} class="chart-line search"/>{rows.map(r=><circle cx={x(r.count)} cy={y(r[f])} r="4" class="search-point"/>)}<text x={right+8} y={y(rows[4][f])+4} class="svg-label ink">{rows[4][f].toFixed(1)}</text></g>)}
+    {rows.map((r,i)=><g data-point={i}><line x1={x(r.count)} y1="32" x2={x(r.count)} y2={bottom} class="selection-line" style={i===4?'':'opacity:0'}/><circle cx={x(r.count)} cy={y(r.context_p95_ms)} r="4" class="context-point"/></g>)}
+    <text x={right+8} y={y(rows[4].context_p95_ms)+4} class="svg-label rust">114.9</text>
+   </svg>;
+  })}
+  <div class="latency-inspector"><div class="bf-toolbar" data-controls hidden><label for="working-set">Working set</label><select id="working-set">{rows.map((r,i)=><option value={i} selected={i===4}>{r.count.toLocaleString('en-US')} memories</option>)}</select></div><dl class="metric-strip" aria-live="polite" aria-atomic="true"><div><dt>Search <span data-percentile-label>p95</span></dt><dd data-search-value>57.91 <small>ms</small></dd></div><div><dt>Context p95</dt><dd data-context-value>114.90 <small>ms</small></dd></div><div><dt>Database</dt><dd data-size-value>161.04 <small>MiB</small></dd></div></dl></div>
+ </brain-latency>
+ <DataTable headers={['Memories','Search p50 ms','Search p95 ms','Search p99 ms','Context p95 ms','MiB']} rows={rows.map(r=>[r.count,fmt(r.search_p50_ms),fmt(r.search_p95_ms),fmt(r.search_p99_ms),fmt(r.context_p95_ms),fmt(r.database_mib)])} caption="Three seeds per size. Percentiles are medians of per-run statistics, not pooled service guarantees."/>
+</Figure>
+<script>
+import {FigureMotion} from '../../scripts/figure-motion';
+type ScaleRow = (typeof import('../../data/measurements.json'))['scale'][number];
+class BrainLatency extends HTMLElement {
+ private motion!: FigureMotion;
+ disconnectedCallback(){this.motion.dispose();}
+ connectedCallback(){
+  this.motion=new FigureMotion(this);
+  this.motion.onceVisible(()=>this.querySelectorAll<SVGPathElement>('.chart-line').forEach(path=>{
+   if(!path.getBoundingClientRect().width)return;
+   const length=path.getTotalLength();
+   this.motion.animate(path,[{strokeDasharray:String(length),strokeDashoffset:String(length)},{strokeDasharray:String(length),strokeDashoffset:'0'}],{duration:1000});
+  }));
+  const rows: ScaleRow[] = JSON.parse(this.dataset.series!);
+  let percentile:'p50'|'p95'|'p99'='p95';const select=this.querySelector('select')!;
+  this.querySelectorAll<HTMLElement>('[data-controls]').forEach(n=>n.hidden=false);
+  const render=()=>{
+   this.motion.cancel();
+   const i=Number(select.value),r=rows[i],field=`search_${percentile}_ms` as const;
+   this.querySelectorAll<SVGElement>('[data-search-series]').forEach(n=>n.style.display=n.dataset.searchSeries===field?'':'none');
+   this.querySelectorAll<SVGElement>('[data-point]').forEach(n=>n.querySelector<SVGElement>('.selection-line')!.style.opacity=n.dataset.point===String(i)?'1':'0');
+   this.querySelectorAll('svg').forEach(svg=>svg.setAttribute('aria-label',`Warm search ${percentile} and context p95 latency versus memory count. At 100,000 records: search ${rows[4][field].toFixed(2)} ms, context 114.90 ms. Full values in data table.`));
+   this.querySelectorAll('[data-percentile-label]').forEach(n=>n.textContent=percentile);
+   this.querySelector('[data-search-value]')!.innerHTML=`${r[field].toFixed(2)} <small>ms</small>`;this.querySelector('[data-context-value]')!.innerHTML=`${r.context_p95_ms.toFixed(2)} <small>ms</small>`;this.querySelector('[data-size-value]')!.innerHTML=`${r.database_mib.toFixed(2)} <small>MiB</small>`;
+   this.querySelectorAll<SVGElement>(`[data-search-series="${field}"]`).forEach(n=>this.motion.animate(n,[{opacity:.25},{opacity:1}],{duration:250}));
+   this.querySelectorAll<HTMLButtonElement>('[data-percentile]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.percentile===percentile)));
+  };
+  this.querySelectorAll<HTMLButtonElement>('[data-percentile]').forEach(b=>b.addEventListener('click',()=>{percentile=b.dataset.percentile as typeof percentile;render();}));select.addEventListener('change',render);
+ }
+}
+customElements.define('brain-latency',BrainLatency);
+</script>

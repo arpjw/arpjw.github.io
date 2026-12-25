@@ -1,0 +1,15 @@
+---
+import Figure from './Figure.astro';
+import DataTable from './DataTable.astro';
+import data from '../../data/measurements.json';
+const labels=['Lexical','Feature hash','Hybrid','Hybrid + links'];
+---
+<Figure number={8} title="More machinery. No observed recall gain." caption="Six labeled queries with two relevant records each and overlapping distractors. Five timing repeats do not add independent questions. Feature hashing uses lexical/subword features, not a learned embedding model. This diagnostic set does not rank retrieval systems generally.">
+ <div class="quality-summary"><span class="quality-value">16.7<small>%</small></span><div><b>Recall@5 in every mode</b><p>Adding vectors and links did not recover more of the relevant records on this fixture.</p></div></div>
+ <div class="quality-axis"><span>Recall@5</span><span>0%</span><span>100%</span></div>
+ <div class="quality-rows">{data.quality.map((r,i)=><div class="quality-row"><b>{labels[i]}</b><div class="quality-track"><span style={`width:${r.recall_at_5*100}%`}></span><i></i></div><span>{(r.recall_at_5*100).toFixed(1)}%</span></div>)}</div>
+ <div class="quality-rule"></div>
+ <div class="quality-cost-title"><span class="bf-kicker">SAME RECALL, DIFFERENT QUERY COST</span><small>p95 / 0–0.6 ms</small></div>
+ <div class="quality-costs">{data.quality.map((r,i)=><div><span>{labels[i]}</span><div class="cost-track"><i style={`height:${r.latency_p95_ms/.6*100}%`}></i></div><b>{r.latency_p95_ms.toFixed(3)}</b></div>)}</div>
+ <DataTable headers={['Mode','Recall@5','Precision@5','MRR','p95 ms']} rows={data.quality.map((r,i)=>[labels[i],r.recall_at_5.toFixed(3),r.precision_at_5.toFixed(3),r.reciprocal_rank.toFixed(3),r.latency_p95_ms.toFixed(3)])} caption="Six questions, two relevant records per question, five timing repeats. Latency columns are separate from quality measurements."/>
+</Figure>
