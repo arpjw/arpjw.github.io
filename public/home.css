@@ -188,7 +188,7 @@ html:has(.home-page) { background: #f4f4f1; }
 .home-intro li + li { margin-top: 0.2rem; }
 .home-intro li::marker { color: var(--home-faint); }
 
-.home-list { margin-top: 2.65rem; }
+.home-list { margin-top: 2rem; }
 .home-list h2 { margin: 0 0 0.65rem; font-size: inherit; font-weight: 400; }
 .home-list ol { list-style: none; padding: 0; margin: 0; }
 .home-list li {
@@ -196,7 +196,7 @@ html:has(.home-page) { background: #f4f4f1; }
   grid-template-columns: minmax(0, 1fr) max-content;
   align-items: baseline;
   gap: 0.8rem;
-  padding-block: 0.26rem;
+  padding-block: 0.18rem;
 }
 .home-list li a { width: fit-content; }
 .home-list li span { color: var(--home-faint); font-variant-numeric: tabular-nums; white-space: nowrap; }
