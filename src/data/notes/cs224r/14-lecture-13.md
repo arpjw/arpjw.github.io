@@ -8,24 +8,24 @@ pdf: "https://cs224r.stanford.edu/spring_2025/slides/13_cs224r_metarl_2025.pdf"
 pages: "7–25, 29–37"
 ---
 
-Multi-task RL supplies a task description. Meta-RL asks an agent to infer how to behave from experience with a task, often when the task identity is hidden. Training therefore optimizes not only behavior, but an adaptation procedure.
+In multi-task RL, we give the agent a task description. In meta-RL, the agent often has to work out the task from experience. Training therefore needs to teach both how to act and how to adapt as more information arrives.
 
 ### A policy can learn without changing weights
 
-A recurrent policy receives observations, previous actions, and rewards. Its hidden state summarizes the interaction history, allowing its behavior to change as it discovers what task it is in. Network weights may remain fixed at meta-test time even while the agent adapts through memory.
+A recurrent policy receives observations, previous actions, and rewards. Its hidden state keeps track of that history, so its behavior can change as it learns about the task. At meta-test time, the weights can stay fixed while memory drives the adaptation.
 
-Reset boundaries are essential. Memory may persist across episodes belonging to one task, since earlier attempts contain useful evidence. It must be reset between independent tasks when the evaluation assumes no information carries over. Accidentally sharing context across tasks changes the problem being measured.
+When memory resets matters. Keeping it across episodes of the same task lets the agent use what it learned in earlier attempts. Between independent tasks, reset it if the evaluation assumes no information carries over. Otherwise, shared context changes the problem we're measuring.
 
 ### Hidden tasks create partial observability
 
-The same visible state can call for different actions depending on an unobserved goal or environment parameter. History is useful because it reveals that latent task. Seen this way, meta-RL is a partially observable control problem whose missing information includes the task itself.
+The same visible state may call for different actions depending on a hidden goal or environment parameter. History helps the agent infer that missing information. From this perspective, meta-RL is a partially observable control problem in which the task itself is partly hidden.
 
-Success depends on the relationship between training and test tasks. Fast adaptation within a familiar task family is not evidence of unrestricted adaptation to arbitrary new objectives or dynamics.
+The relationship between training and test tasks still matters. Quickly adapting to a familiar family of tasks doesn't show that the agent can adapt to arbitrary new objectives or dynamics.
 
 ### Exploration must gather useful evidence
 
-A meta-agent may need to spend early actions learning which task it faces, even when those actions earn little immediate reward. This creates a coupled problem: an exploration strategy is only useful if the later policy can exploit its information, and the later policy cannot learn to do so without informative experience.
+Early actions may be useful mainly because they reveal which task the agent faces. Learning this behavior is tricky: exploration needs to gather information the later policy can use, but that policy needs informative experience to learn how to use it.
 
-Context-based approaches such as PEARL infer a latent task representation and use posterior sampling for behavior. This can be effective, but sampling plausible task behaviors need not discover a purely informational action, such as reading a sign before choosing a route.
+Methods such as PEARL infer a latent task representation from context and use posterior sampling to guide behavior. This can work well, but trying behaviors for plausible tasks may miss actions whose main purpose is gathering information. Reading a sign before choosing a route is one example.
 
 Further reading: Duan et al., [RL²: Fast Reinforcement Learning via Slow Reinforcement Learning](https://arxiv.org/abs/1611.02779).

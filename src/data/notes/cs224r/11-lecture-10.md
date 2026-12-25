@@ -8,24 +8,24 @@ pdf: "https://cs224r.stanford.edu/spring_2025/slides/10_cs224r-rl_for_reasoning_
 pages: "7–29, 30–41"
 ---
 
-A reasoning model can be viewed as a policy acting on its current problem and partial solution. An action extends that solution; a verifier supplies feedback about the result. The central difficulty is assigning credit to intermediate steps when reliable feedback arrives only at the end.
+We can think of a reasoning model as a policy that acts on a problem and its partial solution. Each action adds to the solution, and a verifier provides feedback on the result. The hard part is figuring out which steps helped when reliable feedback only arrives at the end.
 
 ### A correct ending can hide a bad step
 
-Training only on successful sampled solutions is attractive because final answers may be easy to check. But a successful trajectory can contain irrelevant, lucky, or misleading intermediate work. Positive-only filtering does not identify which steps caused success, and can reinforce patterns tied to the training prompts.
+Keeping only successful sampled solutions is appealing when final answers are easy to check. But a correct answer can follow irrelevant steps, lucky guesses, or misleading reasoning. Filtering for success alone doesn't tell us which steps mattered, and it can reinforce patterns specific to the training prompts.
 
-Outcome supervision answers whether the attempt succeeded. Process supervision tries to say something about the steps that produced it. The latter is useful only when its scores track progress rather than merely recognizing familiar-looking text.
+Outcome supervision tells us whether the attempt worked. Process supervision gives feedback on the steps along the way. That feedback is useful when it measures progress toward a solution, rather than just rewarding familiar-looking explanations.
 
 ### Progress depends on a continuation policy
 
-The lecture develops process advantage estimates from rollouts: compare the chance of eventual success before and after a step, using a particular prover or continuation policy. A step is valuable when it improves the continuation's prospects, not simply because it resembles a reference explanation.
+The lecture estimates process advantages using rollouts from a particular prover or continuation policy. We compare the chance of eventual success before and after a step. A useful step improves what the continuation policy can do from there, even if it doesn't resemble a reference explanation.
 
-This makes the evaluator's capability central. A weak continuation policy may fail to benefit from a sound intermediate result; an unusual but useful step may look bad to an evaluator that cannot finish from it. Rollout-based estimates also have sampling noise and can be expensive.
+This makes the evaluator's ability important. A weak continuation policy may be unable to use a sound intermediate result. It may also judge an unusual but useful step poorly because it can't finish the solution. Rollout estimates have sampling noise, and collecting enough of them can be expensive.
 
 ### Learning how to spend computation
 
-Longer reasoning permits checking, revision, and backtracking. Those actions must earn their computational cost through improved outcomes. A useful evaluation separates the quality of one sampled solution from gains due to generating many candidates and selecting among them.
+Longer reasoning gives the model room to check, revise, and backtrack. Those extra actions are useful when they improve outcomes enough to justify their cost. Evaluation should separate the quality of one sampled solution from improvements due to generating many candidates and choosing among them.
 
-The practical question is whether a training signal produces better problem solving on new problems at a comparable inference budget. More tokens or a higher process score alone do not settle that question.
+The practical test is whether the training signal improves performance on new problems at a comparable inference budget. More tokens or a higher process score alone doesn't answer that question.
 
 Further reading: [Scaling Automated Process Verifiers for LLM Reasoning](https://arxiv.org/abs/2410.08146), the work discussed in the lecture under “Rewarding Progress.”

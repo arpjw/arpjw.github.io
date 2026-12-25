@@ -8,26 +8,26 @@ pdf: "https://cs224r.stanford.edu/spring_2025/slides/17_rl_for_robotics.pdf"
 pages: "14–20, 39–60, 61–77"
 ---
 
-Simulation makes large-scale robot training possible, but a policy eventually encounters real friction, contact, latency, and sensing. The lecture focuses on how to bridge that gap with learned adaptation and carefully chosen information interfaces.
+Simulation lets us train robots at a much larger scale. The challenge comes when the policy meets real friction, contact, delays, and sensor readings. This lecture looks at ways to adapt to those differences and choose what information the policy should use.
 
 ### Privileged information during training
 
-Rapid Motor Adaptation trains a base policy in simulation with a latent representation of environmental properties. An adaptation module learns to infer that representation from recent proprioception and action history. At deployment, the policy uses the inferred latent instead of privileged simulator parameters.
+Rapid Motor Adaptation trains a base policy in simulation using a latent representation of environmental properties. An adaptation module learns to estimate that representation from recent proprioception and action history. On the real robot, this estimate replaces the privileged simulator information.
 
-The system can therefore adapt its behavior online while keeping its trained weights fixed. This is inference from recent experience, distinct from running gradient-based policy learning on the physical robot. Domain randomization supplies variation during training; the adaptation mechanism uses interaction history to respond to the current setting.
+The robot can then adjust its behavior while keeping its trained weights fixed. It is inferring the current situation from recent experience, rather than running gradient-based policy learning on the robot. Domain randomization provides varied training conditions; the adaptation module uses history to respond to the conditions it encounters.
 
 <!-- visual:adaptation -->
 
 ### Seeing terrain before contacting it
 
-Proprioception reveals terrain through its effect on motion, often after contact. Vision offers the possibility of anticipating an obstacle. The lecture develops teacher-student approaches in which a teacher has privileged terrain information and a deployable student learns from depth observations and history.
+Proprioception tells the robot about terrain through its effect on movement, often after contact. Vision can help it anticipate what's ahead. The lecture uses teacher-student approaches: a teacher gets privileged terrain information during training, while the deployable student learns from depth observations and history.
 
-Distillation turns an easier training-time information problem into a harder deployment-time perception-and-control problem. Its success depends on the student observations containing enough information, and on exposure to the situations encountered in deployment.
+The student has to learn to control the robot with less direct information than the teacher had. For distillation to work, its observations need to contain enough useful evidence, and training needs to cover the situations it will encounter during deployment.
 
 ### Representation is an empirical choice
 
-An explicit map can support planning and inspection, but also introduces estimation errors and integration costs. Direct learned representations remove some of that machinery while making other failure modes harder to diagnose. The lecture's comparisons support conclusions about the evaluated systems, rather than a universal claim that mapping is unnecessary.
+An explicit map can help with planning and inspection, but it adds estimation errors and integration work. Direct learned representations remove some of those components, while making certain failures harder to diagnose. The lecture's comparisons tell us about the systems tested; they don't establish that maps are unnecessary in general.
 
-The later manipulation examples emphasize contact-rich behavior and the limits of simulation for more difficult physical interactions. Better dynamics, better task rewards, and robust sensing remain intertwined challenges.
+The later manipulation examples show how demanding contact-rich tasks can be for simulation. Accurate dynamics, useful rewards, and reliable sensing all matter, and improving one doesn't remove the need for the others.
 
 Further reading: Kumar et al., [RMA: Rapid Motor Adaptation for Legged Robots](https://arxiv.org/abs/2107.04034).

@@ -8,22 +8,22 @@ pdf: "https://cs224r.stanford.edu/spring_2025/slides/section_q_learning_tutorial
 pages: "18–31"
 ---
 
-The supplementary session connects Bellman updates to the mechanics of a neural-network implementation. Its most useful distinction is between an algorithm's mathematical target and the computation graph used to fit that target.
+This session connects the Bellman update to the code that trains a Q-network. A useful habit is to check two things separately: whether the target is correct, and whether gradients flow through the intended parts of the computation.
 
 ### Which quantity gets differentiated?
 
-The online network predicts Q(s, a) for the action actually stored in the transition. The target is computed from the observed reward and a next-state estimate, then detached. The optimizer moves the prediction toward that fixed number for the current update. A target network alone is not a substitute for checking gradient flow.
+The online network predicts Q(s, a) for the action stored in the transition. We compute the target from the observed reward and a next-state estimate, then detach it. For this update, the optimizer moves the prediction toward a fixed number. Even with a target network, it's worth checking that gradients stop where they should.
 
-A hard target update periodically copies online weights. A Polyak update moves target weights a small fraction toward the online network each step. Both slow target drift, but they operate on different schedules and require corresponding hyperparameter choices.
+A hard update periodically copies the online weights into the target network. A Polyak update moves the target weights a small fraction toward the online weights each step. Both slow down changes to the target, but their schedules and hyperparameters work differently.
 
 ### Three checks before tuning
 
-- **Action indexing:** a discrete Q-network outputs a value for every action, but the regression loss uses the component corresponding to the recorded action.
-- **Episode boundaries:** a true terminal target contains no future value. Time-limit truncations require the environment's intended semantics and the correct final observation.
-- **Value scale:** reward magnitude, discounting, and episode duration affect the scale of Q. A growing loss can reflect a scale problem as well as an algorithmic bug.
+- **Action indexing:** the network outputs a value for every discrete action. Use the value for the recorded action when computing the regression loss.
+- **Episode boundaries:** a true terminal target has no future value. For time-limit truncations, check the environment's intended behavior and use the correct final observation.
+- **Value scale:** reward size, discounting, and episode duration all affect the scale of Q. A rising loss can come from those scales as well as from a bug.
 
-Huber loss and gradient clipping can reduce the influence of large updates. Neither repairs an incorrect target. Replay reduces adjacent-sample correlation, but the buffer can still have poor coverage or stale behavior.
+Huber loss and gradient clipping can soften large updates, but they won't fix a wrong target. Replay reduces correlation between adjacent samples. It still needs useful coverage, and its data can reflect outdated behavior.
 
 ### Reading value estimates skeptically
 
-Maximization turns estimation noise into selection bias. Double estimators reduce this coupling; taking a minimum across critics introduces a different, conservative tendency. More critics are not automatically more accurate. It is useful to compare predicted values with realized returns under the evaluated policy, while accounting for discounting and stochastic outcomes.
+Maximization tends to select optimistic errors. Double estimators reduce that effect; taking the minimum across critics adds a more conservative tendency. Adding critics doesn't automatically make the values accurate. A useful check is to compare predictions with returns actually achieved by the evaluated policy, allowing for discounting and randomness.

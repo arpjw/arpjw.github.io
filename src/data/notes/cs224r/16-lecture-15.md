@@ -8,24 +8,24 @@ pdf: "https://cs224r.stanford.edu/spring_2025/slides/15_cs224r_hierarchy_2025.pd
 pages: "5–21, 27–43"
 ---
 
-A hierarchy separates decisions about what to accomplish from the low-level actions that accomplish it. A high-level policy chooses a goal or skill; a low-level policy translates that choice into several environment actions.
+A hierarchical policy makes decisions at two levels. The high-level policy chooses a goal or skill. The low-level policy turns that choice into a sequence of actions in the environment.
 
 ### Choosing an abstraction
 
-A high-level action might be a target state, an image of a desired scene, or a language instruction. These representations differ in precision, expressiveness, and how easily a controller can follow them. A compact vocabulary of skills simplifies planning but can exclude behaviors the task eventually requires.
+We can express a high-level goal as a target state, an image, or a language instruction. Each offers a different mix of precision, flexibility, and ease of execution. A small set of skills makes planning simpler, but may leave out a behavior the task eventually needs.
 
-The hierarchy also operates at different timescales. Holding a goal fixed lets the low-level controller make progress; changing it too frequently can defeat that purpose. Waiting indefinitely for an unreachable subgoal can stall the agent. Fixed switching periods and learned termination rules make different compromises.
+Timing matters too. The low-level controller needs enough time to make progress on a goal. Changing goals too often interrupts that progress, while waiting forever on an unreachable goal can leave the agent stuck. Fixed switching periods and learned termination rules handle this tradeoff differently.
 
 <!-- visual:hierarchy -->
 
 ### Training the levels together or separately
 
-Separately trained controllers make it possible to reuse skills and demonstrations. Joint training can adapt the components to one another, but each level changes the effective problem faced by the other.
+Training the controllers separately makes it easier to reuse existing skills and demonstrations. Training them jointly lets them adapt to one another. The difficulty is that, as one level changes, it also changes the learning problem for the other.
 
-For off-policy hierarchical learning, this becomes a specific replay issue: the same high-level command can produce a different state transition after the low-level policy changes. Old high-level experience is therefore stale in more than its action probabilities. Methods such as HIRO address the mismatch through high-level action relabeling or correction.
+This creates a particular problem for replay. After the low-level policy changes, the same high-level command may lead to a different state. Old high-level experience is then outdated in more than just its action probabilities. Methods such as HIRO use high-level action relabeling or correction to address this mismatch.
 
 ### Goals as interfaces
 
-Language-conditioned hierarchies use a familiar, compositional interface, while image-goal approaches specify visual outcomes directly. The lecture's examples connect language feedback and generated visual subgoals to learned controllers. In both cases, the proposed goal must remain grounded in what the low-level system can actually achieve.
+Language gives us a familiar way to compose goals; image goals specify a desired visual outcome directly. The lecture connects both language feedback and generated visual subgoals to learned controllers. In either case, the goal needs to describe something the low-level system can actually achieve.
 
-A useful evaluation checks whether the hierarchy extends the achievable horizon, reuses skills across tasks, and recovers when a subgoal fails. Attractive intermediate plans are not sufficient if the controller cannot realize them reliably.
+A useful hierarchy should help the agent complete longer tasks, reuse skills, and recover from failed subgoals. Evaluation needs to check those behaviors, including whether the controller can reliably carry out its intermediate plans.

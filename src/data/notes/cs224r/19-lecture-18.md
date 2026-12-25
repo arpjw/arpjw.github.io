@@ -8,22 +8,22 @@ pdf: "https://cs224r.stanford.edu/spring_2025/slides/18_cs224r_frontiers_how_to_
 pages: "4–27, 34–47"
 ---
 
-The final lecture brings the course back to a few unresolved questions: how to specify the right objective, how to use prior knowledge, how to learn efficiently from large datasets, and how to evaluate behavior that changes after deployment. These are the frontiers discussed in the Spring 2025 course, rather than a claim about the latest state of the field.
+The final lecture returns to several open questions: choosing useful objectives, drawing on prior knowledge, learning from large datasets, and evaluating behavior after deployment. This is the course's Spring 2025 view of the field, rather than a survey of the latest results.
 
 ### Capable optimization exposes weak objectives
 
-A stronger agent has more ways to exploit a proxy reward. Reward specification and evaluation therefore become more important as optimization improves. Learned rewards can help express difficult objectives, but they move part of the specification problem into data collection, model generalization, and feedback quality.
+As agents become more capable, they can find more ways to exploit a proxy reward. That makes reward specification and evaluation increasingly important. Learning the reward can help with difficult objectives, but then data quality, generalization, and feedback become part of getting that objective right.
 
-World models and pretrained policies offer substantial prior knowledge. The open question is how reliably that knowledge supports decisions under a changed environment or objective. Predicting familiar observations is different from controlling a system through unfamiliar interventions.
+World models and pretrained policies bring substantial prior knowledge. The question is how reliably they can use it when the environment or objective changes. Predicting familiar observations doesn't, by itself, establish that a model can guide unfamiliar actions successfully.
 
 ### Scaling requires an evaluation story
 
-More offline data does not automatically fix errors on unsupported actions. More online experience does not automatically produce a faithful value function. Evaluate the actual distribution of tasks and decisions, including the shifts that matter in deployment, rather than relying only on a convenient aggregate benchmark.
+More offline data doesn't automatically fix estimates for unsupported actions. More online experience doesn't automatically make the value function accurate. Evaluation needs to cover the tasks and decisions we care about, including likely deployment shifts. A single aggregate benchmark may leave those questions unanswered.
 
 ### Research as reducing uncertainty
 
-A promising project combines an important problem with a tractable way to learn something about it. Before building a large system, identify the assumption most likely to invalidate the idea and design a small experiment that tests it directly.
+A promising project starts with an important problem and a manageable way to investigate it. Before building a large system, find the assumption most likely to make the idea fail. Then design a small experiment that tests that assumption directly.
 
-A practical sequence is to establish a simple baseline, isolate one proposed mechanism, and decide in advance what outcome would change the next step. If a result fails, distinguish a broken implementation from an incorrect hypothesis. If it succeeds, test whether a simpler explanation accounts for the gain.
+Start with a simple baseline, isolate the mechanism you want to study, and decide what result would change your next step. If the experiment fails, check whether the implementation or the hypothesis is responsible. If it succeeds, look for a simpler explanation of the improvement.
 
-The connection to the rest of the course is close: good research, like good exploration, spends limited resources on observations that can change a decision. A negative result can be useful when it rules out a concrete possibility and is reported with enough detail to interpret.
+This connects back to exploration: spend limited resources on evidence that can change a decision. A negative result can still be useful when it rules out a specific possibility and includes enough detail for someone else to understand why.

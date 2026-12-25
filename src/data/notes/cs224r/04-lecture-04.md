@@ -8,24 +8,24 @@ pdf: "https://cs224r.stanford.edu/spring_2025/slides/04_cs224r_actor_critic_2025
 pages: "6–35"
 ---
 
-An actor chooses actions; a critic estimates their future consequences. The critic gives the actor a more informative learning signal than raw episode return, at the cost of introducing estimation error.
+The actor chooses an action, and the critic estimates how things are likely to turn out. That estimate gives the actor more guidance than an episode's raw return alone. The tradeoff is that the actor now relies on a critic that can be wrong.
 
 <!-- visual:actor -->
 
 ### Advantage measures a comparison
 
-The advantage Aπ(s, a) = Qπ(s, a) − Vπ(s) asks how much better an action is than the policy's usual behavior in that state. A high return need not imply a positive advantage: in an easy state, an apparently successful action may still underperform the baseline.
+The advantage Aπ(s, a) = Qπ(s, a) − Vπ(s) compares an action with the policy's usual behavior in that state. Even a high-return action can have a negative advantage if the policy would normally do better there. The comparison matters, not just the size of the return.
 
-A one-step temporal-difference residual supplies a practical estimate:
+A one-step temporal-difference residual gives us a practical estimate:
 
 <div class="equation"><math display="block" aria-label="delta t equals r t plus gamma times one minus d t times V of next state minus V of current state"><mrow><msub><mi>δ</mi><mi>t</mi></msub><mo>=</mo><msub><mi>r</mi><mi>t</mi></msub><mo>+</mo><mi>γ</mi><mo>(</mo><mn>1</mn><mo>−</mo><msub><mi>d</mi><mi>t</mi></msub><mo>)</mo><mi>V</mi><mo>(</mo><msub><mi>s</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>)</mo><mo>−</mo><mi>V</mi><mo>(</mo><msub><mi>s</mi><mi>t</mi></msub><mo>)</mo></mrow></math><div class="equation-label">dₜ indicates a true terminal transition. A time-limit truncation need not have the same bootstrap semantics.</div></div>
 
 ### Monte Carlo, TD, and intermediate choices
 
-Monte Carlo regression uses a sampled return all the way to the end. It avoids a bootstrapped target but can have high variance. TD uses the next reward and a value prediction, reducing reliance on a long sampled future while inheriting error from the critic. An n-step target collects several real rewards before bootstrapping, providing an intermediate choice.
+Monte Carlo regression waits for the sampled return through the end of the episode. It avoids bootstrapping, but the target can vary a lot between rollouts. TD uses the next reward and a value prediction instead. This relies less on a long sampled future, but it also carries forward the critic's errors. An n-step target sits between the two: collect several real rewards, then bootstrap.
 
-The value target is held fixed during each regression update. Otherwise the optimizer can change both sides of the Bellman regression in a way that differs from the intended semi-gradient method.
+Hold the value target fixed during each regression update. Otherwise, the optimizer can change both sides of the Bellman regression. That would no longer be the intended semi-gradient method.
 
 ### Why replay changes the problem
 
-An old transition remains a valid sample of environment dynamics, but its later actions came from an old policy. An on-policy return therefore cannot automatically evaluate the current actor. Off-policy actor-critic methods use a state-action critic and construct continuation targets using the current policy. This distinction is the bridge between simple actor-critic training and replay-based algorithms.
+A stored transition still tells us how the environment responded to an action. But the actions later in that rollout came from an older policy, so its return doesn't automatically evaluate the current actor. Off-policy actor-critic methods handle this with a state-action critic and continuation targets based on the current policy. This is what makes replay-based learning different from simply repeating an on-policy update.

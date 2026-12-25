@@ -8,24 +8,24 @@ pdf: "https://cs224r.stanford.edu/spring_2025/slides/02_cs224r_imitation_2025.pd
 pages: "5–25"
 ---
 
-Demonstrations turn policy learning into a supervised problem. Behavioral cloning fits the demonstrated action distribution given an observation, usually by minimizing negative log likelihood. It is a strong starting point when interaction is costly and competent behavior is easier to demonstrate than to specify with a reward.
+Demonstrations give us a straightforward place to start: learn to take the actions an expert takes. Behavioral cloning treats this as supervised learning, usually by minimizing negative log likelihood. It's especially useful when collecting experience is expensive and showing good behavior is easier than writing a reward for it.
 
 ### Averages are not always actions
 
-Suppose an expert can pass an obstacle on either side. A deterministic policy trained with squared error may predict the average of the two demonstrated actions, straight into the obstacle. A larger network does not solve a mismatch between a multimodal action distribution and a unimodal output model.
+Imagine an expert going around an obstacle, sometimes on the left and sometimes on the right. A deterministic policy trained with squared error may average those actions and head straight into the obstacle. Making the network larger doesn't fix that output assumption. The policy needs a way to represent more than one reasonable action.
 
-Mixture models, autoregressive action representations, and diffusion policies offer different ways to represent several plausible behaviors. Their costs differ: action discretization introduces resolution choices, while iterative generation can add latency. The policy's distributional assumptions matter alongside its network capacity.
+Mixture models, autoregressive action representations, and diffusion policies can represent these alternatives. Each comes with tradeoffs. Discretizing actions requires choosing a resolution; generating them iteratively can add latency. The shape of the output distribution matters as much as the network's capacity.
 
 <!-- visual:imitation -->
 
 ### The policy changes its own inputs
 
-Cloning trains on expert states but runs on states induced by the learned policy. One small mistake can move it away from the demonstrations; errors then compound because recovery behavior is missing. Low held-out imitation loss is useful evidence about prediction, but it does not directly measure closed-loop competence.
+Cloning learns from states the expert visited. Once deployed, the policy visits states created by its own actions. A small mistake can take it somewhere unfamiliar, where the demonstrations offer little guidance on recovery. Low imitation loss on held-out data is encouraging, but we still need rollouts to see how the policy behaves over time.
 
-DAgger addresses this mismatch by collecting expert labels on states visited by the learner, aggregating them with the dataset, and retraining. The expert is supplying the action that should have been taken in the learner's situation. Human-gated variants use interventions, which reduce some supervision burden but introduce decisions about when the human takes over.
+DAgger collects expert labels on states the learner actually visits, adds them to the dataset, and retrains. The expert answers what the learner should have done in that situation. Human-gated versions collect feedback through interventions. This can reduce the labeling burden, though someone still needs to decide when to take over.
 
 ### What makes a demonstration useful?
 
-Coverage, recovery examples, and the collection interface all matter. Kinesthetic teaching, teleoperation, and paired robot mechanisms trade off ease of control and fidelity to deployment. Human video also raises an embodiment problem: the action a human performs may not correspond directly to the robot's controls.
+Useful demonstrations cover a range of states, including ways to recover from mistakes. How we collect them matters too. Kinesthetic teaching, teleoperation, and paired robot mechanisms differ in ease of use and how closely they match deployment. Learning from human video adds another challenge: human movements don't map directly to a robot's controls.
 
 Further reading: Chi et al., [Diffusion Policy](https://arxiv.org/abs/2303.04137), for a concrete generative policy representation.
