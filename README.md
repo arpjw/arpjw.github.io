@@ -49,6 +49,22 @@ satisfies Astro's requirement.
   robots.txt, and CNAME. There are no published HTML page copies here.
 - `src/drafts/`: local-only routes, injected by the Astro config for preview builds.
 
+The CS224R Spring 2025 notebook is published at `/notes/cs224r`, with a Notes
+entry below Technical Blogs on the homepage and Writing index, plus RSS and
+sitemap entries. Its 18 lecture entries and Q-learning supplement live in
+`src/data/notes/cs224r/` as Markdown with typed metadata (order, heading ID,
+title, date, lecturer, source PDF, and key PDF pages). The page at
+`src/pages/notes/cs224r.astro` assembles the notebook and contents rail using
+`src/layouts/CourseNotes.astro` and `src/styles/course-notes.css`.
+
+Nine original SVG teaching figures live in `src/components/notes/`;
+`<!-- visual:kind -->` markers place them within the Markdown. Discounting,
+Bellman backups, planning, and hindsight examples have keyboard-accessible
+controls. Figures render without JavaScript, motion respects reduced-motion
+preferences, and the examples use no experimental data. Equations use native
+MathML with no math runtime. Notes were synthesized from the course slides;
+source PDFs and further reading remain linked within each lecture.
+
 Published pages are editable Astro markup, not HTML fetched from another server.
 Legacy scripts and embedded styles use `is:inline` to retain their existing
 execution order and global scope. Literal braces in article text are HTML

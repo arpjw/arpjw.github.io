@@ -29,6 +29,15 @@ for(const file of ['index.html','writing/index.html','writing/feed.xml','sitemap
   assert(!content.includes(`_${slug}`),`Draft alias listed in ${file}`);
 }
 assert((await readFile(resolve(root,`writing/_${slug}.html`),'utf8')).includes('http-equiv="refresh"'));
+const notes = await readFile(resolve(root,'notes/cs224r.html'),'utf8');
+assert(!notes.includes('noindex') && !notes.includes('Draft notes'), 'Published notes still marked as draft');
+assert(!notes.includes('About these notes') && !notes.includes('href="#sources"'), 'Removed notes footer remains');
+assert(notes.includes('https://aryasomu.com/notes/cs224r'), 'Missing notes canonical URL');
+assert.equal((notes.match(/data-lecture=/g) ?? []).length, 19, 'Missing lecture entries');
+assert.equal((notes.match(/data-visual=/g) ?? []).length, 9, 'Missing teaching visuals');
+for (const file of ['index.html','writing/index.html','writing/feed.xml','sitemap.xml']) {
+  assert((await readFile(resolve(root,file),'utf8')).includes('/notes/cs224r'), `Missing notes publication entry: ${file}`);
+}
 if (!drafts) {
   assert(!paths.some(p=>p.includes('_article-preview')),'Unpublished preview in standard build');
 } else {

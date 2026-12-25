@@ -1,0 +1,46 @@
+---
+import type { MarkdownInstance } from 'astro';
+import CourseNotes from '../../layouts/CourseNotes.astro';
+import NoteVisual, { type VisualKind } from '../../components/notes/NoteVisual.astro';
+interface LectureMeta {
+  id: string;
+  order: number;
+  title: string;
+  date: string;
+  lecturer: string;
+  pdf: string;
+  pages: string;
+}
+const lectures = Object.values(import.meta.glob<MarkdownInstance<LectureMeta>>('../../data/notes/cs224r/*.md', { eager: true }))
+  .sort((a, b) => a.frontmatter.order - b.frontmatter.order);
+const visualKinds: VisualKind[] = ['discount', 'imitation', 'actor', 'bellman', 'offline', 'planning', 'hindsight', 'hierarchy', 'adaptation'];
+const entries = await Promise.all(lectures.map(async lecture => {
+  const html = await lecture.compiledContent();
+  const parts = html.split(/<!-- visual:([a-z]+) -->/g);
+  for (let i = 1; i < parts.length; i += 2) {
+    if (!visualKinds.includes(parts[i] as VisualKind)) throw new Error(`Unknown note visual: ${parts[i]}`);
+  }
+  return { lecture: lecture.frontmatter, parts };
+}));
+const contents = [
+  ...lectures.map(({ frontmatter: lecture }) => ({ id: lecture.id, title: lecture.title })),
+];
+---
+<CourseNotes title="CS224R: Deep Reinforcement Learning" school="Stanford University" courseUrl="https://cs224r.stanford.edu/spring_2025/" edition="Spring 2025" canonicalUrl="https://aryasomu.com/notes/cs224r" publishedAt="2026-12-25T03:26:12+00:00" description="Notes on Stanford’s Spring 2025 deep reinforcement learning course, with lecture references, visual explanations, and interactive examples." {contents}>
+  {entries.map(({ lecture, parts }) => (
+    <section aria-labelledby={lecture.id} data-lecture={lecture.id}>
+      <div class="with-margin">
+        <h2 id={lecture.id}><a class="heading-link" href={`#${lecture.id}`}>{lecture.title}</a></h2>
+        <aside class="margin-note" aria-label={`Sources for ${lecture.title}`}>
+          <p>{lecture.date}<br />{lecture.lecturer}</p>
+          <p><a href={lecture.pdf}>Lecture slides</a><br />
+            Key passages: <a href={`${lecture.pdf}#page=${lecture.pages.match(/^\d+/)?.[0]}`}>PDF pp. {lecture.pages}</a>.
+          </p>
+        </aside>
+      </div>
+      {parts.map((part, index) => index % 2 === 0
+        ? <Fragment set:html={part} />
+        : <NoteVisual kind={part as VisualKind} />)}
+    </section>
+  ))}
+</CourseNotes>

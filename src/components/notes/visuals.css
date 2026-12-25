@@ -1,0 +1,125 @@
+/* Quiet, in-column teaching figures. No cards, shadows, or animated backgrounds. */
+.course-notes .note-visual {
+  --visual-accent: #008b7a;
+  --visual-blue: #3478cf;
+  --visual-coral: #d45d48;
+  --visual-gold: #ba8719;
+  --visual-ink: #424b49;
+  margin: 38px 0 42px;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--notes-rule);
+}
+.note-visual .visual-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+  font: 400 12px/1.5 Inter, sans-serif;
+  color: var(--visual-ink);
+}
+.note-visual .visual-index { color: #858780; font: 10px/1.5 ui-monospace, monospace; }
+.note-visual svg { overflow: visible; }
+.note-visual svg text { fill: var(--notes-muted); font: 12px Inter, sans-serif; }
+.note-visual svg .small-label { font-size: 11px; }
+.note-visual svg .value-label { fill: var(--visual-ink); font: 14px ui-monospace, monospace; }
+.note-visual svg .node-label { fill: var(--visual-ink); font-size: 13px; }
+.note-visual .guide { fill: none; stroke: #deded7; stroke-width: 1; }
+.note-visual .axis { fill: none; stroke: #bfc3ba; stroke-width: 1; }
+.note-visual .route { fill: none; stroke: var(--visual-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.note-visual .alternate { stroke: var(--visual-blue); }
+.note-visual .average-route { fill: none; stroke: var(--visual-coral); stroke-width: 1.2; stroke-dasharray: 4 5; }
+.note-visual .faint { opacity: .35; }
+.note-visual .ink-line { fill: none; stroke: var(--visual-coral); stroke-width: 1.5; }
+.note-visual .hatch-line { stroke: #ddb574; stroke-width: 1; }
+.note-visual .obstacle { stroke: #c39641; stroke-width: 1; }
+.note-visual .texture-dot { fill: #b2cbd7; }
+.note-visual .solid-dot { fill: var(--visual-accent); }
+.note-visual .open-dot { fill: #f4f4f1; stroke: var(--visual-accent); stroke-width: 1.5; }
+.note-visual .node { fill: var(--node-fill, #e0efea); stroke: var(--node-stroke, #5cae9c); stroke-width: 1; }
+.note-visual .flow-line { fill: none; stroke: #a7b1a7; stroke-width: 1; stroke-linejoin: round; }
+.note-visual .arrow-head { fill: none; stroke: #a7b1a7; stroke-width: 1; }
+.note-visual .reward-outline { fill: #e3ecef; stroke: #b6c8d2; stroke-width: 1; }
+.note-visual .reward-fill { fill: var(--visual-accent); opacity: .85; transition: height 180ms ease, y 180ms ease; }
+.note-visual .chain-dot { fill: #edf2fa; stroke: var(--visual-blue); stroke-width: 1.5; }
+.note-visual .terminal-dot { fill: #e7b545; stroke: var(--visual-gold); }
+.note-visual .candidate-line { fill: none; stroke: #a8c3e6; stroke-width: 1; }
+.note-visual .planned-line { fill: none; stroke: var(--visual-blue); stroke-width: 1.2; stroke-dasharray: 4 5; }
+.note-visual .history-line { fill: none; stroke: var(--visual-accent); stroke-width: 1.5; opacity: .5; }
+.note-visual .waypoint { fill: #90b1d1; }
+.note-visual [data-position] { transition: cx 240ms ease, cy 240ms ease; }
+.note-visual .goal-ring { fill: #f8e8c2; fill-opacity: .55; stroke: var(--visual-gold); stroke-width: 1.5; transition: cx 300ms ease, cy 300ms ease; }
+.note-visual .action-tick { fill: var(--node-stroke, #5cae9c); }
+/* Color follows the marks; labels and figure furniture stay neutral. */
+.note-visual .tone-blue { --node-fill: #e4edf9; --node-stroke: #6b9bd9; }
+.note-visual .tone-teal { --node-fill: #e0efea; --node-stroke: #43a992; }
+.note-visual .tone-coral { --node-fill: #f7e7e1; --node-stroke: #db8a76; }
+.note-visual .tone-gold { --node-fill: #f5edda; --node-stroke: #cda34e; }
+.note-visual [data-bar='2'], .note-visual[data-visual='bellman'] .reward-fill { fill: var(--visual-blue); }
+.note-visual[data-visual='offline'] .route:not(.alternate),
+.note-visual[data-visual='offline'] .open-dot { stroke: var(--visual-coral); }
+.note-visual[data-visual='planning'] .open-dot { fill: #f8e8c2; stroke: var(--visual-gold); }
+.note-visual .visual-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin: 14px 0;
+  min-height: 36px;
+  font: 11px/1.5 Inter, sans-serif;
+  color: var(--notes-muted);
+}
+.note-visual [hidden] { display: none !important; }
+.note-visual .visual-controls label { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.note-visual input[type='range'] { flex: 1; min-width: 80px; max-width: 200px; accent-color: var(--visual-accent); height: 28px; cursor: pointer; }
+.note-visual output { margin-left: auto; color: var(--visual-ink); font-variant-numeric: tabular-nums; }
+.note-visual button {
+  padding: 7px 0;
+  border: 0;
+  border-bottom: 1px solid #bfc6bc;
+  background: transparent;
+  color: var(--visual-ink);
+  font: inherit;
+  cursor: pointer;
+  min-height: 36px;
+}
+.note-visual button:hover { border-color: var(--visual-accent); color: #006b5f; }
+.note-visual button:disabled { opacity: .45; cursor: default; }
+.note-visual .goal-options { display: flex; gap: 18px; }
+.note-visual [aria-pressed='false'] { color: var(--notes-muted); border-bottom-color: transparent; }
+.note-visual [aria-pressed='true'] { border-bottom-color: var(--visual-accent); }
+.course-notes .note-visual figcaption { margin-top: 16px; font-size: 15px; }
+.note-visual .visual-fallback { font-size: 14px; color: var(--notes-muted); }
+/* One brief reveal on entry. All marks remain visible with no JavaScript. */
+.note-visual.is-seen [data-draw] { animation: notes-draw 1.2s ease-out both; }
+.note-visual.is-seen .action-tick { animation: notes-tick 650ms ease-out both; animation-delay: var(--tick-delay); }
+.note-visual .flow-packet { fill: var(--visual-coral); opacity: 0; }
+.note-visual.is-seen .flow-packet { animation: notes-flow 2.4s ease-in-out both; }
+@keyframes notes-draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+@keyframes notes-tick { from { opacity: .15; } to { opacity: 1; } }
+@keyframes notes-flow {
+  0% { opacity: 0; transform: translate(0, 0); }
+  8% { opacity: 1; }
+  30% { transform: translate(256px, 0); }
+  44% { transform: translate(256px, 110px); }
+  64% { transform: translate(96px, 110px); }
+  82% { opacity: 1; transform: translate(-64px, 110px); }
+  96% { opacity: 1; transform: translate(-64px, 0); }
+  100% { opacity: 0; transform: translate(-64px, 0); }
+}
+@media (max-width: 600px) {
+  .course-notes .note-visual { margin: 30px 0 34px; }
+  .note-visual .control-note { display: none; }
+  .note-visual .visual-controls { column-gap: 12px; }
+  .note-visual svg text, .note-visual svg .node-label, .note-visual svg .value-label { font-size: 18px; }
+  .note-visual svg .small-label { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .note-visual *, .note-visual.is-seen [data-draw] { animation: none !important; transition: none !important; }
+  .note-visual .flow-packet { display: none; }
+}
+@media print {
+  .note-visual { break-inside: avoid; }
+  .note-visual .visual-controls { display: none; }
+  .note-visual * { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,161 @@
+/* The essay typeface and reading measure, with a quiet course navigation rail. */
+@font-face {
+  font-family: 'Crimson Pro';
+  src: url('/writing/fonts/crimson-pro-latin.woff2') format('woff2');
+  font-weight: 200 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Crimson Pro';
+  src: url('/writing/fonts/crimson-pro-latin-italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url('/writing/fonts/inter-variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+.course-notes {
+  --notes-muted: #6b6b65;
+  --notes-rule: #ddddd5;
+  margin: 0;
+  background: #f4f4f1;
+  color: #262625;
+  font: 400 19px/1.46 'Crimson Pro', Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+}
+.course-notes * { box-sizing: border-box; }
+.course-notes a {
+  color: inherit;
+  text-decoration: underline dotted #a1a19a;
+  text-underline-offset: .18em;
+}
+.course-notes a:hover { color: #222220; text-decoration-style: solid; }
+.course-notes :focus-visible { outline: 1px solid #62625c; outline-offset: 4px; }
+
+.notebook {
+  position: relative;
+  width: min(100% - 3rem, 36rem);
+  margin: 0 auto;
+  padding: 42px 0 80px;
+}
+.course-rail {
+  position: fixed;
+  top: 42px;
+  left: max(24px, calc(50% - 592px));
+  width: 224px;
+  max-height: calc(100dvh - 84px);
+  overflow-y: auto;
+  font: 400 12px/1.4 Inter, sans-serif;
+  color: var(--notes-muted);
+}
+.home-link {
+  display: inline-block;
+  padding: 4px 15px;
+  margin-bottom: 12px;
+  text-decoration: none !important;
+}
+.course-contents > summary { display: none; }
+.course-contents ol { list-style: none; padding: 0; margin: 0; }
+.course-contents > nav > ol { border-left: 1px solid var(--notes-rule); }
+.course-contents a {
+  display: block;
+  margin-left: -1px;
+  padding: 5px 10px 5px 15px;
+  border-left: 1px solid transparent;
+  text-decoration: none;
+}
+.course-contents li ol a { padding-left: 26px; }
+.course-contents a[aria-current] { color: #262625; border-left-color: #262625; }
+.course-header { margin-bottom: 54px; }
+.course-meta {
+  margin: 0 0 12px;
+  color: var(--notes-muted);
+  font: 11px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.course-notes h1 {
+  margin: 0;
+  font: 400 32px/1.12 'Crimson Pro', Georgia, serif;
+  letter-spacing: -.025em;
+}
+.course-intro { margin: 38px 0 0; }
+.course-intro a { color: var(--notes-muted); }
+.course-notes h2 {
+  margin: 0 0 14px;
+  font: 450 19px/1.3 Inter, sans-serif;
+  letter-spacing: -.015em;
+}
+.course-notes h2 .heading-link { text-decoration: none; }
+.course-notes h2 .heading-link:hover { text-decoration: underline dotted; }
+.course-notes h3 {
+  margin: 36px 0 12px;
+  font: 450 15px/1.4 Inter, sans-serif;
+  letter-spacing: -.01em;
+}
+.course-notes section { margin-bottom: 54px; }
+.course-notes [id] { scroll-margin-top: 30px; }
+.course-notes p { margin-block: 0 18px; }
+.course-notes .course-intro { margin: 38px 0 0; }
+.course-notes ul { padding-left: 22px; }
+.course-notes li + li { margin-top: 4px; }
+.course-contents li + li { margin-top: 0; }
+.with-margin { position: relative; }
+.margin-note {
+  position: absolute;
+  left: calc(100% + 64px);
+  top: 2px;
+  width: 208px;
+  color: var(--notes-muted);
+  font-size: 15px;
+  line-height: 1.35;
+}
+.margin-note p { margin-bottom: 12px; }
+.course-notes sup { font-size: .65em; line-height: 0; }
+.course-notes sup a { text-decoration: none; }
+.equation { margin: 26px 0 20px; overflow-x: auto; text-align: center; }
+.equation math { font-size: 1.1em; }
+.equation-label { margin-top: 18px; text-align: left; color: var(--notes-muted); font-size: 16px; }
+.derivation { margin: 24px 0; }
+.derivation summary { color: var(--notes-muted); font: 12px/1.5 Inter, sans-serif; cursor: pointer; }
+.derivation p { margin: 14px 0 0; }
+.course-notes pre {
+  overflow-x: auto;
+  margin: 24px 0;
+  padding: 16px 18px;
+  background: #eeeee9;
+  font: 12px/1.65 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.course-notes figure { margin: 28px 0; }
+.course-notes svg { display: block; width: 100%; height: auto; }
+.course-notes figcaption { margin-top: 10px; color: var(--notes-muted); font-size: 15px; line-height: 1.4; }
+.skip-link { position: absolute; left: 20px; top: -100px; }
+.skip-link:focus { top: 10px; }
+
+@media (max-width: 76rem) {
+  .notebook { padding-top: 28px; }
+  .course-rail { position: static; width: auto; max-height: none; margin-bottom: 30px; overflow: visible; }
+  .home-link { padding: 0; margin-bottom: 24px; }
+  .course-contents > summary { display: list-item; cursor: pointer; }
+  .course-contents nav { margin-top: 12px; }
+  .course-contents[open] nav { max-height: 45dvh; overflow-y: auto; }
+  .margin-note { position: static; width: auto; margin: 14px 0 24px; padding-left: 16px; border-left: 1px solid var(--notes-rule); }
+}
+@media (max-width: 600px) {
+  .course-notes { font-size: 18px; }
+  .course-notes h1 { font-size: 30px; }
+  .course-notes h2 { font-size: 18px; }
+  .course-header { margin-bottom: 40px; }
+  .course-notes .course-intro { margin-top: 26px; }
+  .course-notes section { margin-bottom: 42px; }
+}
+@media print {
+  .course-rail, .skip-link { display: none; }
+  .notebook { width: 100%; padding: 0; }
+  .course-notes { background: white; font-size: 11pt; }
+  .margin-note { position: static; width: auto; margin: 10px 0; }
+  .course-notes h2, .course-notes h3 { break-after: avoid; }
+  .derivation > * { display: block !important; }
+}

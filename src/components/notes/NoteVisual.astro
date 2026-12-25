@@ -1,0 +1,162 @@
+---
+import './visuals.css';
+import { discountedRewards, rewards, planPath, waypoints } from './models';
+export type VisualKind = 'discount' | 'imitation' | 'actor' | 'bellman' | 'offline' | 'planning' | 'hindsight' | 'hierarchy' | 'adaptation';
+interface Props { kind: VisualKind }
+const { kind } = Astro.props;
+const captions: Record<VisualKind, { title: string; text: string }> = {
+  discount: { title: 'How far does a reward reach?', text: 'An exact three-step example. The outlined bars are raw rewards; the filled bars are their contributions to the return at t = 0.' },
+  imitation: { title: 'Two good routes. One bad average.', text: 'Schematic trajectories around an obstacle. Averaging valid actions can produce an invalid action; a multimodal policy can represent both alternatives.' },
+  actor: { title: 'Act, observe, evaluate, improve.', text: 'A simplified actor-critic update. Experience trains the critic; an advantage estimate tells the actor how to adjust its action probabilities.' },
+  bellman: { title: 'A reward travels backward.', text: 'Exact synchronous backups on a deterministic chain with one action per state, γ = 0.9, and reward +1 only on entering the terminal state. All values start at zero.' },
+  offline: { title: 'A prediction beyond the data.', text: 'Illustrative values, not measured results. Several functions can agree on observed actions yet disagree elsewhere. Maximizing an estimate can select an unsupported action.' },
+  planning: { title: 'Plan ahead. Execute one step.', text: 'A geometric schematic with fixed waypoints, not a learned model or optimizer. The dark segment is the next action; the remaining plan is reconsidered after each observation.' },
+  hindsight: { title: 'Same experience, a different goal.', text: 'A toy final-transition reward: 0 on reaching the selected goal, −1 otherwise. Hindsight changes the goal and reward label, while the recorded trajectory stays fixed.' },
+  hierarchy: { title: 'Two clocks, one behavior.', text: 'A fixed-duration hierarchy: one high-level subgoal conditions several low-level actions. Learned termination can replace the fixed switching schedule shown here.' },
+  adaptation: { title: 'From hidden physics to useful history.', text: 'A simplified RMA information flow. Training uses privileged simulation properties; deployment estimates the latent from observation and action history. Policy weights remain fixed during deployment.' },
+};
+const caption = captions[kind];
+const figureNumber = String(Object.keys(captions).indexOf(kind) + 1).padStart(2, '0');
+const id = `visual-${kind}`;
+---
+<figure class="note-visual" id={id} data-visual={kind} aria-labelledby={`${id}-title`}>
+  <div class="visual-heading"><span id={`${id}-title`}>{caption.title}</span><span class="visual-index">{figureNumber}</span></div>
+
+  {kind === 'discount' && <>
+    <svg viewBox="0 0 520 206" role="img" aria-labelledby={`${id}-desc`}>
+      <title id={`${id}-desc`}>Discounted reward contributions: 1.00, 0.00, and 1.62; total return 2.62.</title>
+      <path class="guide" d="M40 160H480 M40 104H480 M40 48H480" />
+      <text x="12" y="164" class="small-label">0</text><text x="12" y="52" class="small-label">2</text>
+      {rewards.map((reward, i) => <g>
+        <rect class="reward-outline" x={94 + i * 146} y={160 - reward * 56} width="40" height={reward * 56 || 1} />
+        <rect data-bar={i} class="reward-fill" x={94 + i * 146} y={160 - discountedRewards(0.9)[i] * 56} width="40" height={discountedRewards(0.9)[i] * 56 || 1} />
+        <text data-value={i} x={114 + i * 146} y="28" text-anchor="middle" class="value-label">{discountedRewards(0.9)[i].toFixed(2)}</text>
+        <text x={114 + i * 146} y="189" text-anchor="middle">t = {i}</text>
+      </g>)}
+    </svg>
+    <div class="visual-controls" data-controls hidden>
+      <label for="discount-gamma">Discount γ <span data-gamma>0.90</span></label>
+      <input id="discount-gamma" type="range" min="0" max="1" step="0.05" value="0.9" />
+      <output for="discount-gamma" data-result aria-live="polite">Return 2.62</output>
+    </div>
+  </>}
+
+  {kind === 'imitation' && <svg viewBox="0 0 520 230" role="img" aria-labelledby={`${id}-desc`}>
+    <title id={`${id}-desc`}>Two curved routes avoid an obstacle. Their straight-line average runs into it.</title>
+    <defs><pattern id="imitation-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V6" class="hatch-line" /></pattern></defs>
+    <circle cx="260" cy="117" r="40" fill="url(#imitation-hatch)" class="obstacle" />
+    <path class="route" data-draw pathLength="1" d="M50 117C124 117 145 36 260 36S396 117 470 117" />
+    <path class="route alternate" data-draw pathLength="1" d="M50 117C124 117 145 198 260 198S396 117 470 117" />
+    <path class="average-route" d="M50 117H242" /><path class="average-route faint" d="M278 117H470" />
+    <path class="ink-line" d="M254 111L266 123M266 111L254 123" />
+    <circle class="solid-dot" cx="50" cy="117" r="4" /><circle class="open-dot" cx="470" cy="117" r="5" />
+    <text x="50" y="143" text-anchor="middle">start</text><text x="470" y="143" text-anchor="middle">goal</text>
+    <text x="260" y="20" text-anchor="middle">demonstrated route</text>
+    <text x="148" y="105" text-anchor="middle" class="small-label">mean action</text>
+    <text x="260" y="224" text-anchor="middle">another valid route</text>
+  </svg>}
+
+  {kind === 'actor' && <>
+    <svg viewBox="0 0 520 245" role="img" aria-labelledby={`${id}-desc`}>
+      <title id={`${id}-desc`}>The actor sends an action to the environment. The resulting experience trains a critic, which supplies an advantage estimate to update the actor.</title>
+      <defs><marker id="actor-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8" class="arrow-head" /></marker></defs>
+      <path class="flow-line" d="M164 65H350" marker-end="url(#actor-arrow)" />
+      <path class="flow-line" d="M420 88V175H322" marker-end="url(#actor-arrow)" />
+      <path class="flow-line" d="M198 175H100V88" marker-end="url(#actor-arrow)" />
+      <rect class="node tone-blue" x="38" y="42" width="126" height="46" rx="2" /><rect class="node tone-gold" x="352" y="42" width="136" height="46" rx="2" /><rect class="node tone-teal" x="198" y="152" width="124" height="46" rx="2" />
+      <text x="101" y="70" text-anchor="middle" class="node-label">Actor π</text><text x="420" y="70" text-anchor="middle" class="node-label">Environment</text><text x="260" y="180" text-anchor="middle" class="node-label">Critic V</text>
+      <text x="258" y="52" text-anchor="middle">action</text><text x="413" y="218" text-anchor="middle">reward + next state</text><text x="107" y="218" text-anchor="middle">advantage → update</text>
+      <circle class="flow-packet" r="4" cx="164" cy="65" />
+    </svg>
+    <div class="visual-controls" data-controls hidden><button type="button" data-replay>Trace one update ↗</button><span class="control-note">A schematic training cycle</span></div>
+  </>}
+
+  {kind === 'bellman' && <>
+    <svg viewBox="0 0 520 186" role="img" aria-labelledby={`${id}-desc`}>
+      <title id={`${id}-desc`}>A five-state chain. Initial values are all zero. Reward one is received when entering the terminal state.</title>
+      <path class="flow-line" d="M50 91H470" /><path class="guide" d="M50 147H470" />
+      {[0, 1, 2, 3, 4].map(i => <g>
+        <rect data-value-bar={i} class="reward-fill" x={37 + i * 105} y="147" width="26" height="0" />
+        <circle data-state={i} class={i === 4 ? 'terminal-dot' : 'chain-dot'} cx={50 + i * 105} cy="91" r="7" />
+        <text data-chain-value={i} x={50 + i * 105} y="48" text-anchor="middle" class="value-label">0.00</text>
+        <text x={50 + i * 105} y="175" text-anchor="middle">{i === 4 ? 'terminal' : `s${i}`}</text>
+      </g>)}
+      <text x="418" y="77" text-anchor="middle" class="small-label">+1 →</text>
+    </svg>
+    <div class="visual-controls" data-controls hidden><button type="button" data-step>Back up once ←</button><button type="button" data-reset>Reset</button><output data-result aria-live="polite">Sweep 0 / 4</output></div>
+  </>}
+
+  {kind === 'offline' && <svg viewBox="0 0 520 230" role="img" aria-labelledby={`${id}-desc`}>
+    <title id={`${id}-desc`}>Observed actions occupy a narrow band. Two illustrative Q-functions fit those points but disagree strongly outside the band.</title>
+    <defs><pattern id="offline-dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.65" class="texture-dot" /></pattern></defs>
+    <rect x="90" y="32" width="170" height="155" fill="url(#offline-dots)" />
+    <path class="axis" d="M40 24V188H490" />
+    <path class="route" data-draw pathLength="1" d="M45 160C90 148 112 125 155 115S221 112 260 117S368 91 462 36" />
+    <path class="route alternate" data-draw pathLength="1" d="M45 172C89 153 115 125 155 115S222 111 260 117S360 170 462 162" />
+    {[ [103,140], [129,126], [157,115], [186,112], [217,113], [245,117] ].map(([x,y]) => <circle class="solid-dot" cx={x} cy={y} r="3" />)}
+    <circle class="open-dot" cx="462" cy="36" r="6" />
+    <text x="175" y="211" text-anchor="middle">observed actions</text><text x="386" y="211" text-anchor="middle">outside the dataset</text>
+    <text x="390" y="22" text-anchor="middle" class="small-label">optimistic maximum</text>
+    <text x="17" y="28">Q</text><text x="492" y="187">a</text>
+  </svg>}
+
+  {kind === 'planning' && <>
+    <svg viewBox="0 0 520 218" role="img" aria-labelledby={`${id}-desc`}>
+      <title id={`${id}-desc`}>A planner considers candidate paths from the current state, executes one segment, and replans from the new observation.</title>
+      <defs><pattern id="planning-grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.6" class="texture-dot" /></pattern></defs>
+      <rect x="24" y="16" width="474" height="164" fill="url(#planning-grid)" />
+      <path data-candidate="-20" class="candidate-line" d={planPath(0,-20)} /><path data-candidate="20" class="candidate-line" d={planPath(0,20)} />
+      <path data-history class="history-line" d="M44 146" />
+      <path data-plan class="planned-line" d={planPath(0)} />
+      <path data-next class="route" d="M44 146L126 124" />
+      {waypoints.map(([x,y]) => <circle class="waypoint" cx={x} cy={y} r="2.5" />)}
+      <circle data-position class="solid-dot" cx="44" cy="146" r="5" /><circle class="open-dot" cx="462" cy="50" r="7" />
+      <text x="462" y="31" text-anchor="middle">goal</text>
+      <text x="44" y="201" class="small-label">solid: next action</text><text x="267" y="201" class="small-label">dashed: remaining plan</text>
+    </svg>
+    <div class="visual-controls" data-controls hidden><button type="button" data-step>Execute &amp; replan →</button><button type="button" data-reset>Reset</button><output data-result aria-live="polite">Observation 0 / 5</output></div>
+  </>}
+
+  {kind === 'hindsight' && <>
+    <svg viewBox="0 0 520 208" role="img" aria-labelledby={`${id}-desc`}>
+      <title id={`${id}-desc`}>The trajectory ends short of its original goal. Relabeling the achieved endpoint as the goal turns the final transition into a success for that new goal.</title>
+      <path class="guide" d="M44 163H480" />
+      <path class="route" data-draw pathLength="1" d="M48 147C110 147 120 90 181 95S259 138 318 96" />
+      <circle class="solid-dot" cx="48" cy="147" r="4" /><circle class="solid-dot" cx="318" cy="96" r="4" />
+      <circle data-goal class="goal-ring" cx="459" cy="52" r="15" /><circle class="open-dot" cx="459" cy="52" r="3" />
+      <path class="guide" d="M332 89L444 58" stroke-dasharray="3 5" />
+      <text x="48" y="187" text-anchor="middle">start</text><text x="318" y="128" text-anchor="middle">achieved</text><text x="459" y="25" text-anchor="middle">original goal</text>
+    </svg>
+    <div class="visual-controls" data-controls hidden><div class="goal-options" role="group" aria-label="Goal used to label the final transition"><button type="button" data-goal-choice="original" aria-pressed="true">Original goal</button><button type="button" data-goal-choice="achieved" aria-pressed="false">Achieved goal</button></div><output data-result aria-live="polite">Reward −1</output></div>
+  </>}
+
+  {kind === 'hierarchy' && <svg viewBox="0 0 520 210" role="img" aria-labelledby={`${id}-desc`}>
+    <title id={`${id}-desc`}>Three high-level decisions each condition four low-level actions: approach, grasp, and place.</title>
+    <text x="24" y="28" class="small-label">subgoals</text><text x="24" y="193" class="small-label">actions → time</text>
+    {['approach', 'grasp', 'place'].map((label,i) => <g class={['tone-blue', 'tone-teal', 'tone-coral'][i]}>
+      <rect class="node" x={24+i*162} y="45" width="148" height="36" rx="2" />
+      <text x={98+i*162} y="68" text-anchor="middle" class="node-label">{label}</text>
+      <path class="flow-line" d={`M${98+i*162} 81V105M${40+i*162} 105H${156+i*162}`} />
+      {[0,1,2,3].map(j => <g><path class="guide" d={`M${40+i*162+j*38.5} 105V130`} /><rect class="action-tick" style={`--tick-delay:${(i*4+j)*70}ms`} x={29+i*162+j*38.5} y="132" width="22" height="22" rx="1" /></g>)}
+    </g>)}
+  </svg>}
+
+  {kind === 'adaptation' && <svg viewBox="0 0 520 244" role="img" aria-labelledby={`${id}-desc`}>
+    <title id={`${id}-desc`}>During training, simulation properties pass through an encoder. At deployment, recent history passes through an adaptation module. Either provides the latent input to the base policy.</title>
+    <text x="24" y="24" class="small-label">training</text><text x="24" y="142" class="small-label">deployment</text>
+    <rect class="node tone-gold" x="24" y="37" width="137" height="42" rx="2" /><rect class="node tone-teal" x="24" y="155" width="137" height="42" rx="2" />
+    <text x="92" y="63" text-anchor="middle">sim properties</text><text x="92" y="181" text-anchor="middle">recent history</text>
+    <path class="flow-line" d="M161 58H203M161 176H203M321 58H350V117H384M321 176H350V117" />
+    <rect class="node tone-gold" x="203" y="37" width="118" height="42" rx="2" /><rect class="node tone-teal" x="203" y="155" width="118" height="42" rx="2" />
+    <text x="262" y="63" text-anchor="middle">encoder</text><text x="262" y="181" text-anchor="middle">adaptation</text>
+    <circle class="solid-dot" cx="350" cy="117" r="3" /><text x="366" y="101" text-anchor="middle" class="small-label">z</text>
+    <rect class="node tone-blue" x="384" y="96" width="112" height="42" rx="2" /><text x="440" y="122" text-anchor="middle" class="node-label">policy π</text>
+    <path class="route adaptation-path" data-draw pathLength="1" d="M161 176H203M321 176H350V117H384" />
+    <text x="262" y="229" text-anchor="middle" class="small-label">different information, a shared latent interface</text>
+  </svg>}
+  <figcaption>{caption.text}</figcaption>
+  <noscript><p class="visual-fallback">Static illustration. Interactive controls are available with JavaScript enabled.</p></noscript>
+</figure>
+<script>
+  import './visuals';
+</script>

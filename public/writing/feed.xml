@@ -6,7 +6,15 @@
     <description>Notes and essays by Arya Somu, published on aryasomu.com.</description>
     <language>en-us</language>
     <atom:link href="https://aryasomu.com/writing/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Fri, 25 Dec 2026 00:13:05 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 03:26:12 +0000</lastBuildDate>
+    <item>
+      <title>CS224R: Deep Reinforcement Learning</title>
+      <link>https://aryasomu.com/notes/cs224r</link>
+      <guid isPermaLink="true">https://aryasomu.com/notes/cs224r</guid>
+      <pubDate>Fri, 25 Dec 2026 03:26:12 +0000</pubDate>
+      <category>Notes</category>
+      <description>Notes on Stanford’s Spring 2025 deep reinforcement learning course, with lecture references, visual explanations, and interactive examples.</description>
+    </item>
     <item>
       <title>Building Persistent Memory for Coding Agents in Rust</title>
       <link>https://aryasomu.com/writing/building-persistent-memory-for-coding-agents</link>
