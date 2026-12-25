@@ -5,13 +5,12 @@ interface Props {
   title: string;
   school: string;
   courseUrl: string;
-  edition: string;
   canonicalUrl: string;
   publishedAt: string;
   description: string;
   contents: { id: string; title: string; children?: { id: string; title: string }[] }[];
 }
-const { title, school, courseUrl, edition, canonicalUrl, publishedAt, description, contents } = Astro.props;
+const { title, school, courseUrl, canonicalUrl, publishedAt, description, contents } = Astro.props;
 ---
 <SiteDocument bodyAttributes={{class: 'course-notes'}}>
   <Fragment slot="head">
@@ -39,8 +38,8 @@ const { title, school, courseUrl, edition, canonicalUrl, publishedAt, descriptio
     <aside class="course-rail">
       <a class="home-link" href="/">← Home</a>
       <details open class="course-contents">
-        <summary>In this notebook</summary>
-        <nav aria-label="Course contents">
+        <summary aria-controls="course-contents-list"><span aria-hidden="true">≡</span><span>Contents</span></summary>
+        <nav id="course-contents-list" aria-label="Course contents">
           <ol>{contents.map(item => <li><a href={`#${item.id}`}>{item.title}</a>
             {item.children && <ol>{item.children.map(child => <li><a href={`#${child.id}`}>{child.title}</a></li>)}</ol>}
           </li>)}</ol>
@@ -49,7 +48,6 @@ const { title, school, courseUrl, edition, canonicalUrl, publishedAt, descriptio
     </aside>
     <main id="course-body">
       <header class="course-header">
-        <p class="course-meta">{edition} · Course notes</p>
         <h1>{title}</h1>
         <p class="course-intro">Notes on <a href={courseUrl}>{school}’s {title.split(':')[0]}</a>, from imitation learning to autonomous robots and reasoning models.</p>
       </header>
@@ -65,8 +63,28 @@ const { title, school, courseUrl, edition, canonicalUrl, publishedAt, descriptio
     const links = [...document.querySelectorAll<HTMLAnchorElement>('.course-contents a')];
     const headings = links.map(link => document.getElementById(link.hash.slice(1))).filter((heading): heading is HTMLElement => heading !== null);
     links.forEach(link => link.addEventListener('click', () => {
-      if (mobile.matches && contents) contents.open = false;
+      if (mobile.matches && contents) {
+        contents.open = false;
+        const heading = document.getElementById(link.hash.slice(1));
+        if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
+      }
     }));
+    document.addEventListener('click', event => {
+      if (mobile.matches && contents?.open && event.target instanceof Node && !contents.contains(event.target)) {
+        contents.open = false;
+      }
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && mobile.matches && contents?.open) {
+        contents.open = false;
+        contents.querySelector('summary')?.focus();
+      }
+    });
+    contents?.addEventListener('focusout', event => {
+      if (mobile.matches && event.relatedTarget instanceof Node && !contents.contains(event.relatedTarget)) {
+        contents.open = false;
+      }
+    });
     let scheduled = false;
     function updateCurrent() {
       const current = headings.filter(heading => heading.getBoundingClientRect().top <= 160).at(-1) ?? headings[0];

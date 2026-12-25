@@ -26,7 +26,7 @@ const contents = [
   ...lectures.map(({ frontmatter: lecture }) => ({ id: lecture.id, title: lecture.title })),
 ];
 ---
-<CourseNotes title="CS224R: Deep Reinforcement Learning" school="Stanford University" courseUrl="https://cs224r.stanford.edu/spring_2025/" edition="Spring 2025" canonicalUrl="https://aryasomu.com/notes/cs224r" publishedAt="2026-12-25T03:26:12+00:00" description="Notes on Stanford’s Spring 2025 deep reinforcement learning course, with lecture references, visual explanations, and interactive examples." {contents}>
+<CourseNotes title="CS224R: Deep Reinforcement Learning" school="Stanford University" courseUrl="https://cs224r.stanford.edu/spring_2025/" canonicalUrl="https://aryasomu.com/notes/cs224r" publishedAt="2026-12-25T03:26:12+00:00" description="Notes on Stanford’s Spring 2025 deep reinforcement learning course, with lecture references, visual explanations, and interactive examples." {contents}>
   {entries.map(({ lecture, parts }) => (
     <section aria-labelledby={lecture.id} data-lecture={lecture.id}>
       <div class="with-margin">
