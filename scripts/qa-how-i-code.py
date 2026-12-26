@@ -57,7 +57,11 @@ async def main():
             cells=await page.locator('#figure-2 tbody td').all_text_contents()
             assert cells==[f"{next(o['seconds'] for o in g['observations'] if o['task']==task):.3f}" for task in data['tasks'] for g in data['groups']]
             if width<1248:
+                button=await page.locator('.tech-toc-fab').bounding_box()
+                assert button and abs(button['x']-16)<1,button
                 await page.locator('.tech-toc-fab').click()
+                popover=await page.locator('.tech-toc-popover').bounding_box()
+                assert popover and abs(popover['x']-16)<1,popover
                 assert await page.locator('.tech-toc-popover').is_visible()
                 await page.locator('.tech-toc-popover a[href="#flight"]').click()
                 assert await page.locator('.tech-toc-fab').get_attribute('aria-expanded')=='false'
