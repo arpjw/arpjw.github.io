@@ -1,0 +1,39 @@
+# Arya Somu
+
+> Research, work, essays, technical blogs, and course notes by Arya Somu, co-founder of Laplace Research and mathematics student at UC San Diego.
+
+This is Arya's personal website. The links below point to published HTML pages and PDF papers. Course notes are synthesized from linked course materials; they are not official course publications.
+
+## Start here
+
+- [Home](https://aryasomu.com/): Biography, social profiles, and selected publications.
+- [Research](https://aryasomu.com/research/): Research papers and technical reports.
+- [Work](https://aryasomu.com/work/): Selected work, including Laplace Research.
+- [Projects](https://aryasomu.com/projects/): Independent research and engineering projects.
+- [Mathematics](https://aryasomu.com/math/): Mathematics papers and short notes.
+- [Writing](https://aryasomu.com/writing/): Index of essays, technical blogs, and course notes.
+
+## Selected research papers
+
+- [Manufactured Skill in Prediction-Market Forecasting](https://aryasomu.com/papers/manufactured-skill-in-prediction-market-forecasting.pdf): Paper by Hirwa and Somu (PDF).
+- [Coherent, Not Merely Accurate](https://aryasomu.com/papers/coherent-not-merely-accurate.pdf): Paper by Hirwa and Somu (PDF).
+- [Tarot-Draw Technical Report](https://aryasomu.com/papers/tarot-draw-technical-report.pdf): Technical report by Hirwa and Somu (PDF).
+- [ConvictionBench Technical Report](https://aryasomu.com/papers/convictionbench.pdf): Technical report by Hirwa and Somu (PDF).
+
+## Selected writing
+
+- [Alignment at Laplace Research](https://aryasomu.com/writing/alignment-at-laplace-research): Essay, Volume VI.
+- [Persistent Memory for Coding Agents](https://aryasomu.com/writing/building-persistent-memory-for-coding-agents): Technical blog, TB05, on building persistent agent memory.
+- [Manufacturing Predictability](https://aryasomu.com/writing/manufacturing-predictability): Technical blog, TB04, on deduplication and prediction-market forecasting benchmarks.
+- [Compiling a Training Step Into One CUDA Kernel](https://aryasomu.com/writing/compiling-a-training-step-into-one-kernel): Technical blog, TB03.
+- [Steering the Pareto Frontier](https://aryasomu.com/writing/steering-the-pareto-frontier): Technical blog, TB02.
+- [A Tiny GPU Inside Qwen](https://aryasomu.com/writing/a-tiny-gpu-inside-qwen): Technical blog, TB01, on a programmable processor inside a language model.
+
+## Course notes
+
+- [CS224R: Deep Reinforcement Learning](https://aryasomu.com/notes/cs224r): Notes based on Stanford's Spring 2025 course slides, with 18 lecture entries, a Q-learning supplement, and interactive teaching figures.
+
+## Site indexes
+
+- [Writing RSS feed](https://aryasomu.com/writing/feed.xml): Publication updates.
+- [Sitemap](https://aryasomu.com/sitemap.xml): Published page URLs.

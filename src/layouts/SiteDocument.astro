@@ -8,6 +8,6 @@ const {htmlAttributes = {lang:'en'}, bodyAttributes = {}} = Astro.props;
 ---
 <!doctype html>
 <html {...htmlAttributes}>
-  <head><slot name="head" /></head>
+  <head><slot name="head" /><link rel="describedby" href="/llms.txt" type="text/plain" /></head>
   <body {...bodyAttributes}><slot /></body>
 </html>

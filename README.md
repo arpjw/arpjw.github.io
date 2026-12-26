@@ -54,6 +54,10 @@ satisfies Astro's requirement.
   robots.txt, and CNAME. There are no published HTML page copies here.
 - `src/drafts/`: local-only routes, injected by the Astro config for preview builds.
 
+`public/llms.txt` is a curated guide to published content for AI agents, served at
+`/llms.txt` and linked from the shared document head. Keep its descriptions and
+links current when the selected publications change; include only published content.
+
 The CS224R Spring 2025 notebook is published at `/notes/cs224r`, with a Notes
 entry below Technical Blogs on the homepage and Writing index, plus RSS and
 sitemap entries. Its 18 lecture entries and Q-learning supplement live in
