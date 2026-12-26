@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-labelledby="latency-wide-title latency-wide-desc"><title id="latency-wide-title">Paired task latency</title><desc id="latency-wide-desc">All six workflows passed all six tasks. Each dot is one task&#x27;s wall-clock seconds, and the vertical mark is the mean. DeepSeek Flash: mean 5.13s; Inkling 2 Small: mean 15.77s; Savant · default: mean 27.64s; Savant · solo: mean 34.55s; Codex · GPT-6 Astra: mean 34.66s; Forced delegation: mean 73.69s</desc><style>text{font-family:Inter,system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#242424;font-size:14px;font-variant-numeric:tabular-nums} .small{font-size:12px;fill:#686868}.tiny{font-size:11px;fill:#686868}.label{font-weight:600}.accent{fill:#3658a6}.dim{fill:#686868}.node{stroke:#a8aab0;fill:white;stroke-width:1}.node-focus{stroke:#3658a6;fill:#edf1f9;stroke-width:1}.rule{stroke:#dedfe2;stroke-width:1}.axis{stroke:#a8aab0;stroke-width:1}.edge{stroke:#858891;fill:none;stroke-width:1.25}.focus-edge{stroke:#3658a6;fill:none;stroke-width:1.35}.note{font-size:12px;fill:#686868}.range{stroke:#c6c8ce;stroke-width:2}.dot{fill:#737780;stroke:white;stroke-width:.8}.focus-dot{fill:#3658a6;stroke:white;stroke-width:.8}.mean{stroke:#242424;stroke-width:2}.focus-mean{stroke:#3658a6;stroke-width:2.5} .neutral-bar{fill:#a0a3ab}.accent-bar{fill:#3658a6}</style><defs><marker id="latency-wide-a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#858891"/></marker><marker id="latency-wide-b" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#3658a6"/></marker></defs>
+<text x="10.00" y="17.00" class="label" text-anchor="start">All workflows: 6/6 tasks passed</text>
+<circle cx="577.00" cy="14.00" r="4" class="dot"></circle>
+<text x="587.00" y="18.00" class="small" text-anchor="start">Task</text>
+<line x1="644.00" y1="6.00" x2="644.00" y2="20.00" class="mean"/>
+<text x="655.00" y="18.00" class="small" text-anchor="start">Mean</text>
+<line x1="177.00" y1="30.00" x2="177.00" y2="254.00" class="rule"/>
+<text x="177.00" y="270.00" class="small" text-anchor="middle">0</text>
+<line x1="260.45" y1="30.00" x2="260.45" y2="254.00" class="rule"/>
+<text x="260.45" y="270.00" class="small" text-anchor="middle">20</text>
+<line x1="343.91" y1="30.00" x2="343.91" y2="254.00" class="rule"/>
+<text x="343.91" y="270.00" class="small" text-anchor="middle">40</text>
+<line x1="427.36" y1="30.00" x2="427.36" y2="254.00" class="rule"/>
+<text x="427.36" y="270.00" class="small" text-anchor="middle">60</text>
+<line x1="510.82" y1="30.00" x2="510.82" y2="254.00" class="rule"/>
+<text x="510.82" y="270.00" class="small" text-anchor="middle">80</text>
+<line x1="594.27" y1="30.00" x2="594.27" y2="254.00" class="rule"/>
+<text x="594.27" y="270.00" class="small" text-anchor="middle">100</text>
+<text x="10.00" y="52.00" class="accent label" text-anchor="start">DeepSeek Flash</text>
+<text x="712.00" y="52.00" class="accent label" text-anchor="end">5.13 s</text>
+<line x1="193.68" y1="47.00" x2="205.00" y2="47.00" class="range"/>
+<circle cx="193.68" cy="47.00" r="4" class="focus-dot" data-workflow="opencode-deepseek" data-task="04-toc" data-seconds="3.9968325830013782"><title>04-toc: 3.997 s</title></circle>
+<circle cx="194.63" cy="39.00" r="4" class="focus-dot" data-workflow="opencode-deepseek" data-task="05-cache" data-seconds="4.223966917001235"><title>05-cache: 4.224 s</title></circle>
+<circle cx="196.66" cy="55.00" r="4" class="focus-dot" data-workflow="opencode-deepseek" data-task="03-shards" data-seconds="4.71250716600116"><title>03-shards: 4.713 s</title></circle>
+<circle cx="199.86" cy="34.00" r="4" class="focus-dot" data-workflow="opencode-deepseek" data-task="01-brier" data-seconds="5.478181458998733"><title>01-brier: 5.478 s</title></circle>
+<circle cx="200.58" cy="60.00" r="4" class="focus-dot" data-workflow="opencode-deepseek" data-task="02-memory" data-seconds="5.650948499998776"><title>02-memory: 5.651 s</title></circle>
+<circle cx="205.00" cy="47.00" r="4" class="focus-dot" data-workflow="opencode-deepseek" data-task="06-events" data-seconds="6.710916250001901"><title>06-events: 6.711 s</title></circle>
+<line x1="198.40" y1="34.00" x2="198.40" y2="60.00" class="focus-mean"/>
+<text x="10.00" y="89.00" class="label" text-anchor="start">Inkling 2 Small</text>
+<text x="712.00" y="89.00" class="label" text-anchor="end">15.77 s</text>
+<line x1="215.42" y1="84.00" x2="261.92" y2="84.00" class="range"/>
+<circle cx="215.42" cy="84.00" r="4" class="dot" data-workflow="opencode-inkling" data-task="02-memory" data-seconds="9.206661874999554"><title>02-memory: 9.207 s</title></circle>
+<circle cx="219.41" cy="76.00" r="4" class="dot" data-workflow="opencode-inkling" data-task="05-cache" data-seconds="10.16316312500203"><title>05-cache: 10.163 s</title></circle>
+<circle cx="249.90" cy="92.00" r="4" class="dot" data-workflow="opencode-inkling" data-task="01-brier" data-seconds="17.470831792001263"><title>01-brier: 17.471 s</title></circle>
+<circle cx="250.61" cy="71.00" r="4" class="dot" data-workflow="opencode-inkling" data-task="03-shards" data-seconds="17.640137624999625"><title>03-shards: 17.640 s</title></circle>
+<circle cx="259.46" cy="97.00" r="4" class="dot" data-workflow="opencode-inkling" data-task="04-toc" data-seconds="19.760877708999033"><title>04-toc: 19.761 s</title></circle>
+<circle cx="261.92" cy="84.00" r="4" class="dot" data-workflow="opencode-inkling" data-task="06-events" data-seconds="20.350679415998457"><title>06-events: 20.351 s</title></circle>
+<line x1="242.78" y1="71.00" x2="242.78" y2="97.00" class="mean"/>
+<text x="10.00" y="126.00" class="label" text-anchor="start">Savant · default</text>
+<text x="712.00" y="126.00" class="label" text-anchor="end">27.64 s</text>
+<line x1="246.36" y1="121.00" x2="425.87" y2="121.00" class="range"/>
+<circle cx="246.36" cy="121.00" r="4" class="dot" data-workflow="opencode-default" data-task="05-cache" data-seconds="16.621287208003196"><title>05-cache: 16.621 s</title></circle>
+<circle cx="252.19" cy="113.00" r="4" class="dot" data-workflow="opencode-default" data-task="03-shards" data-seconds="18.019881375003024"><title>03-shards: 18.020 s</title></circle>
+<circle cx="252.99" cy="129.00" r="4" class="dot" data-workflow="opencode-default" data-task="04-toc" data-seconds="18.211058709002828"><title>04-toc: 18.211 s</title></circle>
+<circle cx="259.83" cy="108.00" r="4" class="dot" data-workflow="opencode-default" data-task="02-memory" data-seconds="19.850589999998192"><title>02-memory: 19.851 s</title></circle>
+<circle cx="316.77" cy="134.00" r="4" class="dot" data-workflow="opencode-default" data-task="01-brier" data-seconds="33.496440083999914"><title>01-brier: 33.496 s</title></circle>
+<circle cx="425.87" cy="121.00" r="4" class="dot" data-workflow="opencode-default" data-task="06-events" data-seconds="59.641252749999694"><title>06-events: 59.641 s</title></circle>
+<line x1="292.33" y1="108.00" x2="292.33" y2="134.00" class="mean"/>
+<text x="10.00" y="163.00" class="label" text-anchor="start">Savant · solo</text>
+<text x="712.00" y="163.00" class="label" text-anchor="end">34.55 s</text>
+<line x1="250.03" y1="158.00" x2="435.88" y2="158.00" class="range"/>
+<circle cx="250.03" cy="158.00" r="4" class="dot" data-workflow="opencode-savant" data-task="03-shards" data-seconds="17.501840875000198"><title>03-shards: 17.502 s</title></circle>
+<circle cx="288.03" cy="150.00" r="4" class="dot" data-workflow="opencode-savant" data-task="05-cache" data-seconds="26.609307082999294"><title>05-cache: 26.609 s</title></circle>
+<circle cx="302.62" cy="166.00" r="4" class="dot" data-workflow="opencode-savant" data-task="01-brier" data-seconds="30.104281667001487"><title>01-brier: 30.104 s</title></circle>
+<circle cx="320.51" cy="145.00" r="4" class="dot" data-workflow="opencode-savant" data-task="04-toc" data-seconds="34.39235924999957"><title>04-toc: 34.392 s</title></circle>
+<circle cx="329.85" cy="171.00" r="4" class="dot" data-workflow="opencode-savant" data-task="06-events" data-seconds="36.63018854099937"><title>06-events: 36.630 s</title></circle>
+<circle cx="435.88" cy="158.00" r="4" class="dot" data-workflow="opencode-savant" data-task="02-memory" data-seconds="62.04097808299775"><title>02-memory: 62.041 s</title></circle>
+<line x1="321.15" y1="145.00" x2="321.15" y2="171.00" class="mean"/>
+<text x="10.00" y="200.00" class="label" text-anchor="start">Codex · GPT-6 Astra</text>
+<text x="712.00" y="200.00" class="label" text-anchor="end">34.66 s</text>
+<line x1="298.43" y1="195.00" x2="362.51" y2="195.00" class="range"/>
+<circle cx="298.43" cy="195.00" r="4" class="dot" data-workflow="codex-gpt-6-astra-medium" data-task="06-events" data-seconds="29.10057204199984"><title>06-events: 29.101 s</title></circle>
+<circle cx="298.67" cy="187.00" r="4" class="dot" data-workflow="codex-gpt-6-astra-medium" data-task="04-toc" data-seconds="29.158909375000803"><title>04-toc: 29.159 s</title></circle>
+<circle cx="303.82" cy="203.00" r="4" class="dot" data-workflow="codex-gpt-6-astra-medium" data-task="02-memory" data-seconds="30.391676957999152"><title>02-memory: 30.392 s</title></circle>
+<circle cx="331.95" cy="182.00" r="4" class="dot" data-workflow="codex-gpt-6-astra-medium" data-task="05-cache" data-seconds="37.1334305829987"><title>05-cache: 37.133 s</title></circle>
+<circle cx="334.35" cy="208.00" r="4" class="dot" data-workflow="codex-gpt-6-astra-medium" data-task="03-shards" data-seconds="37.70994341700134"><title>03-shards: 37.710 s</title></circle>
+<circle cx="362.51" cy="195.00" r="4" class="dot" data-workflow="codex-gpt-6-astra-medium" data-task="01-brier" data-seconds="44.45669062500019"><title>01-brier: 44.457 s</title></circle>
+<line x1="321.62" y1="182.00" x2="321.62" y2="208.00" class="mean"/>
+<text x="10.00" y="237.00" class="label" text-anchor="start">Forced delegation</text>
+<text x="712.00" y="237.00" class="label" text-anchor="end">73.69 s</text>
+<line x1="414.11" y1="232.00" x2="601.83" y2="232.00" class="range"/>
+<circle cx="414.11" cy="232.00" r="4" class="dot" data-workflow="opencode-explicit-delegation" data-task="05-cache" data-seconds="56.82278816700273"><title>05-cache: 56.823 s</title></circle>
+<circle cx="450.26" cy="224.00" r="4" class="dot" data-workflow="opencode-explicit-delegation" data-task="03-shards" data-seconds="65.48812700000053"><title>03-shards: 65.488 s</title></circle>
+<circle cx="466.67" cy="240.00" r="4" class="dot" data-workflow="opencode-explicit-delegation" data-task="02-memory" data-seconds="69.41901575000156"><title>02-memory: 69.419 s</title></circle>
+<circle cx="482.09" cy="219.00" r="4" class="dot" data-workflow="opencode-explicit-delegation" data-task="06-events" data-seconds="73.11569037500158"><title>06-events: 73.116 s</title></circle>
+<circle cx="491.97" cy="245.00" r="4" class="dot" data-workflow="opencode-explicit-delegation" data-task="01-brier" data-seconds="75.48392504199728"><title>01-brier: 75.484 s</title></circle>
+<circle cx="601.83" cy="232.00" r="4" class="dot" data-workflow="opencode-explicit-delegation" data-task="04-toc" data-seconds="101.81063612500293"><title>04-toc: 101.811 s</title></circle>
+<line x1="484.49" y1="219.00" x2="484.49" y2="245.00" class="mean"/>
+<text x="406.50" y="290.00" class="small" text-anchor="middle">End-to-end wall time (seconds)</text>
+</svg>

@@ -1,0 +1,7 @@
+{
+  "agents": {
+    "build": {"mode": "primary", "model": "vercel/subquadratic/subq-savant-1.5"},
+    "fast-engineer": {"mode": "subagent", "model": "vercel/deepseek/deepseek-v4.1-flash-1214-ultrafast"},
+    "deep-reviewer": {"mode": "subagent", "model": "vercel/thinkingmachines/inkling-2-small"}
+  }
+}

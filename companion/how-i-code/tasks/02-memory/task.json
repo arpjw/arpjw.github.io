@@ -1,0 +1,11 @@
+{
+  "id": "02-memory",
+  "title": "Scoped memory retrieval",
+  "domain": "memory systems",
+  "description": "Repair retrieve() in memory.py. Given events with id, scope, text, ts, deleted, return at most k matching live events from the requested exact scope. Last list occurrence for each ID WITHIN the scope is authoritative, even when deleted or timestamp lower. Search is case-insensitive substring (trim query; blank matches all). Rank by ts descending, then id ascending; do not modify input. Nonpositive k returns [].",
+  "language": "python",
+  "editable": [
+    "memory.py"
+  ],
+  "pilot": true
+}

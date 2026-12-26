@@ -1,0 +1,11 @@
+---
+import EditorialFigure from './EditorialFigure.astro';
+import wide from './editorial/latency-wide.svg?url';
+import narrow from './editorial/latency-narrow.svg?url';
+import data from '../../../companion/how-i-code/figure-data.json';
+import { palette } from './palette';
+---
+<EditorialFigure id="figure-2" {wide} {narrow} width={720} height={300} mobileWidth={350} mobileHeight={415} alt={`Each dot is one of six task timings and each vertical mark is the mean. All workflows passed six out of six tasks. ${data.groups.map(g=>`${g.name}: ${g.mean.toFixed(2)} seconds mean`).join('; ')}.`}>
+  <span slot="caption"><strong>Figure 2.</strong> All 36 individual wall-clock measurements; a vertical mark denotes the mean. All runs passed public and hidden tests. Time includes startup, model/tool work and grading. Horizontal positions are exact; vertical offsets separate nearby observations.</span>
+  <details class="hc-data"><summary>Read all 36 paired timings</summary><div class="hc-table-scroll" tabindex="0" role="region" aria-label="Task-level wall time table"><table><caption>Seconds, one observation per cell. All cells passed both suites.</caption><thead><tr><th scope="col">Task</th>{data.groups.map(g=><th scope="col">{palette[g.key].label}</th>)}</tr></thead><tbody>{data.tasks.map(task=><tr><th scope="row">{task}</th>{data.groups.map(g=><td>{g.observations.find(o=>o.task===task)!.seconds.toFixed(3)}</td>)}</tr>)}</tbody></table></div><a href="/writing/how-i-code-data/results.csv" download>Download the 36-row CSV</a></details>
+</EditorialFigure>

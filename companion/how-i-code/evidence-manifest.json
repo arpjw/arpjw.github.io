@@ -1,0 +1,27 @@
+{
+  "primary_scope": "Six tasks by six workflows, one observation each, December 25 Pacific / December 26 UTC, 2026",
+  "row_fields": {
+    "workflow, model_id, task, rep, status, wall_seconds, suite_hash": "Scoped original runs/*/result.json; timings and passes cross-checked with runs/results.csv",
+    "passed": "result.json grade.passed and both grade.checks.public.passed and grade.checks.hidden.passed",
+    "estimated_cost_usd": "session-tree.json cost_usd_estimate where complete=true; independently summed session entries; normalized to 12 decimal places",
+    "child_sessions": "Count session entries whose parent_id belongs to the same scoped tree; identifiers omitted",
+    "Codex null cost": "result.json cost_usd=null; no comparable marginal subscription price",
+    "summary and figures": "recompute.py derives figure-data.json from results.csv; six observations per group"
+  },
+  "claims": {
+    "suite identity": "Unmodified tasks/ fingerprint and source-hashes.json",
+    "permission and timing boundary": "opencode_bench.py overlay(), execute(); bench.py cli_workflow(), grade()",
+    "ordering and pilot continuation": "opencode_bench.py main(): Random(20261225), completed-pair skip, separate Codex batch",
+    "roles": "Runner PINNED constants match narrowly inspected current OpenCode agent model fields",
+    "Brain": "Existing published Brain article documents persistent runtime and prior Codex/Antigravity integrations; current OpenCode MCP server names do not establish Brain integration; not used as benchmark context",
+    "Flight Mode": "Narrowly inspected separate local profile pins flight-local/qwen3-4b-instruct and loopback Ollama endpoint; T3 interface role from implementation handoff; no T3-to-cloud-OpenCode connection asserted",
+    "machine": "All primary result.json hardware fields; no inferred RAM or historical agent binary version"
+  },
+  "official_references_checked": [
+    "https://opencode.ai/docs/",
+    "https://vercel.com/docs/ai-gateway",
+    "https://ollama.com/blog/openai-compatibility"
+  ],
+  "model_identity_limit": "Exact configured identifiers are observed; underlying provider identities/licenses are not independently asserted",
+  "publication": "TB06: How I Code. Raw identifiers and private prompts excluded. See README for source provenance and licensing limitations."
+}

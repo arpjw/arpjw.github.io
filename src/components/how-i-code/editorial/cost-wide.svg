@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" role="img" aria-labelledby="cost-wide-title cost-wide-desc"><title id="cost-wide-title">Cost versus latency</title><desc id="cost-wide-desc">Mean latency versus estimated cost in cents for five OpenCode workflows. DeepSeek Flash: 5.13 seconds and 0.785 cents; Inkling 2 Small: 15.77 seconds and 0.794 cents; Savant · default: 27.64 seconds and 0.191 cents; Savant · solo: 34.55 seconds and 0.220 cents; Forced delegation: 73.69 seconds and 1.897 cents. All passed six tasks; Codex omitted because its cost is unknown.</desc><style>text{font-family:Inter,system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#242424;font-size:14px;font-variant-numeric:tabular-nums} .small{font-size:12px;fill:#686868}.tiny{font-size:11px;fill:#686868}.label{font-weight:600}.accent{fill:#3658a6}.dim{fill:#686868}.node{stroke:#a8aab0;fill:white;stroke-width:1}.node-focus{stroke:#3658a6;fill:#edf1f9;stroke-width:1}.rule{stroke:#dedfe2;stroke-width:1}.axis{stroke:#a8aab0;stroke-width:1}.edge{stroke:#858891;fill:none;stroke-width:1.25}.focus-edge{stroke:#3658a6;fill:none;stroke-width:1.35}.note{font-size:12px;fill:#686868}.range{stroke:#c6c8ce;stroke-width:2}.dot{fill:#737780;stroke:white;stroke-width:.8}.focus-dot{fill:#3658a6;stroke:white;stroke-width:.8}.mean{stroke:#242424;stroke-width:2}.focus-mean{stroke:#3658a6;stroke-width:2.5} .neutral-bar{fill:#a0a3ab}.accent-bar{fill:#3658a6}</style><defs><marker id="cost-wide-a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#858891"/></marker><marker id="cost-wide-b" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#3658a6"/></marker></defs>
+<text x="7.00" y="16.00" class="small" text-anchor="start">Estimated cost per task (¢)</text>
+<line x1="52.00" y1="274.00" x2="695.00" y2="274.00" class="rule"/>
+<text x="42.00" y="278.00" class="small" text-anchor="end">0.0</text>
+<line x1="52.00" y1="216.38" x2="695.00" y2="216.38" class="rule"/>
+<text x="42.00" y="220.38" class="small" text-anchor="end">0.5</text>
+<line x1="52.00" y1="158.76" x2="695.00" y2="158.76" class="rule"/>
+<text x="42.00" y="162.76" class="small" text-anchor="end">1.0</text>
+<line x1="52.00" y1="101.14" x2="695.00" y2="101.14" class="rule"/>
+<text x="42.00" y="105.14" class="small" text-anchor="end">1.5</text>
+<line x1="52.00" y1="43.52" x2="695.00" y2="43.52" class="rule"/>
+<text x="42.00" y="47.52" class="small" text-anchor="end">2.0</text>
+<line x1="52.00" y1="32.00" x2="52.00" y2="274.00" class="rule"/>
+<text x="52.00" y="291.00" class="small" text-anchor="middle">0</text>
+<line x1="203.29" y1="32.00" x2="203.29" y2="274.00" class="rule"/>
+<text x="203.29" y="291.00" class="small" text-anchor="middle">20</text>
+<line x1="354.59" y1="32.00" x2="354.59" y2="274.00" class="rule"/>
+<text x="354.59" y="291.00" class="small" text-anchor="middle">40</text>
+<line x1="505.88" y1="32.00" x2="505.88" y2="274.00" class="rule"/>
+<text x="505.88" y="291.00" class="small" text-anchor="middle">60</text>
+<line x1="657.18" y1="32.00" x2="657.18" y2="274.00" class="rule"/>
+<text x="657.18" y="291.00" class="small" text-anchor="middle">80</text>
+<line x1="52.00" y1="32.00" x2="52.00" y2="274.00" class="axis"/>
+<line x1="52.00" y1="274.00" x2="695.00" y2="274.00" class="axis"/>
+<path d="M90.80 183.57 L106.80 158.57" class="focus-edge"/>
+<circle cx="90.80" cy="183.57" r="5.8" class="focus-dot" data-workflow="opencode-deepseek" data-mean="5.128892145833864" data-cost="0.007846920833333333"></circle>
+<text x="103.80" y="154.57" class="label accent" text-anchor="start">DeepSeek · fastest</text>
+<text x="103.80" y="168.57" class="small" text-anchor="start">0.785¢ · 5.13s</text>
+<path d="M171.26 182.54 L214.26 182.54" class="edge"/>
+<circle cx="171.26" cy="182.54" r="5.8" class="dot" data-workflow="opencode-inkling" data-mean="15.76539192366666" data-cost="0.007936193333333333"></circle>
+<text x="211.26" y="191.54" class="label" text-anchor="start">Inkling</text>
+<text x="211.26" y="205.54" class="small" text-anchor="start">0.794¢ · 15.77s</text>
+<path d="M261.09 251.94 L241.09 232.94" class="focus-edge"/>
+<circle cx="261.09" cy="251.94" r="5.8" class="focus-dot" data-workflow="opencode-default" data-mean="27.64008502100114" data-cost="0.001914665"></circle>
+<text x="244.09" y="228.94" class="label accent" text-anchor="end">Default · lowest cost</text>
+<text x="244.09" y="242.94" class="small" text-anchor="end">0.191¢ · 27.64s</text>
+<path d="M313.33 248.60 L336.33 227.60" class="edge"/>
+<circle cx="313.33" cy="248.60" r="5.8" class="dot" data-workflow="opencode-savant" data-mean="34.54649258316628" data-cost="0.00220434"></circle>
+<text x="333.33" y="223.60" class="label" text-anchor="start">Savant solo</text>
+<text x="333.33" y="237.60" class="small" text-anchor="start">0.220¢ · 34.55s</text>
+<path d="M609.44 55.38 L592.44 39.38" class="edge"/>
+<circle cx="609.44" cy="55.38" r="5.8" class="dot" data-workflow="opencode-explicit-delegation" data-mean="73.69003040983443" data-cost="0.018971505833333333"></circle>
+<text x="595.44" y="35.38" class="label" text-anchor="end">Forced delegation</text>
+<text x="595.44" y="49.38" class="small" text-anchor="end">1.897¢ · 73.69s</text>
+<text x="373.50" y="311.00" class="small" text-anchor="middle">Mean wall time (seconds)</text>
+</svg>

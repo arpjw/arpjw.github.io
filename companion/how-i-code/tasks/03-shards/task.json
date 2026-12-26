@@ -1,0 +1,11 @@
+{
+  "id": "03-shards",
+  "title": "Resumable dataset sharding",
+  "domain": "dataset infrastructure",
+  "description": "Implement missing_shards() in shards.py. Plan deterministic half-open intervals [start,end) for total examples in contiguous shards of at most size. Return list of (shard_index,start,end) for incomplete shards, ascending index. A shard is complete only if manifest contains its decimal string index and exact expected start/end, plus a nonempty string checksum (whitespace-only invalid). Ignore extra manifest keys; malformed entries must be treated incomplete. Require int total>=0 and int size>0 (bool invalid), otherwise ValueError.",
+  "language": "python",
+  "editable": [
+    "shards.py"
+  ],
+  "pilot": false
+}

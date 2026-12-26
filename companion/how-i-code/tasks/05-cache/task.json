@@ -1,0 +1,11 @@
+{
+  "id": "05-cache",
+  "title": "TTL + LRU cache",
+  "domain": "local inference infrastructure",
+  "description": "Fix Cache implementation in cache.py. Constructor capacity is positive int (bool invalid), else ValueError; now is injected function returning monotonic time. put(key,value,ttl) replaces/moves key to most recent, expiry now()+ttl; nonpositive ttl removes existing key and inserts nothing. get returns stored value (including falsey) or None; expired at now>=expiry, deleting it; hit moves key to most recent without renewing TTL. Purge all expired entries before capacity eviction. Evict least recently used live entry when overflowing. No background thread.",
+  "language": "python",
+  "editable": [
+    "cache.py"
+  ],
+  "pilot": false
+}

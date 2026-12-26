@@ -1,0 +1,8 @@
+---
+import EditorialFigure from './EditorialFigure.astro';
+import wide from './editorial/stack-wide.svg?url';
+import narrow from './editorial/stack-narrow.svg?url';
+---
+<EditorialFigure id="figure-1" {wide} {narrow} width={720} height={326} mobileWidth={350} mobileHeight={478} alt="Three separate inference paths. Developer workspace to Codex subscription and GPT-6 Astra; OpenCode Build agent routes roles through Vercel AI Gateway to Savant, DeepSeek and Inkling; experimental T3 Flight Mode uses Ollama and local Qwen on the Mac. Brain is a separate persistent memory layer.">
+  <span slot="caption"><strong>Figure 1.</strong> Conceptual architecture. OpenCode controls delegation; Gateway supplies model access. T3 Flight Mode uses a separate local inference backend. Brain is shown alongside the workflows, not as a verified input to every request.</span>
+</EditorialFigure>

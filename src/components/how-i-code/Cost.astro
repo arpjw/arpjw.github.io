@@ -1,0 +1,10 @@
+---
+import EditorialFigure from './EditorialFigure.astro';
+import wide from './editorial/cost-wide.svg?url';
+import narrow from './editorial/cost-narrow.svg?url';
+import data from '../../../companion/how-i-code/figure-data.json';
+const groups=data.groups.filter(g=>g.cost!==null);
+---
+<EditorialFigure id="figure-3" {wide} {narrow} width={720} height={320} mobileWidth={350} mobileHeight={355} alt={`Five OpenCode cost-latency observations. ${groups.map(g=>`${g.name}: ${g.mean.toFixed(2)} seconds, ${(Number(g.cost)*100).toFixed(3)} cents per task`).join('; ')}. All passed six tasks. Codex cost unavailable.`}>
+  <span slot="caption"><strong>Figure 3.</strong> Mean latency and estimated cost per task. Lower-left is preferable. Session-tree estimates include parent and child sessions, not reconciled Gateway invoices. Each configuration passed six tasks; Codex is omitted because its marginal cost is unknown.</span>
+</EditorialFigure>

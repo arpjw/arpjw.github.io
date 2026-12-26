@@ -1,0 +1,22 @@
+---
+import './editorial.css';
+interface Props {
+  id: string;
+  wide: string;
+  narrow: string;
+  width: number;
+  height: number;
+  mobileWidth: number;
+  mobileHeight: number;
+  alt: string;
+}
+const { id, wide, narrow, width, height, mobileWidth, mobileHeight, alt } = Astro.props;
+---
+<figure class="writing-figure hc-editorial" id={id}>
+  <div class="hc-diagram">
+    <img class="hc-diagram-wide" src={wide} width={width} height={height} alt={alt} decoding="async" />
+    <img class="hc-diagram-narrow" src={narrow} width={mobileWidth} height={mobileHeight} alt={alt} decoding="async" />
+  </div>
+  <figcaption><slot name="caption" /></figcaption>
+  <slot />
+</figure>

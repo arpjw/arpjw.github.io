@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 326" role="img" aria-labelledby="stack-wide-title stack-wide-desc"><title id="stack-wide-title">Coding environment</title><desc id="stack-wide-desc">Independent paths from the developer workspace: Codex subscription to GPT-6 Astra; hosted OpenCode uses Vercel AI Gateway for Savant Build, DeepSeek fast-engineer and Inkling deep-reviewer; experimental T3 Flight Mode uses local Ollama and Qwen. Brain is a separate persistent memory layer; no benchmark integration is asserted.</desc><style>text{font-family:Inter,system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#242424;font-size:14px;font-variant-numeric:tabular-nums} .small{font-size:12px;fill:#686868}.tiny{font-size:11px;fill:#686868}.label{font-weight:600}.accent{fill:#3658a6}.dim{fill:#686868}.node{stroke:#a8aab0;fill:white;stroke-width:1}.node-focus{stroke:#3658a6;fill:#edf1f9;stroke-width:1}.rule{stroke:#dedfe2;stroke-width:1}.axis{stroke:#a8aab0;stroke-width:1}.edge{stroke:#858891;fill:none;stroke-width:1.25}.focus-edge{stroke:#3658a6;fill:none;stroke-width:1.35}.note{font-size:12px;fill:#686868}.range{stroke:#c6c8ce;stroke-width:2}.dot{fill:#737780;stroke:white;stroke-width:.8}.focus-dot{fill:#3658a6;stroke:white;stroke-width:.8}.mean{stroke:#242424;stroke-width:2}.focus-mean{stroke:#3658a6;stroke-width:2.5} .neutral-bar{fill:#a0a3ab}.accent-bar{fill:#3658a6}</style><defs><marker id="stack-wide-a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#858891"/></marker><marker id="stack-wide-b" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#3658a6"/></marker></defs>
+<text x="12.00" y="15.00" class="small" text-anchor="start">Workspace</text>
+<text x="154.00" y="15.00" class="small" text-anchor="start">Agent / interface</text>
+<text x="337.00" y="15.00" class="small" text-anchor="start">Inference access</text>
+<text x="509.00" y="15.00" class="small" text-anchor="start">Model / role</text>
+<rect x="12.00" y="115.00" width="113.00" height="47.00" rx="4" class="node"/>
+<text x="23.00" y="135.50" class="label" text-anchor="start">Developer</text>
+<text x="23.00" y="151.50" class="small" text-anchor="start">workspace</text>
+<path d="M125.00 139.00 L137.00 139.00 L137.00 52.00 L151.00 52.00" class="edge" marker-end="url(#stack-wide-a)"/>
+<path d="M125.00 139.00 L151.00 139.00" class="focus-edge" marker-end="url(#stack-wide-b)"/>
+<path d="M125.00 139.00 L137.00 139.00 L137.00 249.00 L151.00 249.00" class="edge" marker-end="url(#stack-wide-a)"/>
+<rect x="154.00" y="29.00" width="160.00" height="46.00" rx="4" class="node"/>
+<text x="165.00" y="49.00" class="label" text-anchor="start">Codex</text>
+<text x="165.00" y="65.00" class="small" text-anchor="start">Subscription</text>
+<rect x="509.00" y="29.00" width="199.00" height="46.00" rx="4" class="node"/>
+<text x="520.00" y="49.00" class="label" text-anchor="start">GPT-6 Astra</text>
+<text x="520.00" y="65.00" class="small" text-anchor="start">Benchmark model</text>
+<path d="M314.00 52.00 L506.00 52.00" class="edge" marker-end="url(#stack-wide-a)"/>
+<rect x="154.00" y="115.00" width="160.00" height="48.00" rx="4" class="node-focus"/>
+<text x="165.00" y="136.00" class="label accent" text-anchor="start">OpenCode</text>
+<text x="165.00" y="152.00" class="small" text-anchor="start">Build / routing</text>
+<rect x="337.00" y="115.00" width="149.00" height="48.00" rx="4" class="node-focus"/>
+<text x="348.00" y="136.00" class="label accent" text-anchor="start">Vercel AI Gateway</text>
+<text x="348.00" y="152.00" class="small" text-anchor="start">Metered access</text>
+<path d="M314.00 139.00 L334.00 139.00" class="focus-edge" marker-end="url(#stack-wide-b)"/>
+<path d="M486.00 139.00 L496.00 139.00 L496.00 106.00 L506.00 106.00" class="focus-edge" marker-end="url(#stack-wide-b)"/>
+<path d="M486.00 139.00 L496.00 139.00 L496.00 153.00 L506.00 153.00" class="focus-edge" marker-end="url(#stack-wide-b)"/>
+<path d="M486.00 139.00 L496.00 139.00 L496.00 200.00 L506.00 200.00" class="focus-edge" marker-end="url(#stack-wide-b)"/>
+<rect x="509.00" y="87.00" width="199.00" height="38.00" rx="4" class="node-focus"/>
+<text x="520.00" y="103.00" class="label accent" text-anchor="start">Savant 1.5</text>
+<text x="520.00" y="119.00" class="small" text-anchor="start">Build / generalist</text>
+<rect x="509.00" y="134.00" width="199.00" height="38.00" rx="4" class="node-focus"/>
+<text x="520.00" y="150.00" class="label accent" text-anchor="start">DeepSeek Flash</text>
+<text x="520.00" y="166.00" class="small" text-anchor="start">fast-engineer</text>
+<rect x="509.00" y="181.00" width="199.00" height="38.00" rx="4" class="node-focus"/>
+<text x="520.00" y="197.00" class="label accent" text-anchor="start">Inkling 2 Small</text>
+<text x="520.00" y="213.00" class="small" text-anchor="start">deep-reviewer</text>
+<line x1="154.00" y1="224.00" x2="708.00" y2="224.00" class="rule"/>
+<rect x="154.00" y="232.00" width="160.00" height="38.00" rx="4" class="node"/>
+<text x="165.00" y="248.00" class="label" text-anchor="start">T3 Flight Mode</text>
+<text x="165.00" y="264.00" class="small" text-anchor="start">Experimental</text>
+<rect x="337.00" y="232.00" width="149.00" height="38.00" rx="4" class="node"/>
+<text x="348.00" y="248.00" class="label" text-anchor="start">Ollama</text>
+<text x="348.00" y="264.00" class="small" text-anchor="start">Local inference</text>
+<rect x="509.00" y="232.00" width="199.00" height="38.00" rx="4" class="node"/>
+<text x="520.00" y="248.00" class="label" text-anchor="start">Qwen3 4B Instruct</text>
+<text x="520.00" y="264.00" class="small" text-anchor="start">On the Mac · Q4_K_M</text>
+<path d="M314.00 251.00 L334.00 251.00" class="edge" marker-end="url(#stack-wide-a)"/>
+<path d="M486.00 251.00 L506.00 251.00" class="edge" marker-end="url(#stack-wide-a)"/>
+<line x1="12.00" y1="285.00" x2="708.00" y2="285.00" class="rule"/>
+<text x="12.00" y="306.00" class="label" text-anchor="start">Brain</text>
+<text x="75.00" y="306.00" class="small" text-anchor="start">Persistent engineering memory</text>
+<text x="708.00" y="306.00" class="small" text-anchor="end">Separate context layer</text>
+</svg>

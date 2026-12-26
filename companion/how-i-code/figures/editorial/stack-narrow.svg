@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 478" role="img" aria-labelledby="stack-narrow-title stack-narrow-desc"><title id="stack-narrow-title">Coding environment</title><desc id="stack-narrow-desc">Independent paths from the developer workspace: Codex subscription to GPT-6 Astra; hosted OpenCode uses Vercel AI Gateway for Savant Build, DeepSeek fast-engineer and Inkling deep-reviewer; experimental T3 Flight Mode uses local Ollama and Qwen. Brain is a separate persistent memory layer; no benchmark integration is asserted.</desc><style>text{font-family:Inter,system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#242424;font-size:14px;font-variant-numeric:tabular-nums} .small{font-size:12px;fill:#686868}.tiny{font-size:11px;fill:#686868}.label{font-weight:600}.accent{fill:#3658a6}.dim{fill:#686868}.node{stroke:#a8aab0;fill:white;stroke-width:1}.node-focus{stroke:#3658a6;fill:#edf1f9;stroke-width:1}.rule{stroke:#dedfe2;stroke-width:1}.axis{stroke:#a8aab0;stroke-width:1}.edge{stroke:#858891;fill:none;stroke-width:1.25}.focus-edge{stroke:#3658a6;fill:none;stroke-width:1.35}.note{font-size:12px;fill:#686868}.range{stroke:#c6c8ce;stroke-width:2}.dot{fill:#737780;stroke:white;stroke-width:.8}.focus-dot{fill:#3658a6;stroke:white;stroke-width:.8}.mean{stroke:#242424;stroke-width:2}.focus-mean{stroke:#3658a6;stroke-width:2.5} .neutral-bar{fill:#a0a3ab}.accent-bar{fill:#3658a6}</style><defs><marker id="stack-narrow-a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#858891"/></marker><marker id="stack-narrow-b" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#3658a6"/></marker></defs>
+<rect x="10.00" y="10.00" width="330.00" height="36.00" rx="4" class="node"/>
+<text x="21.00" y="33.00" class="label" text-anchor="start">Developer / workspace</text>
+<path d="M26.00 46.00 L26.00 374.00" class="edge"/>
+<text x="43.00" y="66.00" class="small" text-anchor="start">Subscription</text>
+<path d="M26.00 93.00 L40.00 93.00" class="edge" marker-end="url(#stack-narrow-a)"/>
+<rect x="43.00" y="75.00" width="127.00" height="38.00" rx="4" class="node"/>
+<text x="54.00" y="99.00" class="label" text-anchor="start">Codex</text>
+<rect x="192.00" y="75.00" width="148.00" height="38.00" rx="4" class="node"/>
+<text x="203.00" y="99.00" class="label" text-anchor="start">GPT-6 Astra</text>
+<path d="M170.00 94.00 L189.00 94.00" class="edge" marker-end="url(#stack-narrow-a)"/>
+<text x="43.00" y="138.00" class="small" text-anchor="start">Metered cloud</text>
+<path d="M26.00 164.00 L40.00 164.00" class="focus-edge" marker-end="url(#stack-narrow-b)"/>
+<rect x="43.00" y="146.00" width="127.00" height="42.00" rx="4" class="node-focus"/>
+<text x="54.00" y="164.00" class="label accent" text-anchor="start">OpenCode</text>
+<text x="54.00" y="180.00" class="small" text-anchor="start">Build / routing</text>
+<rect x="192.00" y="146.00" width="148.00" height="42.00" rx="4" class="node-focus"/>
+<text x="203.00" y="164.00" class="label accent" text-anchor="start">AI Gateway</text>
+<text x="203.00" y="180.00" class="small" text-anchor="start">Vercel</text>
+<path d="M170.00 167.00 L189.00 167.00" class="focus-edge" marker-end="url(#stack-narrow-b)"/>
+<path d="M266.00 188.00 L266.00 199.00 L182.00 199.00 L182.00 215.00" class="focus-edge" marker-end="url(#stack-narrow-b)"/>
+<rect x="43.00" y="218.00" width="297.00" height="104.00" rx="4" class="node-focus"/>
+<text x="54.00" y="242.00" class="label accent" text-anchor="start">Savant 1.5</text>
+<text x="330.00" y="242.00" class="small" text-anchor="end">Build</text>
+<line x1="54.00" y1="252.00" x2="330.00" y2="252.00" class="rule"/>
+<text x="54.00" y="273.00" class="label accent" text-anchor="start">DeepSeek Flash</text>
+<text x="330.00" y="273.00" class="small" text-anchor="end">fast-engineer</text>
+<line x1="54.00" y1="283.00" x2="330.00" y2="283.00" class="rule"/>
+<text x="54.00" y="304.00" class="label accent" text-anchor="start">Inkling 2 Small</text>
+<text x="330.00" y="304.00" class="small" text-anchor="end">deep-reviewer</text>
+<text x="43.00" y="347.00" class="small" text-anchor="start">Experimental local path</text>
+<path d="M26.00 374.00 L40.00 374.00" class="edge" marker-end="url(#stack-narrow-a)"/>
+<rect x="43.00" y="356.00" width="127.00" height="38.00" rx="4" class="node"/>
+<text x="54.00" y="380.00" class="label" text-anchor="start">T3 Flight Mode</text>
+<rect x="192.00" y="356.00" width="148.00" height="38.00" rx="4" class="node"/>
+<text x="203.00" y="380.00" class="label" text-anchor="start">Ollama + Qwen</text>
+<path d="M170.00 375.00 L189.00 375.00" class="edge" marker-end="url(#stack-narrow-a)"/>
+<text x="192.00" y="409.00" class="small" text-anchor="start">Qwen3 4B · on the Mac</text>
+<line x1="10.00" y1="427.00" x2="340.00" y2="427.00" class="rule"/>
+<text x="10.00" y="448.00" class="label" text-anchor="start">Brain</text>
+<text x="10.00" y="465.00" class="small" text-anchor="start">Persistent memory · separate context layer</text>
+</svg>

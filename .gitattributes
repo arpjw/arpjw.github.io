@@ -1,2 +1,5 @@
 # Preserve legacy public assets byte-for-byte, including CSV line endings.
 public/** -text
+
+# Preserve the benchmark CSV exactly as shipped in the companion archive.
+companion/how-i-code/results.csv -text whitespace=cr-at-eol

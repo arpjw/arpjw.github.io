@@ -1,0 +1,11 @@
+{
+  "id": "06-events",
+  "title": "Multi-page usage reconciliation",
+  "domain": "agent observability",
+  "description": "Fix aggregate() in usage.mjs. Input is an array of pages, each an array of {id, model, input, output, cost, status}. IDs can repeat across pages; keep first occurrence, even if failed. Include only status=\"completed\", finite nonnegative numeric input/output/cost (invalid records ignored). Group by exact model string, return sorted array of {model,requests,input,output,cost}; cost summed and rounded to 8 decimal places only on output. Preserve input. Ignore records with non-string or empty id/model.",
+  "language": "javascript",
+  "editable": [
+    "usage.mjs"
+  ],
+  "pilot": false
+}

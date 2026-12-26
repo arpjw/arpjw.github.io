@@ -1,0 +1,11 @@
+---
+import EditorialFigure from './EditorialFigure.astro';
+import wide from './editorial/delegation-wide.svg?url';
+import narrow from './editorial/delegation-narrow.svg?url';
+import data from '../../../companion/how-i-code/figure-data.json';
+const normal=data.groups.find(g=>g.key==='opencode-default')!;
+const forced=data.groups.find(g=>g.key==='opencode-explicit-delegation')!;
+---
+<EditorialFigure id="figure-4" {wide} {narrow} width={720} height={348} mobileWidth={350} mobileHeight={493} alt={`Default Savant completed the task alone. Explicit delegation used DeepSeek implementation and Inkling review before parent integration and grading. Both passed six out of six. Mean times ${normal.mean.toFixed(2)} and ${forced.mean.toFixed(2)} seconds. Estimated costs ${(Number(normal.cost)*100).toFixed(3)} and ${(Number(forced.cost)*100).toFixed(3)} cents per task.`}>
+  <span slot="caption"><strong>Figure 4.</strong> The forced path creates two successful child sessions per task (12 in total), while the default creates none. The paths are schematic, not timing traces; bars encode the measured means. Cost includes all descendants. Both configurations passed 6/6.</span>
+</EditorialFigure>

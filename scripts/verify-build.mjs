@@ -38,9 +38,20 @@ assert.equal((notes.match(/data-visual=/g) ?? []).length, 9, 'Missing teaching v
 for (const file of ['index.html','writing/index.html','writing/feed.xml','sitemap.xml']) {
   assert((await readFile(resolve(root,file),'utf8')).includes('/notes/cs224r'), `Missing notes publication entry: ${file}`);
 }
+const coding = await readFile(resolve(root,'writing/how-i-code.html'),'utf8');
+assert(!coding.includes('noindex') && !/\b(?:Draft|Unpublished)\b/.test(coding), 'How I Code has release-blocking labels');
+assert(coding.includes('TB06') && coding.includes('https://aryasomu.com/writing/how-i-code'));
+assert(coding.includes('article:published_time') && coding.includes('og:type'));
+for (const file of ['index.html','writing/index.html','writing/feed.xml','sitemap.xml']) {
+  assert((await readFile(resolve(root,file),'utf8')).includes('how-i-code'), `Missing How I Code publication entry: ${file}`);
+}
+for (const name of ['results.csv','figure-data.json','companion.zip']) {
+  const source=name==='companion.zip'?'companion/how-i-code.zip':`companion/how-i-code/${name}`;
+  assert.deepEqual(await readFile(resolve(root,'writing/how-i-code-data',name)),await readFile(source));
+}
 if (!drafts) {
   assert(!paths.some(p=>p.includes('_article-preview')),'Unpublished preview in standard build');
 } else {
   assert((await readFile(resolve(root,'writing/_article-preview.html'),'utf8')).includes('noindex'));
 }
-console.log(`Verified ${manifest.pages.length} migrated routes, published Brain, publication indexes, and ${manifest.assets.length} faithfully copied assets; drafts ${drafts?'included only for local review':'excluded'}.`);
+console.log(`Verified ${manifest.pages.length} migrated routes, Brain, CS224R and How I Code publication indexes, and ${manifest.assets.length} faithfully copied assets; drafts ${drafts?'included only for local review':'excluded'}.`);

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 348" role="img" aria-labelledby="delegation-wide-title delegation-wide-desc"><title id="delegation-wide-title">One task, two execution paths</title><desc id="delegation-wide-desc">Natural routing: zero child sessions. Forced routing: DeepSeek implementation then Inkling review, then parent integration. Both passed 6/6. Mean times 27.64 and 73.69s; estimates 0.191 and 1.897 cents.</desc><style>text{font-family:Inter,system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#242424;font-size:14px;font-variant-numeric:tabular-nums} .small{font-size:12px;fill:#686868}.tiny{font-size:11px;fill:#686868}.label{font-weight:600}.accent{fill:#3658a6}.dim{fill:#686868}.node{stroke:#a8aab0;fill:white;stroke-width:1}.node-focus{stroke:#3658a6;fill:#edf1f9;stroke-width:1}.rule{stroke:#dedfe2;stroke-width:1}.axis{stroke:#a8aab0;stroke-width:1}.edge{stroke:#858891;fill:none;stroke-width:1.25}.focus-edge{stroke:#3658a6;fill:none;stroke-width:1.35}.note{font-size:12px;fill:#686868}.range{stroke:#c6c8ce;stroke-width:2}.dot{fill:#737780;stroke:white;stroke-width:.8}.focus-dot{fill:#3658a6;stroke:white;stroke-width:.8}.mean{stroke:#242424;stroke-width:2}.focus-mean{stroke:#3658a6;stroke-width:2.5} .neutral-bar{fill:#a0a3ab}.accent-bar{fill:#3658a6}</style><defs><marker id="delegation-wide-a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#858891"/></marker><marker id="delegation-wide-b" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#3658a6"/></marker></defs>
+<text x="10.00" y="14.00" class="small" text-anchor="start">Workflow</text>
+<text x="132.00" y="14.00" class="small" text-anchor="start">Agent sessions</text>
+<text x="558.00" y="14.00" class="small" text-anchor="start">Grader</text>
+<text x="709.00" y="14.00" class="small" text-anchor="end">Solved</text>
+<text x="10.00" y="45.00" class="label" text-anchor="start">Default</text>
+<text x="10.00" y="61.00" class="small" text-anchor="start">No children</text>
+<rect x="132.00" y="26.00" width="382.00" height="44.00" rx="4" class="node"/>
+<text x="144.00" y="44.00" class="label" text-anchor="start">Savant</text>
+<text x="144.00" y="60.00" class="small" text-anchor="start">Build · parent session</text>
+<text x="502.00" y="53.00" class="label" text-anchor="end">Edit + test</text>
+<path d="M514.00 48.00 L555.00 48.00" class="edge" marker-end="url(#delegation-wide-a)"/>
+<rect x="558.00" y="26.00" width="108.00" height="44.00" rx="4" class="node"/>
+<text x="569.00" y="45.00" class="label" text-anchor="start">Both suites</text>
+<text x="569.00" y="61.00" class="small" text-anchor="start">Public + hidden</text>
+<text x="709.00" y="53.00" class="label" text-anchor="end">6/6</text>
+<text x="10.00" y="120.00" class="label accent" text-anchor="start">Forced</text>
+<text x="10.00" y="136.00" class="small" text-anchor="start">Two children</text>
+<rect x="132.00" y="101.00" width="382.00" height="44.00" rx="4" class="node-focus"/>
+<text x="144.00" y="119.00" class="label accent" text-anchor="start">Savant</text>
+<text x="144.00" y="135.00" class="small" text-anchor="start">Build · parent session</text>
+<text x="502.00" y="128.00" class="label" text-anchor="end">Integrate + test</text>
+<path d="M514.00 123.00 L555.00 123.00" class="focus-edge" marker-end="url(#delegation-wide-b)"/>
+<rect x="558.00" y="101.00" width="108.00" height="44.00" rx="4" class="node"/>
+<text x="569.00" y="120.00" class="label" text-anchor="start">Both suites</text>
+<text x="569.00" y="136.00" class="small" text-anchor="start">Public + hidden</text>
+<text x="709.00" y="128.00" class="label" text-anchor="end">6/6</text>
+<line x1="10.00" y1="84.00" x2="709.00" y2="84.00" class="rule"/>
+<path d="M158.00 145.00 L158.00 185.00 L188.00 185.00" class="focus-edge" marker-end="url(#delegation-wide-b)"/>
+<text x="167.00" y="162.00" class="tiny accent" text-anchor="start">delegate</text>
+<rect x="191.00" y="167.00" width="133.00" height="37.00" rx="4" class="node-focus"/>
+<text x="202.00" y="182.50" class="label accent" text-anchor="start">DeepSeek</text>
+<text x="202.00" y="198.50" class="small" text-anchor="start">Implement</text>
+<path d="M324.00 185.00 L345.00 185.00" class="focus-edge" marker-end="url(#delegation-wide-b)"/>
+<rect x="348.00" y="167.00" width="115.00" height="37.00" rx="4" class="node-focus"/>
+<text x="359.00" y="182.50" class="label accent" text-anchor="start">Inkling</text>
+<text x="359.00" y="198.50" class="small" text-anchor="start">Review</text>
+<path d="M463.00 185.00 L488.00 185.00 L488.00 148.00" class="focus-edge" marker-end="url(#delegation-wide-b)"/>
+<text x="496.00" y="162.00" class="tiny accent" text-anchor="start">return</text>
+<text x="709.00" y="212.00" class="tiny" text-anchor="end">Schematic · not a time scale</text>
+<line x1="10.00" y1="225.00" x2="709.00" y2="225.00" class="rule"/>
+<text x="10.00" y="249.00" class="label" text-anchor="start">Mean wall time</text>
+<text x="350.00" y="249.00" class="label accent" text-anchor="end">2.67×</text>
+<text x="10.00" y="277.00" class="small" text-anchor="start">Default</text>
+<rect x="70.00" y="266.00" width="86.24" height="13.00" rx="1" class="neutral-bar"/>
+<text x="162.24" y="277.00" class="label" text-anchor="start">27.64 s</text>
+<text x="10.00" y="307.00" class="small" text-anchor="start">Forced</text>
+<rect x="70.00" y="296.00" width="229.91" height="13.00" rx="1" class="accent-bar"/>
+<text x="305.91" y="307.00" class="label accent" text-anchor="start">73.69 s</text>
+<text x="372.00" y="249.00" class="label" text-anchor="start">Mean estimated cost</text>
+<text x="709.00" y="249.00" class="label accent" text-anchor="end">9.91×</text>
+<text x="372.00" y="277.00" class="small" text-anchor="start">Default</text>
+<rect x="432.00" y="266.00" width="22.59" height="13.00" rx="1" class="neutral-bar"/>
+<text x="460.59" y="277.00" class="label" text-anchor="start">0.191¢</text>
+<text x="372.00" y="307.00" class="small" text-anchor="start">Forced</text>
+<rect x="432.00" y="296.00" width="223.86" height="13.00" rx="1" class="accent-bar"/>
+<text x="661.86" y="307.00" class="label accent" text-anchor="start">1.897¢</text>
+<line x1="360.00" y1="239.00" x2="360.00" y2="315.00" class="rule"/>
+<text x="10.00" y="337.00" class="small" text-anchor="start">Equal observed correctness · estimates include all descendant sessions.</text>
+</svg>

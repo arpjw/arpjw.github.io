@@ -1,0 +1,323 @@
+{
+  "suite_hash": "32791c528d128d6e84818f2952f60ce652e9f15cf293b5ca6766dcb7c4bf8031",
+  "scope": "36 primary cloud/subscription workflow trials; six fixed tasks; one observation per pair",
+  "experiment_date": "2026-12-25 America/Los_Angeles",
+  "snapshot_date": "2026-12-26",
+  "total_estimated_usd": 0.23324175,
+  "tasks": [
+    "01-brier",
+    "02-memory",
+    "03-shards",
+    "04-toc",
+    "05-cache",
+    "06-events"
+  ],
+  "groups": [
+    {
+      "key": "opencode-deepseek",
+      "name": "DeepSeek",
+      "model": "vercel/deepseek/deepseek-v4.1-flash-1214-ultrafast",
+      "passed": 6,
+      "n": 6,
+      "mean": 5.128892145833864,
+      "median": 5.095344312499947,
+      "minimum": 3.9968325830013782,
+      "maximum": 6.710916250001901,
+      "total": 0.047081525,
+      "cost": 0.007846920833333333,
+      "observations": [
+        {
+          "task": "01-brier",
+          "seconds": 5.478181458998733,
+          "cost": 0.004881645,
+          "children": 0
+        },
+        {
+          "task": "02-memory",
+          "seconds": 5.650948499998776,
+          "cost": 0.008275165,
+          "children": 0
+        },
+        {
+          "task": "03-shards",
+          "seconds": 4.71250716600116,
+          "cost": 0.0174534,
+          "children": 0
+        },
+        {
+          "task": "04-toc",
+          "seconds": 3.9968325830013782,
+          "cost": 0.003681725,
+          "children": 0
+        },
+        {
+          "task": "05-cache",
+          "seconds": 4.223966917001235,
+          "cost": 0.003654095,
+          "children": 0
+        },
+        {
+          "task": "06-events",
+          "seconds": 6.710916250001901,
+          "cost": 0.009135495,
+          "children": 0
+        }
+      ]
+    },
+    {
+      "key": "opencode-inkling",
+      "name": "Inkling",
+      "model": "vercel/thinkingmachines/inkling-2-small",
+      "passed": 6,
+      "n": 6,
+      "mean": 15.76539192366666,
+      "median": 17.555484708500444,
+      "minimum": 9.206661874999554,
+      "maximum": 20.350679415998457,
+      "total": 0.04761716,
+      "cost": 0.007936193333333333,
+      "observations": [
+        {
+          "task": "01-brier",
+          "seconds": 17.470831792001263,
+          "cost": 0.0082259,
+          "children": 0
+        },
+        {
+          "task": "02-memory",
+          "seconds": 9.206661874999554,
+          "cost": 0.00726896,
+          "children": 0
+        },
+        {
+          "task": "03-shards",
+          "seconds": 17.640137624999625,
+          "cost": 0.00514144,
+          "children": 0
+        },
+        {
+          "task": "04-toc",
+          "seconds": 19.760877708999033,
+          "cost": 0.01002314,
+          "children": 0
+        },
+        {
+          "task": "05-cache",
+          "seconds": 10.16316312500203,
+          "cost": 0.00768234,
+          "children": 0
+        },
+        {
+          "task": "06-events",
+          "seconds": 20.350679415998457,
+          "cost": 0.00927538,
+          "children": 0
+        }
+      ]
+    },
+    {
+      "key": "opencode-default",
+      "name": "OpenCode default",
+      "model": "vercel/subquadratic/subq-savant-1.5",
+      "passed": 6,
+      "n": 6,
+      "mean": 27.64008502100114,
+      "median": 19.03082435450051,
+      "minimum": 16.621287208003196,
+      "maximum": 59.641252749999694,
+      "total": 0.01148799,
+      "cost": 0.001914665,
+      "observations": [
+        {
+          "task": "01-brier",
+          "seconds": 33.496440083999914,
+          "cost": 0.00249077,
+          "children": 0
+        },
+        {
+          "task": "02-memory",
+          "seconds": 19.850589999998192,
+          "cost": 0.0015868,
+          "children": 0
+        },
+        {
+          "task": "03-shards",
+          "seconds": 18.019881375003024,
+          "cost": 0.00099067,
+          "children": 0
+        },
+        {
+          "task": "04-toc",
+          "seconds": 18.211058709002828,
+          "cost": 0.00145185,
+          "children": 0
+        },
+        {
+          "task": "05-cache",
+          "seconds": 16.621287208003196,
+          "cost": 0.00145078,
+          "children": 0
+        },
+        {
+          "task": "06-events",
+          "seconds": 59.641252749999694,
+          "cost": 0.00351712,
+          "children": 0
+        }
+      ]
+    },
+    {
+      "key": "opencode-savant",
+      "name": "Savant",
+      "model": "vercel/subquadratic/subq-savant-1.5",
+      "passed": 6,
+      "n": 6,
+      "mean": 34.54649258316628,
+      "median": 32.24832045850053,
+      "minimum": 17.501840875000198,
+      "maximum": 62.04097808299775,
+      "total": 0.01322604,
+      "cost": 0.00220434,
+      "observations": [
+        {
+          "task": "01-brier",
+          "seconds": 30.104281667001487,
+          "cost": 0.00190459,
+          "children": 0
+        },
+        {
+          "task": "02-memory",
+          "seconds": 62.04097808299775,
+          "cost": 0.0034053,
+          "children": 0
+        },
+        {
+          "task": "03-shards",
+          "seconds": 17.501840875000198,
+          "cost": 0.00120121,
+          "children": 0
+        },
+        {
+          "task": "04-toc",
+          "seconds": 34.39235924999957,
+          "cost": 0.00219814,
+          "children": 0
+        },
+        {
+          "task": "05-cache",
+          "seconds": 26.609307082999294,
+          "cost": 0.00201505,
+          "children": 0
+        },
+        {
+          "task": "06-events",
+          "seconds": 36.63018854099937,
+          "cost": 0.00250175,
+          "children": 0
+        }
+      ]
+    },
+    {
+      "key": "codex-gpt-6-astra-medium",
+      "name": "Codex",
+      "model": "gpt-6-astra",
+      "passed": 6,
+      "n": 6,
+      "mean": 34.65853716666667,
+      "median": 33.762553770498926,
+      "minimum": 29.10057204199984,
+      "maximum": 44.45669062500019,
+      "total": null,
+      "cost": null,
+      "observations": [
+        {
+          "task": "01-brier",
+          "seconds": 44.45669062500019,
+          "cost": null,
+          "children": null
+        },
+        {
+          "task": "02-memory",
+          "seconds": 30.391676957999152,
+          "cost": null,
+          "children": null
+        },
+        {
+          "task": "03-shards",
+          "seconds": 37.70994341700134,
+          "cost": null,
+          "children": null
+        },
+        {
+          "task": "04-toc",
+          "seconds": 29.158909375000803,
+          "cost": null,
+          "children": null
+        },
+        {
+          "task": "05-cache",
+          "seconds": 37.1334305829987,
+          "cost": null,
+          "children": null
+        },
+        {
+          "task": "06-events",
+          "seconds": 29.10057204199984,
+          "cost": null,
+          "children": null
+        }
+      ]
+    },
+    {
+      "key": "opencode-explicit-delegation",
+      "name": "Explicit delegation",
+      "model": "vercel/subquadratic/subq-savant-1.5",
+      "passed": 6,
+      "n": 6,
+      "mean": 73.69003040983443,
+      "median": 71.26735306250157,
+      "minimum": 56.82278816700273,
+      "maximum": 101.81063612500293,
+      "total": 0.113829035,
+      "cost": 0.018971505833333333,
+      "observations": [
+        {
+          "task": "01-brier",
+          "seconds": 75.48392504199728,
+          "cost": 0.01667828,
+          "children": 2
+        },
+        {
+          "task": "02-memory",
+          "seconds": 69.41901575000156,
+          "cost": 0.020931795,
+          "children": 2
+        },
+        {
+          "task": "03-shards",
+          "seconds": 65.48812700000053,
+          "cost": 0.01281865,
+          "children": 2
+        },
+        {
+          "task": "04-toc",
+          "seconds": 101.81063612500293,
+          "cost": 0.029113895,
+          "children": 2
+        },
+        {
+          "task": "05-cache",
+          "seconds": 56.82278816700273,
+          "cost": 0.012852285,
+          "children": 2
+        },
+        {
+          "task": "06-events",
+          "seconds": 73.11569037500158,
+          "cost": 0.02143413,
+          "children": 2
+        }
+      ]
+    }
+  ]
+}

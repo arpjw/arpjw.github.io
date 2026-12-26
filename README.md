@@ -22,6 +22,11 @@ For hot reload, run `npm run dev` (port 4324). To include drafts in hot reload:
 `INCLUDE_DRAFTS=1 npm run dev`. No-JavaScript fallbacks and the existing per-page
 scripts continue to work; this migration does not add a client-side router.
 
+**How I Code (TB06)** is at
+`http://127.0.0.1:4323/writing/how-i-code` after `npm run build:preview`.
+Its article and companion downloads are included in standard and preview builds.
+See `docs/how-i-code-handoff.md` for evidence, regeneration and QA details.
+
 For the published set only:
 
 ```sh

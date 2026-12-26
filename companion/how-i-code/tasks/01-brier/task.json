@@ -1,0 +1,11 @@
+{
+  "id": "01-brier",
+  "title": "Weighted Brier score",
+  "domain": "forecasting",
+  "description": "Repair summarize() in score.py. Return a dict with count, weight, brier, bias. Each input is (forecast, binary outcome, nonnegative weight). Reject nonfinite numeric inputs, forecasts outside [0,1], nonbinary outcomes and negative weights with ValueError. Zero-weight rows still count but contribute no error. Empty/all-zero weight returns weight=0.0, brier=None, bias=None. Preserve input order independence and support any iterable (including generator). Bias is weighted forecast minus outcome.",
+  "language": "python",
+  "editable": [
+    "score.py"
+  ],
+  "pilot": true
+}

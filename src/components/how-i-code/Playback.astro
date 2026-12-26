@@ -1,0 +1,10 @@
+---
+interface Props { label: string; note: string }
+const {label,note}=Astro.props;
+---
+<div class="hc-playback" data-playback hidden>
+  <div class="hc-playback-buttons" role="group" aria-label={label}>
+    <button type="button" data-play>Play</button><button type="button" data-next>Next</button><button type="button" data-reset>Reset</button><span data-progress>Overview</span>
+  </div>
+  <p data-narration role="status" aria-live="polite">{note}</p>
+</div>

@@ -1,0 +1,61 @@
+/* Article-local technical illustrations. No dashboard frame or playback UI.
+   Container width, not viewport alone, decides the composition. */
+.how-i-code .hc-editorial {
+  width: 100%;
+  max-width: 780px;
+  margin: 2rem 0;
+  line-height: 1.5;
+  text-align: left;
+  font-family: var(--sans, system-ui, sans-serif);
+}
+.how-i-code .writing-post__header > .hc-editorial { margin: 1.5rem 0 0; }
+.how-i-code .hc-editorial .hc-diagram {
+  container-type: inline-size;
+  width: 100%;
+  padding: 10px 0;
+  border-block: 1px solid #e2e3e6;
+}
+.how-i-code .hc-editorial .hc-diagram img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.how-i-code .hc-editorial .hc-diagram img.hc-diagram-narrow { display: none; }
+.how-i-code .hc-editorial figcaption {
+  text-align: left;
+  font: 400 12px/1.65 var(--sans, system-ui, sans-serif);
+  color: var(--muted, #686868);
+  margin-top: 10px;
+}
+@container (max-width: 535px) {
+  .how-i-code .hc-editorial .hc-diagram img.hc-diagram-wide { display: none; }
+  .how-i-code .hc-editorial .hc-diagram img.hc-diagram-narrow {
+    display: block;
+    max-width: 410px;
+    margin-inline: auto;
+  }
+}
+@media (min-width: 1100px) {
+  .how-i-code .writing-post__body > .hc-editorial,
+  .how-i-code .writing-post__header > .hc-editorial {
+    width: min(calc(100% + 5rem), 780px);
+    margin-inline: auto;
+    align-self: center;
+    position: relative;
+    left: 50%;
+    translate: -50% 0;
+  }
+  .how-i-code .writing-post__header > .hc-editorial { left: auto; translate: none; }
+}
+@media (max-width: 550px) {
+  .how-i-code .hc-editorial .hc-diagram img.hc-diagram-wide { display: none; }
+  .how-i-code .hc-editorial .hc-diagram img.hc-diagram-narrow { display: block; max-width: 410px; margin-inline: auto; }
+}
+/* The supplied captions already include their numbers; suppress the site's JS-added label. */
+.how-i-code.writing-technical .hc-editorial figcaption[data-fig]::before { content: none; }

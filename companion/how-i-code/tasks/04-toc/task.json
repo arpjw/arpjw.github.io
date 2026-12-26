@@ -1,0 +1,11 @@
+{
+  "id": "04-toc",
+  "title": "Stable article heading slugs",
+  "domain": "web publishing",
+  "description": "Repair headingIds() in headings.mjs. For each heading string, normalize Unicode NFKD, remove combining marks, lowercase, replace runs of anything outside ASCII letters/digits with a single hyphen, strip leading/trailing hyphens; empty slug becomes \"section\". Produce unique IDs in input order: first use base as-is, then append -2, -3 etc. selecting the smallest suffix not already used (including literal headings that collide). Do not mutate inputs.",
+  "language": "javascript",
+  "editable": [
+    "headings.mjs"
+  ],
+  "pilot": false
+}

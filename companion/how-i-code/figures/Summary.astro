@@ -1,0 +1,8 @@
+---
+import { palette } from './palette';
+import data from '../../../companion/how-i-code/figure-data.json';
+---
+<div class="hc-table-scroll" tabindex="0" role="region" aria-label="Workflow summary table">
+<table><caption>Primary workflow summary · six fixed tasks per row</caption><thead><tr><th scope="col">Workflow</th><th scope="col">Pass</th><th scope="col">Mean s</th><th scope="col">Median s</th><th scope="col">Min–max s</th><th scope="col">Est. total USD</th><th scope="col">Est. USD/task</th></tr></thead><tbody>{data.groups.map(g=><tr><th scope="row">{palette[g.key].label}</th><td>6/6</td><td>{g.mean.toFixed(2)}</td><td>{g.median.toFixed(2)}</td><td>{g.minimum.toFixed(2)}–{g.maximum.toFixed(2)}</td><td>{g.total===null?'N/A':`$${g.total.toFixed(6)}`}</td><td>{g.cost===null?'N/A':`$${g.cost.toFixed(6)}`}</td></tr>)}</tbody></table>
+</div>
+<p class="hc-chart-note">USD estimates include children. N/A means unavailable, not free. Scroll the table horizontally on small screens.</p>
